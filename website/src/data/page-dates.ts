@@ -18,6 +18,18 @@ export const pageDates = new Map<string, string>(
   ].map((path) => [path, editorialUpdate]),
 );
 
-for (const path of ['/blog/', '/services/ice-maker-repair/', '/service-areas/montgomery-county/']) {
+for (const path of [
+  '/',
+  '/about/',
+  '/blog/',
+  '/reviews/',
+  '/service-areas/montgomery-county/',
+  '/services/refrigerator-repair/',
+  '/services/freezer-repair/',
+  '/services/ice-maker-repair/',
+  '/services/washer-repair/',
+  '/services/dryer-repair/',
+  '/services/dishwasher-repair/',
+]) {
   pageDates.set(path, '2026-11-22');
 }

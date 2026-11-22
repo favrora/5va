@@ -7,12 +7,12 @@ export const business = {
   timeZone: 'America/New_York',
   region: 'Philadelphia · Pennsylvania & New Jersey',
   mapsUrl: 'https://www.google.com/maps?cid=12282828888363558368',
-  // Source: Google Maps profile checked November 11, 2026; phone confirmed by owner.
+  // Source: Google Maps profile checked November 22, 2026; phone confirmed by owner.
   mapsPlaceUrl:
     'https://www.google.com/maps/place/5VA+Appliance+Repair/data=!4m2!3m1!1s0x8d92ca89afeb83b5:0xaa755fcbf7d0e5e0',
   rating: '5.0',
-  reviewCount: 43,
-  reviewedOn: 'November 11, 2026',
+  reviewCount: 48,
+  reviewedOn: 'November 22, 2026',
   // Service-area business: no public street address or home coordinates.
 };
 

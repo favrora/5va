@@ -5,6 +5,10 @@ import { symptomGuides } from './symptom-guides.ts';
 import { repairSymptomGuides } from './repair-symptom-guides.ts';
 import { dryerSqueakingGuide } from './high-demand-dryer-guide.ts';
 import { washerOdorGuide } from './high-demand-washer-guide.ts';
+import { novemberColdGuides } from './november-cold-guides.ts';
+import { novemberDishwasherGuides } from './november-dishwasher-guides.ts';
+import { novemberLaundryGuides } from './november-laundry-guides.ts';
+import { novemberDryerVentGuide } from './november-dryer-vent-guide.ts';
 export interface JournalSection {
   heading: string;
   paragraphs: string[];
@@ -57,6 +61,16 @@ const metadata: Record<
   },
 };
 const titles: Record<string, string> = {
+  'fridge-water-filter-replacement': 'Fridge Water Filter Replacement and Low Flow | 5VA',
+  'samsung-ice-maker-not-working': 'Samsung Ice Maker Not Working? Model-Specific Checks | 5VA',
+  'how-to-defrost-a-freezer': 'How to Defrost a Freezer and Protect Your Food | 5VA',
+  'dishwasher-smells': 'Dishwasher Smells? Find Where the Odor Starts | 5VA',
+  'dishwasher-not-drying': 'Dishwasher Not Drying? Plastics, Glass and Settings | 5VA',
+  'dishwasher-wont-turn-on': 'Dishwasher Won’t Turn On? Check the Controls | 5VA',
+  'dryer-not-spinning': 'Dryer Not Spinning? When the Drum Stays Still | 5VA',
+  'dryer-smells-like-burning': 'Dryer Smells Like Burning? When to Stop Using It | 5VA',
+  'washing-machine-not-filling-with-water': 'Washing Machine Not Filling With Water? | 5VA',
+  'how-to-clean-dryer-vent': 'How to Clean a Dryer Vent Safely | 5VA',
   'dryer-squeaking': 'Dryer Squeaking? Identify the Sound and When It Starts | 5VA',
   'washing-machine-smells': 'Washing Machine Smells? Musty, Sewer or Burning Odors | 5VA',
   'dryer-not-drying': 'Dryer Not Drying Clothes? Check Heat and Airflow | 5VA',
@@ -87,6 +101,17 @@ const titles: Record<string, string> = {
   'appliance-repair-or-replace': 'Repair or Replace an Appliance? Cost Calculator | 5VA',
 };
 const imageDescriptions: Record<string, string> = {
+  'fridge-water-filter-replacement': 'Refrigerator water filter cartridge on a kitchen counter',
+  'samsung-ice-maker-not-working': 'Open refrigerator freezer with two ice storage compartments',
+  'how-to-defrost-a-freezer': 'Open upright freezer with visible frost and a towel on the floor',
+  'dishwasher-smells': 'Open dishwasher with an empty lower rack and visible filter area',
+  'dishwasher-not-drying':
+    'Water droplets on a plastic container beside plates in a dishwasher rack',
+  'dishwasher-wont-turn-on': 'Closed stainless steel dishwasher with unlit controls',
+  'dryer-not-spinning': 'Open dryer door showing a stationary drum',
+  'dryer-smells-like-burning': 'Closed household dryer with an unlit control panel',
+  'washing-machine-not-filling-with-water': 'Open top-load washer showing the empty wash basket',
+  'how-to-clean-dryer-vent': 'Exterior dryer exhaust hood on a brick wall',
   'dryer-squeaking': 'Closed stainless steel clothes dryer beside folded towels',
   'washing-machine-smells': 'Open front-load washer showing the rubber door gasket and steel drum',
   'dryer-not-drying': 'Open household dryer with damp cream towels inside',
@@ -504,6 +529,10 @@ const newGuides: JournalInput[] = [
   },
 ];
 const inputs: JournalInput[] = [
+  ...novemberColdGuides,
+  novemberDryerVentGuide,
+  ...novemberLaundryGuides,
+  ...novemberDishwasherGuides,
   dryerSqueakingGuide,
   washerOdorGuide,
   ...repairSymptomGuides,
@@ -553,22 +582,64 @@ export const articles: JournalArticle[] = inputs.map((article) => {
 // Prioritize what a reader of each guide can do next: narrow the symptom,
 // understand a quote or prepare for an assessment.
 const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
+  'fridge-water-filter-replacement': [
+    'ice-maker-not-working',
+    'samsung-ice-maker-not-working',
+    'refrigerator-leaking-water',
+  ],
+  'samsung-ice-maker-not-working': [
+    'ice-maker-not-working',
+    'fridge-water-filter-replacement',
+    'freezer-not-freezing',
+  ],
+  'how-to-defrost-a-freezer': [
+    'freezer-not-freezing',
+    'refrigerator-not-cooling',
+    'refrigerator-repair-cost',
+  ],
+  'dishwasher-smells': ['dishwasher-not-draining', 'dishwasher-not-cleaning', 'dishwasher-leaking'],
+  'dishwasher-not-drying': [
+    'dishwasher-not-cleaning',
+    'dishwasher-not-draining',
+    'dishwasher-repair-cost',
+  ],
+  'dishwasher-wont-turn-on': [
+    'dishwasher-not-draining',
+    'dishwasher-leaking',
+    'dishwasher-repair-cost',
+  ],
+  'dryer-not-spinning': ['dryer-wont-start', 'dryer-squeaking', 'dryer-repair-cost'],
+  'dryer-smells-like-burning': ['how-to-clean-dryer-vent', 'dryer-not-drying', 'dryer-squeaking'],
+  'washing-machine-not-filling-with-water': [
+    'washer-not-draining',
+    'washer-not-spinning-philadelphia',
+    'washing-machine-repair-cost',
+  ],
+  'how-to-clean-dryer-vent': [
+    'dryer-not-drying',
+    'dryer-smells-like-burning',
+    'dryer-not-heating-philadelphia',
+  ],
   'dryer-squeaking': ['dryer-repair-cost', 'dryer-not-heating-philadelphia', 'dryer-wont-start'],
   'washing-machine-smells': [
     'washer-not-draining',
     'washer-leaking-water-philadelphia',
     'washing-machine-repair-cost',
   ],
-  'dryer-not-drying': ['dryer-not-heating-philadelphia', 'dryer-repair-cost', 'dryer-squeaking'],
+  'dryer-not-drying': [
+    'dryer-not-heating-philadelphia',
+    'how-to-clean-dryer-vent',
+    'dryer-repair-cost',
+  ],
   'dishwasher-leaking': [
     'dishwasher-not-draining',
     'dishwasher-not-cleaning',
     'dishwasher-repair-cost',
   ],
   'ice-maker-not-working': [
+    'samsung-ice-maker-not-working',
+    'fridge-water-filter-replacement',
     'freezer-not-freezing',
-    'refrigerator-leaking-water',
-    'refrigerator-not-cooling',
   ],
   'washer-making-loud-noise': [
     'washer-not-spinning-philadelphia',
@@ -580,11 +651,7 @@ const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
     'dishwasher-leaking',
     'dishwasher-repair-cost',
   ],
-  'dryer-wont-start': [
-    'dryer-repair-cost',
-    'dryer-not-heating-philadelphia',
-    'appliance-repair-visit-checklist',
-  ],
+  'dryer-wont-start': ['dryer-repair-cost', 'dryer-not-spinning', 'dryer-not-heating-philadelphia'],
   'refrigerator-repair-cost': [
     'refrigerator-compressor-replacement-cost',
     'refrigerator-not-cooling',
@@ -652,9 +719,9 @@ const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
     'appliance-repair-visit-checklist',
   ],
   'freezer-not-freezing': [
+    'how-to-defrost-a-freezer',
     'ice-maker-not-working',
     'refrigerator-not-cooling',
-    'appliance-repair-or-replace',
   ],
   'appliance-repair-visit-checklist': [
     'appliance-repair-philadelphia',

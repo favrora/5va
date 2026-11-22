@@ -7,6 +7,17 @@ import { costGuides } from '../src/data/cost-guides.ts';
 import { symptomGuides } from '../src/data/symptom-guides.ts';
 
 const newRepairTopics = {
+  'fridge-water-filter-replacement': 'refrigerator-repair',
+  'samsung-ice-maker-not-working': 'ice-maker-repair',
+  'how-to-defrost-a-freezer': 'freezer-repair',
+  'dishwasher-smells': 'dishwasher-repair',
+  'dishwasher-not-drying': 'dishwasher-repair',
+  'dishwasher-wont-turn-on': 'dishwasher-repair',
+  'dryer-not-spinning': 'dryer-repair',
+  'dryer-smells-like-burning': 'dryer-repair',
+  'washing-machine-not-filling-with-water': 'washer-repair',
+  'how-to-clean-dryer-vent': 'dryer-repair',
+
   'dryer-squeaking': 'dryer-repair',
   'washing-machine-smells': 'washer-repair',
   'dryer-not-drying': 'dryer-repair',
@@ -48,8 +59,8 @@ const originalSlugs = [
 ];
 const normalize = (value) => value.trim().replace(/\s+/g, ' ').toLowerCase();
 
-test('the journal has twenty-seven appliance guides and preserves the original appliance topics', () => {
-  assert.equal(articles.length, 27);
+test('the journal has thirty-seven appliance guides and preserves the original appliance topics', () => {
+  assert.equal(articles.length, 37);
   assert.deepEqual(
     articles
       .slice(0, newRepairCount)
@@ -161,6 +172,10 @@ test('new local guides have navigable sections, useful FAQ data, and primary-sou
     'fema.gov',
     'fda.gov',
     'lg.com',
+    'lge.com',
+    'usda.gov',
+    'pgworks.com',
+    'bosch-home.com',
   ]);
   for (const slug of Object.keys({ ...localTopics, ...symptomTopics, ...newRepairTopics })) {
     const article = articles.find((item) => item.slug === slug);

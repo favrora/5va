@@ -107,7 +107,8 @@ const suppliedSchemas: Record<string, unknown>[] = (
 const mainEntity = suppliedSchemas.find((item) =>
   ['Article', 'Service', 'ItemList'].includes(String(item['@type'])),
 );
-const mainEntityId = mainEntity?.['@id'] ?? (isHome ? businessId : undefined);
+const mainEntityId =
+  mainEntity?.['@id'] ?? (isHome || Astro.url.pathname === '/about/' ? businessId : undefined);
 const articleSchema = suppliedSchemas.find((item) => item['@type'] === 'Article');
 const dateModified = articleSchema?.dateModified ?? pageDates.get(Astro.url.pathname);
 const webPageTypes: Record<string, string> = {
