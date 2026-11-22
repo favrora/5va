@@ -2,6 +2,7 @@ import { articles as existingArticles, services } from './content.ts';
 import { localGuides } from './local-guides.ts';
 import { costGuides } from './cost-guides.ts';
 import { symptomGuides } from './symptom-guides.ts';
+import { repairSymptomGuides } from './repair-symptom-guides.ts';
 export interface JournalSection {
   heading: string;
   paragraphs: string[];
@@ -54,10 +55,14 @@ const metadata: Record<
   },
 };
 const titles: Record<string, string> = {
-  'dishwasher-not-cleaning': 'Dishwasher Not Cleaning Dishes? What to Check | 5VA',
+  'dryer-not-drying': 'Dryer Not Drying Clothes? Check Heat and Airflow | 5VA',
+  'dishwasher-leaking': 'Dishwasher Leaking? Check Where Water Appears | 5VA',
+  'ice-maker-not-working': 'Ice Maker Not Working? When Water Still Dispenses | 5VA',
+  'washer-making-loud-noise': 'Washer Making a Loud Noise? Identify the Cycle | 5VA',
+  'dishwasher-not-cleaning': 'Dishwasher Not Cleaning Dishes? Causes by Rack | 5VA',
   'dryer-wont-start': 'Dryer Won’t Start? Safe Checks and Repair Signs | 5VA',
   'refrigerator-repair-cost': 'Refrigerator Repair Cost: Estimates & Decisions | 5VA',
-  'washing-machine-repair-cost': 'Washing Machine Repair Cost: A Complete Guide | 5VA',
+  'washing-machine-repair-cost': 'Washing Machine Repair Cost: Ranges and Quotes | 5VA',
   'dryer-repair-cost': 'Dryer Repair Cost: Parts, Labor & Decisions | 5VA',
   'dishwasher-repair-cost': 'Dishwasher Repair Cost: Repair or Replace? | 5VA',
   'refrigerator-compressor-replacement-cost': 'Refrigerator Compressor Replacement Cost | 5VA',
@@ -78,6 +83,11 @@ const titles: Record<string, string> = {
   'appliance-repair-or-replace': 'Repair or Replace an Appliance? Cost Calculator | 5VA',
 };
 const imageDescriptions: Record<string, string> = {
+  'dryer-not-drying': 'Open household dryer with damp cream towels inside',
+  'dishwasher-leaking': 'Closed stainless steel dishwasher with a small puddle below the door',
+  'ice-maker-not-working':
+    'Open freezer compartment with a nearly empty ice bin below the ice maker',
+  'washer-making-loud-noise': 'White front-loading washer with blue and cream towels',
   'dishwasher-not-cleaning': 'Open household dishwasher with cups in the upper rack',
   'dryer-wont-start': 'Closed front-loading dryer beside a basket of folded laundry',
   'refrigerator-repair-cost':
@@ -488,6 +498,7 @@ const newGuides: JournalInput[] = [
   },
 ];
 const inputs: JournalInput[] = [
+  ...repairSymptomGuides,
   ...symptomGuides,
   ...costGuides,
   ...newGuides,
@@ -534,10 +545,30 @@ export const articles: JournalArticle[] = inputs.map((article) => {
 // Prioritize what a reader of each guide can do next: narrow the symptom,
 // understand a quote or prepare for an assessment.
 const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
+  'dryer-not-drying': [
+    'dryer-not-heating-philadelphia',
+    'dryer-repair-cost',
+    'washer-not-spinning-philadelphia',
+  ],
+  'dishwasher-leaking': [
+    'dishwasher-not-draining',
+    'dishwasher-not-cleaning',
+    'dishwasher-repair-cost',
+  ],
+  'ice-maker-not-working': [
+    'freezer-not-freezing',
+    'refrigerator-leaking-water',
+    'refrigerator-not-cooling',
+  ],
+  'washer-making-loud-noise': [
+    'washer-not-spinning-philadelphia',
+    'washing-machine-repair-cost',
+    'washer-leaking-water-philadelphia',
+  ],
   'dishwasher-not-cleaning': [
     'dishwasher-not-draining',
+    'dishwasher-leaking',
     'dishwasher-repair-cost',
-    'appliance-repair-visit-checklist',
   ],
   'dryer-wont-start': [
     'dryer-repair-cost',
@@ -551,16 +582,12 @@ const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
   ],
   'washing-machine-repair-cost': [
     'washer-not-draining',
-    'washer-not-spinning-philadelphia',
+    'washer-making-loud-noise',
     'appliance-repair-or-replace',
   ],
-  'dryer-repair-cost': [
-    'dryer-wont-start',
-    'dryer-not-heating-philadelphia',
-    'appliance-repair-or-replace',
-  ],
+  'dryer-repair-cost': ['dryer-not-drying', 'dryer-wont-start', 'appliance-repair-or-replace'],
   'dishwasher-repair-cost': [
-    'dishwasher-not-draining',
+    'dishwasher-leaking',
     'dishwasher-not-cleaning',
     'appliance-repair-or-replace',
   ],
@@ -575,8 +602,8 @@ const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
     'appliance-repair-philadelphia',
   ],
   'washer-not-spinning-philadelphia': [
+    'washer-making-loud-noise',
     'washer-not-draining',
-    'washing-machine-repair-cost',
     'washer-leaking-water-philadelphia',
   ],
   'washer-leaking-water-philadelphia': [
@@ -595,13 +622,13 @@ const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
     'washing-machine-repair-cost',
   ],
   'dryer-not-heating-philadelphia': [
+    'dryer-not-drying',
     'dryer-repair-cost',
-    'dryer-wont-start',
     'appliance-repair-visit-checklist',
   ],
   'dishwasher-not-draining': [
+    'dishwasher-leaking',
     'dishwasher-repair-cost',
-    'dishwasher-not-cleaning',
     'appliance-repair-visit-checklist',
   ],
   'oven-not-heating': [
@@ -610,13 +637,13 @@ const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
     'appliance-repair-philadelphia',
   ],
   'refrigerator-leaking-water': [
+    'ice-maker-not-working',
     'refrigerator-repair-cost',
-    'refrigerator-not-cooling',
     'appliance-repair-visit-checklist',
   ],
   'freezer-not-freezing': [
+    'ice-maker-not-working',
     'refrigerator-not-cooling',
-    'appliance-repair-visit-checklist',
     'appliance-repair-or-replace',
   ],
   'appliance-repair-visit-checklist': [

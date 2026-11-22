@@ -10,6 +10,7 @@ const compareCosts: ServiceGuide = {
 
 export const serviceGuides: Record<string, ServiceGuide[]> = {
   'refrigerator-repair': [
+    { label: 'Water dispenses but the ice maker stopped', href: '/blog/ice-maker-not-working/' },
     { label: 'Refrigerator not cooling', href: '/blog/refrigerator-not-cooling/' },
     { label: 'Refrigerator leaking water', href: '/blog/refrigerator-leaking-water/' },
     {
@@ -19,6 +20,7 @@ export const serviceGuides: Record<string, ServiceGuide[]> = {
     { label: 'What affects refrigerator repair cost', href: '/blog/refrigerator-repair-cost/' },
   ],
   'washer-repair': [
+    { label: 'Washer making a loud noise', href: '/blog/washer-making-loud-noise/' },
     { label: 'Washer not draining', href: '/blog/washer-not-draining/' },
     { label: 'Washer not spinning', href: '/blog/washer-not-spinning-philadelphia/' },
     { label: 'Washer leaking water', href: '/blog/washer-leaking-water-philadelphia/' },
@@ -28,6 +30,7 @@ export const serviceGuides: Record<string, ServiceGuide[]> = {
     },
   ],
   'dryer-repair': [
+    { label: 'Dryer runs but clothes stay damp', href: '/blog/dryer-not-drying/' },
     { label: 'Dryer not heating', href: '/blog/dryer-not-heating-philadelphia/' },
     { label: 'Dryer won’t start', href: '/blog/dryer-wont-start/' },
     { label: 'What affects dryer repair cost', href: '/blog/dryer-repair-cost/' },
@@ -37,6 +40,7 @@ export const serviceGuides: Record<string, ServiceGuide[]> = {
     compareCosts,
   ],
   'dishwasher-repair': [
+    { label: 'Dishwasher leaking onto the floor', href: '/blog/dishwasher-leaking/' },
     { label: 'Dishwasher not draining', href: '/blog/dishwasher-not-draining/' },
     { label: 'Dishwasher not cleaning dishes', href: '/blog/dishwasher-not-cleaning/' },
     { label: 'What affects dishwasher repair cost', href: '/blog/dishwasher-repair-cost/' },
@@ -50,6 +54,7 @@ export const serviceGuides: Record<string, ServiceGuide[]> = {
     compareCosts,
   ],
   'ice-maker-repair': [
+    { label: 'Ice maker stopped but water still dispenses', href: '/blog/ice-maker-not-working/' },
     { label: 'If the freezer is also warming up', href: '/blog/freezer-not-freezing/' },
     { label: 'If the refrigerator is also warm', href: '/blog/refrigerator-not-cooling/' },
     compareCosts,

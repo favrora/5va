@@ -327,7 +327,7 @@ export const services = [
     shortTitle: 'Ice Makers',
     icon: 'ice',
     description:
-      'No ice, small cubes, leaks, or a household ice maker that has stopped working? Start with the model.',
+      'In-home repair for refrigerator ice makers and suitable household ice-making units. Tell us the model and whether the ice bin is empty, cubes are small or water is leaking.',
     overviewTitle: 'No ice, small cubes or water leaks',
     intro:
       'We assess refrigerator ice makers and suitable household ice-making units. Describe whether there is no ice, slow production, unusually small cubes or a visible leak. Tell us whether the freezer is cooling normally and whether a filter or water-supply change happened recently. Restaurant and commercial ice machines are excluded.',
@@ -344,7 +344,7 @@ export const services = [
       },
       {
         title: 'Ice production or ice dispensing?',
-        text: 'Ice in the bin that will not dispense is a different symptom from a bin that remains empty. Describe what you see during ordinary use and any displayed message. Leave the mechanism, water connections and appliance in place rather than forcing moving parts.',
+        text: 'If the dispenser still gives water but the bin stays empty, tell us when ice production stopped. If there is already ice in the bin and only the door dispenser has stopped, mention that separately. Share any displayed message and leave the mechanism and water connections in place.',
       },
       {
         title: 'Confirm the scope',
@@ -416,12 +416,12 @@ export const areas: Area[] = [
     kind: 'AdministrativeArea',
     title: 'In-Home Appliance Repair in Montgomery County, PA',
     description:
-      '5VA repairs home appliances throughout Montgomery County, PA, including Bryn Athyn, Upper Moreland and Abington. Call or text to confirm a visit.',
+      'In-home washer, dryer, refrigerator and dishwasher repair throughout Montgomery County, PA. Call or text 5VA to confirm coverage and a home visit.',
     coverage: 'All addresses in Montgomery County, PA',
     intro:
       'We come to homes throughout Montgomery County, Pennsylvania, for residential kitchen and laundry appliance repair. County addresses are covered even when their ZIP is not in our separate ZIP list.',
     localNote:
-      'Share your municipality or service address when arranging a visit so we can confirm coverage, access and an available appointment. Have the appliance type and symptom ready.',
+      'If you know your town but not your ZIP, start there. Share the appliance and symptom, then confirm the service address and any access details when arranging the visit. For a stacked washer or a built-in dishwasher, mention the installation so we can discuss access before booking.',
     includesMontgomeryCounty: true,
     zips: [],
   },

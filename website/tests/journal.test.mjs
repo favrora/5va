@@ -6,6 +6,13 @@ import { localGuides } from '../src/data/local-guides.ts';
 import { costGuides } from '../src/data/cost-guides.ts';
 import { symptomGuides } from '../src/data/symptom-guides.ts';
 
+const newRepairTopics = {
+  'dryer-not-drying': 'dryer-repair',
+  'dishwasher-leaking': 'dishwasher-repair',
+  'washer-making-loud-noise': 'washer-repair',
+  'ice-maker-not-working': 'ice-maker-repair',
+};
+const newRepairCount = Object.keys(newRepairTopics).length;
 const symptomTopics = {
   'dishwasher-not-cleaning': 'dishwasher-repair',
   'dryer-wont-start': 'dryer-repair',
@@ -39,10 +46,19 @@ const originalSlugs = [
 ];
 const normalize = (value) => value.trim().replace(/\s+/g, ' ').toLowerCase();
 
-test('the journal has twenty-one appliance guides and preserves the original appliance topics', () => {
-  assert.equal(articles.length, 21);
+test('the journal has twenty-five appliance guides and preserves the original appliance topics', () => {
+  assert.equal(articles.length, 25);
   assert.deepEqual(
-    articles.slice(0, symptomGuides.length).map((article) => article.slug),
+    articles
+      .slice(0, newRepairCount)
+      .map((article) => article.slug)
+      .sort(),
+    Object.keys(newRepairTopics).sort(),
+  );
+  assert.deepEqual(
+    articles
+      .slice(newRepairCount, newRepairCount + symptomGuides.length)
+      .map((article) => article.slug),
     Object.keys(symptomTopics),
   );
   assert.deepEqual(
@@ -60,8 +76,12 @@ test('the journal has twenty-one appliance guides and preserves the original app
   assert.deepEqual(
     articles
       .slice(
-        symptomGuides.length + costGuides.length + Object.keys(expandedTopics).length,
-        symptomGuides.length +
+        newRepairCount +
+          symptomGuides.length +
+          costGuides.length +
+          Object.keys(expandedTopics).length,
+        newRepairCount +
+          symptomGuides.length +
           costGuides.length +
           Object.keys(expandedTopics).length +
           localGuides.length,
@@ -73,6 +93,7 @@ test('the journal has twenty-one appliance guides and preserves the original app
   assert.deepEqual(
     articles.map((article) => article.slug).sort(),
     [
+      ...Object.keys(newRepairTopics),
       ...Object.keys(symptomTopics),
       ...Object.keys(costTopics),
       ...Object.keys(expandedTopics),
@@ -117,6 +138,7 @@ test('service links resolve and local guides lead to the agreed primary service'
     ...expandedTopics,
     ...costTopics,
     ...symptomTopics,
+    ...newRepairTopics,
   })) {
     const article = articles.find((item) => item.slug === slug);
     assert.equal(article.relatedServices[0], service, `${slug}: primary CTA destination`);
@@ -133,8 +155,12 @@ test('new local guides have navigable sections, useful FAQ data, and primary-sou
     'cpsc.gov',
     'fsis.usda.gov',
     'pseg.com',
+    'samsung.com',
+    'fema.gov',
+    'fda.gov',
+    'lg.com',
   ]);
-  for (const slug of Object.keys({ ...localTopics, ...symptomTopics })) {
+  for (const slug of Object.keys({ ...localTopics, ...symptomTopics, ...newRepairTopics })) {
     const article = articles.find((item) => item.slug === slug);
     assert.ok(article.takeaway.trim(), `${slug}: missing quick answer`);
     assert.ok(article.wordCount >= 350, `${slug}: insufficient useful editorial content`);

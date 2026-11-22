@@ -17,3 +17,7 @@ export const pageDates = new Map<string, string>(
     '/reviews/',
   ].map((path) => [path, editorialUpdate]),
 );
+
+for (const path of ['/blog/', '/services/ice-maker-repair/', '/service-areas/montgomery-county/']) {
+  pageDates.set(path, '2026-11-22');
+}

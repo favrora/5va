@@ -161,13 +161,13 @@ export const costGuides: Guide[] = [
     title: 'Washing Machine Repair Cost: Compare the Full Job',
     category: 'Laundry care',
     description:
-      'Understand washing machine repair costs, pump versus drum decisions, stacked-unit access and the questions to ask before approving a washer repair.',
+      'Compare US washing machine repair cost ranges, pump and drum repair examples, and what to ask for in a complete washer repair quote.',
     primaryKeyword: 'washing machine repair cost',
     relatedServices: ['washer-repair', 'dryer-repair'],
     publishedOn: '2026-10-31',
-    updatedOn: '2026-11-11',
+    updatedOn: '2026-11-22',
     takeaway:
-      'A washer symptom is not a parts list. Compare the complete assessed repair, the machine’s condition and the installed replacement option. Published national costs help frame the discussion; 5VA’s price follows an on-site inspection.',
+      'HomeGuide’s US planning range for washer repair is $100–$400. Get the full quote for your model, including the proposed work and any visit charge, before deciding. For a major repair, compare that quote with the full installed cost of a replacement.',
     sections: [
       {
         heading: 'What is the average washing machine repair cost?',
@@ -219,6 +219,10 @@ export const costGuides: Guide[] = [
           {
             label: 'Wet clothes after a failed spin',
             href: '/blog/washer-not-spinning-philadelphia/',
+          },
+          {
+            label: 'A loud washer: record the sound and cycle stage',
+            href: '/blog/washer-making-loud-noise/',
           },
         ],
       },

@@ -7,6 +7,7 @@ type Guide = Pick<
   | 'category'
   | 'description'
   | 'publishedOn'
+  | 'updatedOn'
   | 'primaryKeyword'
   | 'relatedServices'
   | 'takeaway'
@@ -21,12 +22,13 @@ export const symptomGuides: Guide[] = [
     title: 'Dishwasher Not Cleaning Dishes? Read the Pattern Before Booking Repair',
     category: 'Kitchen care',
     description:
-      'A rack-by-rack guide to dirty dishes, white film, and leftover detergent, with safe checks and when to book household dishwasher repair.',
+      'Dishwasher leaving grit, white film or detergent behind? Find what to check on one rack or both, and when to call for dishwasher repair.',
     publishedOn: '2026-11-11',
+    updatedOn: '2026-11-22',
     primaryKeyword: 'dishwasher not cleaning dishes',
     relatedServices: ['dishwasher-repair'],
     takeaway:
-      'Look at what stayed dirty and where it was loaded. Check for blocked spray paths and review the filter, detergent, and cycle instructions for your model. Repeated poor cleaning across both racks calls for a different assessment than one dirty cup.',
+      'If one rack stays dirty, look for blocked spray paths, rack position or a rack-only setting. If both racks stay dirty, record the cycle and follow your model’s loading, filter and detergent instructions. Stop using the dishwasher if water reaches the floor.',
     sections: [
       {
         heading: 'Read the load before you empty it',
@@ -86,6 +88,10 @@ export const symptomGuides: Guide[] = [
           {
             label: 'When a dishwasher leaves standing water',
             href: '/blog/dishwasher-not-draining/',
+          },
+          {
+            label: 'What to do when the dishwasher leaks onto the floor',
+            href: '/blog/dishwasher-leaking/',
           },
         ],
       },
