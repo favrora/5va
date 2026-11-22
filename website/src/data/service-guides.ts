@@ -20,6 +20,7 @@ export const serviceGuides: Record<string, ServiceGuide[]> = {
     { label: 'What affects refrigerator repair cost', href: '/blog/refrigerator-repair-cost/' },
   ],
   'washer-repair': [
+    { label: 'Musty or sewer smells from a washer', href: '/blog/washing-machine-smells/' },
     { label: 'Washer making a loud noise', href: '/blog/washer-making-loud-noise/' },
     { label: 'Washer not draining', href: '/blog/washer-not-draining/' },
     { label: 'Washer not spinning', href: '/blog/washer-not-spinning-philadelphia/' },
@@ -30,6 +31,7 @@ export const serviceGuides: Record<string, ServiceGuide[]> = {
     },
   ],
   'dryer-repair': [
+    { label: 'Dryer squeaking during a cycle', href: '/blog/dryer-squeaking/' },
     { label: 'Dryer runs but clothes stay damp', href: '/blog/dryer-not-drying/' },
     { label: 'Dryer not heating', href: '/blog/dryer-not-heating-philadelphia/' },
     { label: 'Dryer won’t start', href: '/blog/dryer-wont-start/' },

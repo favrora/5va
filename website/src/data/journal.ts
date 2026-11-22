@@ -3,6 +3,8 @@ import { localGuides } from './local-guides.ts';
 import { costGuides } from './cost-guides.ts';
 import { symptomGuides } from './symptom-guides.ts';
 import { repairSymptomGuides } from './repair-symptom-guides.ts';
+import { dryerSqueakingGuide } from './high-demand-dryer-guide.ts';
+import { washerOdorGuide } from './high-demand-washer-guide.ts';
 export interface JournalSection {
   heading: string;
   paragraphs: string[];
@@ -36,13 +38,13 @@ const metadata: Record<
   { primaryKeyword: string; relatedServices: string[]; takeaway: string }
 > = {
   'refrigerator-not-cooling': {
-    primaryKeyword: 'refrigerator not cooling what to check',
+    primaryKeyword: 'refrigerator not cooling',
     relatedServices: ['refrigerator-repair', 'freezer-repair'],
     takeaway:
       'Protect food first. Record cooling behavior and check only visible controls, door closure, and air vents before arranging an assessment.',
   },
   'washer-not-draining': {
-    primaryKeyword: 'washer not draining what to do',
+    primaryKeyword: 'washing machine not draining',
     relatedServices: ['washer-repair'],
     takeaway:
       'Distinguish wet clothes from standing water, note the cycle and error code, and avoid opening components or repeating cycles on a leaking machine.',
@@ -55,6 +57,8 @@ const metadata: Record<
   },
 };
 const titles: Record<string, string> = {
+  'dryer-squeaking': 'Dryer Squeaking? Identify the Sound and When It Starts | 5VA',
+  'washing-machine-smells': 'Washing Machine Smells? Musty, Sewer or Burning Odors | 5VA',
   'dryer-not-drying': 'Dryer Not Drying Clothes? Check Heat and Airflow | 5VA',
   'dishwasher-leaking': 'Dishwasher Leaking? Check Where Water Appears | 5VA',
   'ice-maker-not-working': 'Ice Maker Not Working? When Water Still Dispenses | 5VA',
@@ -72,17 +76,19 @@ const titles: Record<string, string> = {
   'refrigerator-making-noise-philadelphia':
     'Refrigerator Making Noise? Philadelphia Repair Guide | 5VA',
   'appliance-repair-philadelphia': 'Booking Appliance Repair in Philadelphia | 5VA',
-  'dryer-not-heating-philadelphia': 'Dryer Not Heating? Philadelphia Repair Guide | 5VA',
-  'dishwasher-not-draining': 'Dishwasher Not Draining? What to Record | 5VA',
+  'dryer-not-heating-philadelphia': 'Dryer Not Heating? Gas and Electric Dryer Checks | 5VA',
+  'dishwasher-not-draining': 'Dishwasher Not Draining? Standing Water and Backflow | 5VA',
   'oven-not-heating': 'Oven Not Heating? Prepare for Repair | 5VA',
   'refrigerator-leaking-water': 'Refrigerator Leaking Water? Next Steps | 5VA',
   'freezer-not-freezing': 'Freezer Not Freezing? Food & Repair Guide | 5VA',
   'appliance-repair-visit-checklist': 'Appliance Repair Visit Checklist | 5VA',
-  'refrigerator-not-cooling': 'Refrigerator Not Cooling? What to Check First | 5VA',
-  'washer-not-draining': 'Washer Not Draining? A Practical Checklist | 5VA',
+  'refrigerator-not-cooling': 'Refrigerator Not Cooling? Freezer and Fridge Checks | 5VA',
+  'washer-not-draining': 'Washer Not Draining? Standing Water and Drain Errors | 5VA',
   'appliance-repair-or-replace': 'Repair or Replace an Appliance? Cost Calculator | 5VA',
 };
 const imageDescriptions: Record<string, string> = {
+  'dryer-squeaking': 'Closed stainless steel clothes dryer beside folded towels',
+  'washing-machine-smells': 'Open front-load washer showing the rubber door gasket and steel drum',
   'dryer-not-drying': 'Open household dryer with damp cream towels inside',
   'dishwasher-leaking': 'Closed stainless steel dishwasher with a small puddle below the door',
   'ice-maker-not-working':
@@ -498,6 +504,8 @@ const newGuides: JournalInput[] = [
   },
 ];
 const inputs: JournalInput[] = [
+  dryerSqueakingGuide,
+  washerOdorGuide,
   ...repairSymptomGuides,
   ...symptomGuides,
   ...costGuides,
@@ -545,11 +553,13 @@ export const articles: JournalArticle[] = inputs.map((article) => {
 // Prioritize what a reader of each guide can do next: narrow the symptom,
 // understand a quote or prepare for an assessment.
 const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
-  'dryer-not-drying': [
-    'dryer-not-heating-philadelphia',
-    'dryer-repair-cost',
-    'washer-not-spinning-philadelphia',
+  'dryer-squeaking': ['dryer-repair-cost', 'dryer-not-heating-philadelphia', 'dryer-wont-start'],
+  'washing-machine-smells': [
+    'washer-not-draining',
+    'washer-leaking-water-philadelphia',
+    'washing-machine-repair-cost',
   ],
+  'dryer-not-drying': ['dryer-not-heating-philadelphia', 'dryer-repair-cost', 'dryer-squeaking'],
   'dishwasher-leaking': [
     'dishwasher-not-draining',
     'dishwasher-not-cleaning',
@@ -585,7 +595,7 @@ const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
     'washer-making-loud-noise',
     'appliance-repair-or-replace',
   ],
-  'dryer-repair-cost': ['dryer-not-drying', 'dryer-wont-start', 'appliance-repair-or-replace'],
+  'dryer-repair-cost': ['dryer-not-drying', 'dryer-wont-start', 'dryer-squeaking'],
   'dishwasher-repair-cost': [
     'dishwasher-leaking',
     'dishwasher-not-cleaning',
@@ -658,6 +668,7 @@ const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
   ],
   'washer-not-draining': [
     'washing-machine-repair-cost',
+    'washing-machine-smells',
     'washer-not-spinning-philadelphia',
     'washer-leaking-water-philadelphia',
   ],

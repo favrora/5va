@@ -490,21 +490,22 @@ export const articles = [
     title: 'Refrigerator Not Cooling? Start Here',
     category: 'Kitchen care',
     description:
-      'Refrigerator warm but the light works? Protect food, separate fresh-food and freezer symptoms, and check normal controls before arranging repair.',
+      'Refrigerator not cooling but the light works? Check safe food temperatures, compare both compartments, and see when to arrange home repair.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-10-26',
+    updatedOn: '2026-11-22',
     sections: [
       {
         heading: 'Protect the food before trying to diagnose the appliance',
         paragraphs: [
           'A working light or familiar running sound does not establish that food is cold enough. Normal refrigerated storage should be 40°F or below. If a suitable appliance thermometer is available, note the reading and time. A display may show a selected setting rather than the present temperature of the food compartment.',
-          'Keep door openings brief and move vulnerable food to reliable cold storage when practical. FoodSafety.gov guidance uses the actual time and temperature history when deciding what to keep. Do not taste food to test safety. A repair appointment and the food decision are separate tasks; repairing the refrigerator cannot reverse earlier temperature exposure.',
+          'Keep door openings brief and move perishables to reliable cold storage if possible. Note the last time you know the food was cold, when you noticed the problem, and any thermometer reading. Use the linked FoodSafety.gov chart to decide what to keep based on the food and its exposure. Do not taste it to test safety or wait for a repair before dealing with it.',
         ],
       },
       {
         heading: 'Describe whether one compartment or both have changed',
         paragraphs: [
           'For a refrigerator-freezer, say whether the freezer still appears to freeze normally, the fresh-food section is warm or both sections are affected. If the appliance is completely dark, mention that separately. Those distinctions help explain the complaint without guessing at a compressor, fan or thermostat.',
+          'On many models, vents circulate cold air between the two compartments. If frozen items are still firm while milk and leftovers are warming, check whether food packages block a visible vent or prevent the refrigerator door from closing. If both compartments are warming, mention that first. This helps the technician decide whether to assess airflow between compartments or start with the broader cooling system.',
         ],
         table: {
           caption: 'Cooling patterns to describe before a service visit',
@@ -526,6 +527,11 @@ export const articles = [
               'Compare the normal controls with the manual',
             ],
             [
+              'Only some shelves are warm or food freezes near a vent',
+              'Which shelves changed and whether packages cover vents',
+              'Clear visible obstructions and describe persistent uneven cooling',
+            ],
+            [
               'Completely dark appliance',
               'Any outage or known supply problem',
               'Describe it; do not open wiring or keep resetting power',
@@ -538,6 +544,7 @@ export const articles = [
         paragraphs: [
           'GE advises checking temperature controls and recognizes that settings or model-specific modes can affect cooling. Read the exact manual before changing a control. Write down any message first. Instructions for another refrigerator can use a different dial direction or a different meaning for the same number.',
           'Look for packaging that prevents full door closure and items directly blocking visible interior air vents. You do not need to remove a shelf assembly, cover or rear panel for these observations. Avoid forcing a loaded door or pulling a heavy refrigerator out to inspect the back.',
+          'On some models a cooling-off or showroom mode leaves the lights and display on while cooling is disabled. If the problem started after delivery or an interruption, compare the display message with the manual for the exact model. Save a photo before changing anything. If the guide describes a cooling mode, follow those instructions instead of using a reset sequence from a different brand.',
         ],
       },
       {
@@ -551,6 +558,7 @@ export const articles = [
         heading: 'Record noises, frost and leaking as additional symptoms',
         paragraphs: [
           'Photograph an existing message or visible frost from normal access. If a new sound was already recorded safely, keep the clip. Say whether water appeared on the floor, whether a dispenser changed and which symptom came first. These details are more useful than a list of suspected replacement parts.',
+          'Note where the frost appears. A light dusting on an opened food package and a heavy layer that returns on the same interior surface are different observations. A frost photo, two compartment readings if available, and a note about recent door closure give a technician more to work with than a photo of the control panel alone.',
           'Do not chip ice, heat frozen components, remove panels or attempt refrigerant work. Stay clear of damaged electrical equipment or water near a cord or outlet and obtain appropriate urgent help for an immediate hazard. Keep the appliance installed for a normal repair assessment.',
         ],
         links: [
@@ -562,13 +570,18 @@ export const articles = [
             label: 'If water is also appearing, use the leak guide',
             href: '/blog/refrigerator-leaking-water/',
           },
+          {
+            label: 'If the freezer stays cold but the ice bin is empty',
+            href: '/blog/ice-maker-not-working/',
+          },
         ],
       },
       {
         heading: 'Plan an assessment and an informed repair decision',
         paragraphs: [
           'Have the accessible model, symptom timeline, ZIP code and installation overview ready. Mention built-in cabinetry, stairs or tight access. If the model label cannot be reached safely, say so. Confirm who can approve the visit and proposed work for a rental.',
-          'Ask what the findings mean, what a repair would address and what charges apply. An online symptom cannot establish a fixed price or whether repair is suitable. If comparing replacement, include fit and installation in the decision rather than only the advertised appliance price. 5VA provides household repair and does not sell replacement refrigerators or retail parts.',
+          'A useful first message is “Fresh-food section warm since last night, freezer items still firm, light on, no error, ZIP 19115.” If you have a thermometer reading, include it and the time you took it. 5VA comes to homes in covered Philadelphia ZIPs, throughout Montgomery County and in selected areas of Pennsylvania and New Jersey.',
+          'Ask what the visit includes and which charges apply before booking. After inspection, compare the proposed repair with the cost of replacing and installing an appliance that fits. 5VA repairs household refrigerators at home. Use the coverage page to confirm your address before arranging a visit.',
         ],
         links: [
           {
@@ -580,8 +593,12 @@ export const articles = [
             href: '/blog/freezer-not-freezing/',
           },
           {
-            label: 'Compare repair with replacement',
-            href: '/blog/appliance-repair-or-replace/',
+            label: 'Understand a refrigerator repair estimate',
+            href: '/blog/refrigerator-repair-cost/',
+          },
+          {
+            label: 'Check 5VA home-visit coverage',
+            href: '/service-areas/',
           },
         ],
       },
@@ -594,6 +611,10 @@ export const articles = [
       {
         q: 'Is the display setting the actual temperature?',
         a: 'Not necessarily. Displays vary by model. Check the manual and distinguish a selected target from an actual reading when reporting the problem.',
+      },
+      {
+        q: 'Why is my refrigerator warm while the freezer is still cold?',
+        a: 'On many models the refrigerator depends on airflow from the freezer. Check for packages covering visible vents or blocking the door. If the fresh-food section stays warm, record both compartment conditions and arrange an assessment.',
       },
       {
         q: 'How long can I wait for it to cool again?',
@@ -610,6 +631,10 @@ export const articles = [
         url: 'https://products.geappliances.com/appliance/gea-support-search-content?contentId=21631',
       },
       {
+        title: 'Whirlpool: where to look for blocked refrigerator vents',
+        url: 'https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Tips_and_Tricks/How_to_Check_the_Air_Vents_for_Blockage_-_Ensuring_Proper_Air_Flow',
+      },
+      {
         title: 'USDA: safe refrigerator temperature',
         url: 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/refrigeration',
       },
@@ -624,9 +649,9 @@ export const articles = [
     title: 'Washer Not Draining? What to Check Before You Call',
     category: 'Laundry care',
     description:
-      'Washer left full of water or clothes simply too wet? Separate drainage from a missed spin and gather the details needed for a safe repair assessment.',
+      'Washer not draining? Find out what standing water, a drain error, wet clothes or a backed-up standpipe can tell you before arranging repair.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-10-26',
+    updatedOn: '2026-11-22',
     sections: [
       {
         heading: 'Separate standing water from very wet clothes',
@@ -642,6 +667,11 @@ export const articles = [
               'Visible water in the drum',
               'Cycle stage, displayed message and whether draining was heard',
               'A drainage assessment',
+            ],
+            [
+              'Water drains partway, then the same code returns',
+              'How far the water level dropped and whether the pump kept sounding',
+              'Record possible slow drainage before trying another load',
             ],
             [
               'Wet clothing; little visible water',
@@ -666,6 +696,7 @@ export const articles = [
         paragraphs: [
           'Whirlpool identifies cycle settings, load balance and excess detergent among reasons laundry can retain water. Record the selected program, whether it used low or no spin and whether the load was unusually bulky. This can help explain wet clothes without treating every result as a pump failure.',
           'Keep the detergent product and amount in your notes, especially after a change or when heavy foam appeared. Do not add a cleaner or keep running rinse cycles through an unexplained fault. If no water remains but spin repeatedly fails, the separate spin guide is the more focused starting point.',
+          'Write down the exact code and brand. For example, LG describes OE on supported front-load models as a drain error. The machine detected a problem emptying the tub. A restricted hose, a clogged drain path or a backed-up household drain can cause the same complaint. A hum tells you what you heard during the cycle, but it does not tell you whether the water moved.',
         ],
         links: [
           {
@@ -679,13 +710,14 @@ export const articles = [
         paragraphs: [
           'Say whether the washer drains to a wall standpipe or a laundry sink, if visible. Mention a recent installation or move and whether a nearby sink or drain also backed up. The washer and the building drain are different parts of the system; one service may not resolve both.',
           'From normal dry access, you may notice an external hose that looks sharply bent. Describe it rather than moving the washer or changing the routing. Required hose height and arrangement depend on the model. Do not use measurements copied from a different product or loosen a connection to test water flow.',
+          'Where water appeared first can guide the next call. Water bubbling up over the rim of a visible standpipe or backing up into a laundry sink during the drain stage points toward a building drain problem. Water that stays in the drum while the surrounding floor and sink stay dry calls for a washer and drain-path assessment. If you saw a puddle only after the cycle, tell the technician where you first found it and whether the tub emptied.',
         ],
       },
       {
         heading: 'Do not assume a drain filter is an easy universal fix',
         paragraphs: [
           'Whirlpool explains that washer filter locations vary and some models do not have a user-accessible filter. Opening one can release retained or hot water. A small panel on the front is not, by itself, an instruction to open it while the drum is full.',
-          'Use the exact manual for normal user maintenance. If the drainage procedure, access or water collection is unclear, leave it for professional help. Do not remove cabinet panels, reach under the appliance or bypass a door or lid lock. Keep the original water and message history for the technician.',
+          'Use the exact manual for normal user maintenance. Some front-load manuals give a separate procedure for safely collecting residual water before a filter is removed. If the water is hot, the washer is full, floor access is tight or the model-specific procedure is unclear, stop and ask for help. Do not remove cabinet panels, reach under the appliance or bypass a door or lid lock.',
         ],
       },
       {
@@ -705,7 +737,8 @@ export const articles = [
         heading: 'Prepare for a household washer repair visit',
         paragraphs: [
           'Provide the model if safely accessible, symptom timeline, display photo and ZIP code. Mention stacked laundry, an upper floor, tight closet or retained water. For a rental, establish who can approve assessment and work. Leave the machine installed and clear loose belongings from the dry access route.',
-          'Ask how any visit fee works and what the proposed repair will address after inspection. A drainage symptom does not establish the correct pump, price or suitability of repair. 5VA assesses household washers; laundromat equipment and retail spare-parts sales are outside the service.',
+          'A useful description is “Front load, water still visible after rinse, OE on the display, humming for a short time, no water on the floor.” If the same thing happens intermittently, report which cycles or loads were affected. For a home visit in a covered Philadelphia ZIP, Montgomery County or another listed area, call or text 5VA with those details and confirm the visit terms before booking.',
+          'After inspection, ask what part of the drain path the repair would address and what is included in the quote. If a building drain needs separate work, clarify that before comparing appliance repair estimates.',
         ],
         links: [
           {
@@ -715,6 +748,14 @@ export const articles = [
           {
             label: 'Use the appointment preparation checklist',
             href: '/blog/appliance-repair-visit-checklist/',
+          },
+          {
+            label: 'Read how washer repair estimates are compared',
+            href: '/blog/washing-machine-repair-cost/',
+          },
+          {
+            label: 'Check 5VA home-visit coverage',
+            href: '/service-areas/',
           },
         ],
       },
@@ -732,6 +773,10 @@ export const articles = [
         q: 'Should I open a front drain filter?',
         a: 'Not from a generic checklist. Access and drainage differ by model, and retained water can spill. Leave it closed when the correct procedure and safe collection are unclear.',
       },
+      {
+        q: 'Should I call an appliance technician or a plumber?',
+        a: 'If water backs up out of a standpipe or laundry sink, describe the building-drain backup to a plumber. If water stays inside the drum with a drain error and no visible backup, start with the washer and its drain path.',
+      },
     ],
     sources: [
       {
@@ -741,6 +786,10 @@ export const articles = [
       {
         title: 'Whirlpool: excessive suds in a front-load washer',
         url: 'https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Tips_and_Tricks/Excessive_Suds_in_a_Front_Load_Washer',
+      },
+      {
+        title: 'LG: front-load washer OE errors and hot water precautions',
+        url: 'https://www.lg.com/us/support/help-library/if-your-front-load-washer-is-not-draining-and-shows-an-oe-error-code-CT10000012-20155469526265',
       },
     ],
   },

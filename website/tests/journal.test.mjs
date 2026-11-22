@@ -7,6 +7,8 @@ import { costGuides } from '../src/data/cost-guides.ts';
 import { symptomGuides } from '../src/data/symptom-guides.ts';
 
 const newRepairTopics = {
+  'dryer-squeaking': 'dryer-repair',
+  'washing-machine-smells': 'washer-repair',
   'dryer-not-drying': 'dryer-repair',
   'dishwasher-leaking': 'dishwasher-repair',
   'washer-making-loud-noise': 'washer-repair',
@@ -46,8 +48,8 @@ const originalSlugs = [
 ];
 const normalize = (value) => value.trim().replace(/\s+/g, ' ').toLowerCase();
 
-test('the journal has twenty-five appliance guides and preserves the original appliance topics', () => {
-  assert.equal(articles.length, 25);
+test('the journal has twenty-seven appliance guides and preserves the original appliance topics', () => {
+  assert.equal(articles.length, 27);
   assert.deepEqual(
     articles
       .slice(0, newRepairCount)

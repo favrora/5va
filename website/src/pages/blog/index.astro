@@ -4,6 +4,44 @@ import JournalCard from '../../components/JournalCard.astro';
 import CTA from '../../components/CTA.astro';
 import Icon from '../../components/Icon.astro';
 import { articles } from '../../data/journal';
+const guideGroups = [
+  {
+    appliance: 'Refrigerators',
+    serviceLabel: 'Refrigerator repair',
+    service: 'refrigerator-repair',
+    guides: [
+      { slug: 'refrigerator-not-cooling', label: 'Refrigerator not cooling' },
+      { slug: 'ice-maker-not-working', label: 'Water flows but there’s no ice' },
+    ],
+  },
+  {
+    appliance: 'Washing machines',
+    serviceLabel: 'Washer repair',
+    service: 'washer-repair',
+    guides: [
+      { slug: 'washer-not-draining', label: 'Washer not draining' },
+      { slug: 'washing-machine-smells', label: 'Washing machine smells' },
+    ],
+  },
+  {
+    appliance: 'Dryers',
+    serviceLabel: 'Dryer repair',
+    service: 'dryer-repair',
+    guides: [
+      { slug: 'dryer-not-heating-philadelphia', label: 'Dryer not heating' },
+      { slug: 'dryer-squeaking', label: 'Dryer squeaking' },
+    ],
+  },
+  {
+    appliance: 'Dishwashers',
+    serviceLabel: 'Dishwasher repair',
+    service: 'dishwasher-repair',
+    guides: [
+      { slug: 'dishwasher-not-draining', label: 'Dishwasher not draining' },
+      { slug: 'dishwasher-leaking', label: 'Dishwasher leaking' },
+    ],
+  },
+];
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
@@ -20,7 +58,7 @@ const schema = {
 ---
 
 <Layout
-  title="Appliance Repair Blog | Philadelphia Tips & Planning | 5VA"
+  title="Appliance Troubleshooting and Repair Guides | 5VA"
   description="Practical household appliance guides: refrigerator cooling, washer drainage, dryer heat, dishwasher problems, and planning repair in Philadelphia, PA, and NJ."
   schema={schema}
 >
@@ -43,6 +81,27 @@ const schema = {
   </section>
   <section class="section">
     <div class="container">
+      <nav class="guide-navigation" aria-labelledby="guide-navigation-title">
+        <h2 id="guide-navigation-title">Find a guide by appliance</h2>
+        <div class="guide-navigation-grid">
+          {guideGroups.map(({ appliance, service, serviceLabel, guides }) => (
+            <div class="guide-navigation-card">
+              <h3>{appliance}</h3>
+              <ul>
+                {guides.map(({ slug, label }) => (
+                  <li>
+                    <a href={`/blog/${slug}/`}>{label}</a>
+                  </li>
+                ))}
+              </ul>
+              <a class="text-link" href={`/services/${service}/`}>
+                {serviceLabel}
+                <Icon name="arrow" size={16} />
+              </a>
+            </div>
+          ))}
+        </div>
+      </nav>
       <div class="journal-toolbar">
         <div class="filter-bar" id="journal-filters" role="group" aria-label="Filter guides" hidden>
           <button
@@ -103,3 +162,39 @@ const schema = {
     );
   </script>
 </Layout>
+
+<style>
+  .guide-navigation {
+    margin-block-end: clamp(2rem, 5vw, 3.75rem);
+  }
+  .guide-navigation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+  }
+  .guide-navigation-card {
+    min-width: 0;
+    padding: 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+  }
+  .guide-navigation-card h3 {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+  .guide-navigation-card ul {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0.625rem 0;
+    padding: 0;
+    list-style: none;
+  }
+  .guide-navigation-card a {
+    padding-block: 0.625rem;
+  }
+  .guide-navigation-card li a {
+    display: inline-block;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

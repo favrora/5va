@@ -368,21 +368,21 @@ export const localGuides = [
   },
   {
     slug: 'dryer-not-heating-philadelphia',
-    title: 'Dryer Not Heating? What to Note Before a Repair Visit',
+    title: 'Dryer Not Heating? What a Cold Cycle Tells You',
     category: 'Laundry care',
-    primaryKeyword: 'dryer not heating Philadelphia',
+    primaryKeyword: 'dryer not heating',
     relatedServices: ['dryer-repair', 'washer-repair'],
     description:
-      'Dryer turns but does not heat, or needs repeated cycles? Separate the symptom, check normal settings and prepare for a household dryer assessment.',
+      'Dryer runs but stays cold? Compare cycle settings and electric or gas supply clues, then know when to book in-home dryer repair near Philadelphia.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-10-26',
+    updatedOn: '2026-11-22',
     takeaway:
-      'A turning drum does not confirm heating. Record the selected cycle, whether there was no heat or slow drying, and whether clothes entered unusually wet. Stop use for burning smells, overheating or other hazards.',
+      'If the drum turns but a normally heated cycle stays cold, note the program and dryer type. A conventional electric dryer can tumble with partial power, and a gas dryer can tumble without burner heat. Leave the connections in place and stop using the dryer if you notice a burning smell, unusual heat or tripping power.',
     sections: [
       {
         heading: 'Separate three different drying complaints',
         paragraphs: [
-          'A load that stays wet does not automatically need a heating element. Explain whether the dryer seemed completely cold, produced warmth but dried slowly, or stopped before the expected end. Describe the last ordinary load, not a new test load. A changed drying result is useful even when no error appears.',
+          'Use the last ordinary load to describe the problem. If you only felt the laundry after the program ended, mention that. A cool finish can be part of a heated cycle, while a long cycle with warm, damp clothes suggests a different investigation. An unexpected stop with time still on the display also deserves its own description.',
         ],
         table: {
           caption: 'Describe the result before choosing a repair',
@@ -410,6 +410,10 @@ export const localGuides = [
             ],
           ],
         },
+        links: [
+          { label: 'If the drum is warm but clothes stay damp', href: '/blog/dryer-not-drying/' },
+          { label: 'If the dryer never begins to tumble', href: '/blog/dryer-wont-start/' },
+        ],
       },
       {
         heading: 'Read the cycle and heat setting first',
@@ -419,16 +423,24 @@ export const localGuides = [
         ],
       },
       {
-        heading: 'Include the washer result and the type of dryer',
+        heading: 'Use the dryer type to explain the first cold load',
         paragraphs: [
-          'Say if clothes went into the dryer much wetter than usual. A missed washer spin can change the drying task and make a separate dryer problem harder to describe. Keep the observations distinct: wet clothes from the washer and a dryer with no heat are not automatically one fault.',
-          'State whether the dryer is gas, electric, a heat-pump model or an all-in-one unit, if you already know. If you do not, provide the model or installation photo. Do not inspect wiring, test voltage, disturb gas connections or move stacked laundry to establish the type.',
+          'Conventional electric dryer: many full-size US models can still turn on and tumble when only part of the electrical supply is available. Note a recent move, outage, outlet work or a breaker that tripped. A qualified electrician can assess the supply if it is in doubt. Do not use a meter on the outlet or open the cord cover to investigate.',
+          'Gas dryer: the motor and controls can run even when the burner gets no usable gas. Mention recent utility or installation work, or an existing display code. A qualified professional can separate a supply issue from an ignition or heating problem. Leave the gas connection and shutoff alone. If you smell gas, leave and call your utility or emergency services from a safe location.',
+          'Heat-pump, compact or all-in-one unit: use the exact model number. These designs can operate at different temperatures and use different electrical supplies. Say whether the machine dried the same kind of load on that setting before. Keep an unusually wet load from the washer separate in your notes, since it can increase drying time even when the dryer heats.',
         ],
         links: [
           {
             label: 'If the washer leaves wet clothes, read the spin guide',
             href: '/blog/washer-not-spinning-philadelphia/',
           },
+        ],
+      },
+      {
+        heading: 'Tell the repair provider what changed around the fault',
+        paragraphs: [
+          'Loss of heat on the first run after installation points the conversation toward the setup. If the dryer heated normally for months and stopped in the middle of ordinary use, say when you last remember a warm load. A dryer that warms at first and then goes cold well ahead of the expected finish presents a third pattern. Report any warning or unusual heat around the cabinet from the last use.',
+          'Example for a first call: “Electric dryer in a stacked closet. It tumbled on our regular cycle but the load stayed cold after an outage. The display completed the program. I have the model number.” For intermittent heat, add whether the drying time gradually grew longer. Those details help decide whether to start with the appliance, its electrical supply or an exhaust check.',
         ],
       },
       {
@@ -449,7 +461,7 @@ export const localGuides = [
         heading: 'Prepare the appointment around the actual installation',
         paragraphs: [
           'Have the model, program, symptom and ZIP code ready. Add a display photo, whether the dryer is stacked or in a closet, and whether the issue began after a move. For a rental, confirm who can approve the assessment and proposed work. Leave the appliance and its connections in place.',
-          '5VA assesses residential household dryers. Commercial laundry equipment is outside the service. Discuss any visit charge and the findings before authorizing repair; the cause and price cannot be established from “no heat” alone.',
+          '5VA assesses household dryers at homes in Philadelphia ZIPs 19115 and 19116, throughout Montgomery County, and in other listed Pennsylvania and New Jersey ZIPs. Call or text to confirm coverage and what the diagnostic visit includes. If repair is suitable, review the cost and proposed work after inspection before authorizing anything.',
         ],
         links: [
           {
@@ -457,16 +469,17 @@ export const localGuides = [
             href: '/services/dryer-repair/',
           },
           {
-            label: 'Prepare for the repair visit',
-            href: '/blog/appliance-repair-visit-checklist/',
+            label: 'Understand what can affect dryer repair cost',
+            href: '/blog/dryer-repair-cost/',
           },
+          { label: 'See the ZIPs and areas covered for home visits', href: '/service-areas/' },
         ],
       },
     ],
     faqs: [
       {
-        q: 'Can the drum turn when heating does not work?',
-        a: 'Yes. Drum movement does not establish that the requested heat is being produced. Report the cycle and result without opening the appliance.',
+        q: 'Can an electric dryer run with a power supply problem?',
+        a: 'Yes. Many conventional models can tumble when only part of the supply is available. If you noticed a tripped breaker, recent electrical work or a new installation, report that along with the cycle and model. Keep electrical testing and connection checks for a qualified professional.',
       },
       {
         q: 'Does slow drying prove that a heater failed?',
@@ -483,6 +496,10 @@ export const localGuides = [
         url: 'https://producthelp.whirlpool.com/Laundry/Dryers/Product_Info/Dryer_Product_Assistance/Dryer_is_Not_Heating',
       },
       {
+        title: 'GE Appliances: electric dryer runs without heating',
+        url: 'https://products.geappliances.com/appliance/gea-support-search-content?contentId=16921',
+      },
+      {
         title: 'CPSC: overheated clothes dryers safety alert',
         url: 'https://www.cpsc.gov/s3fs-public/5022.pdf',
       },
@@ -494,16 +511,16 @@ export const localGuides = [
   },
   {
     slug: 'dishwasher-not-draining',
-    title: 'Dishwasher Not Draining? A Clear Next Step',
+    title: 'Dishwasher Not Draining? What Standing Water Tells You',
     category: 'Kitchen care',
-    primaryKeyword: 'dishwasher not draining repair',
+    primaryKeyword: 'dishwasher not draining',
     relatedServices: ['dishwasher-repair'],
     description:
-      'Dishwasher water remains after a cycle or returns later? Compare the water level, sink behavior and recent changes before arranging repair.',
+      'Standing water after a dishwasher cycle? Compare an interrupted wash, a failed drain and water returning after sink use. Know when to call for repair.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-10-26',
+    updatedOn: '2026-11-22',
     takeaway:
-      'Note whether the program finished, where water remains and whether it returns after sink use. Stop a leaking dishwasher, avoid drain-opening chemicals and keep the installation intact.',
+      'Check where and when you saw water. A little in the recessed sump can be normal for your model. A pool over the tub floor after a completed cycle, or dirty water appearing hours later, deserves attention. Stop using a leaking dishwasher and leave hot or contaminated water alone.',
     sections: [
       {
         heading: 'Describe the water level and when you saw it',
@@ -513,36 +530,51 @@ export const localGuides = [
         ],
         table: {
           caption: 'Standing-water details worth separating',
-          headings: ['Observation', 'What to record', 'What it does not prove'],
+          headings: ['Observation', 'What to record', 'Where to start'],
           rows: [
             [
               'Small amount in the recessed sump',
               'Whether this differs from the manual or usual level',
-              'Every visible drop requires a new pump',
+              'Compare with the model’s normal water level',
             ],
             [
               'Tub floor remains covered after the program',
               'Cycle completion and any displayed message',
-              'Which component needs replacement',
+              'Discuss the dishwasher and its drain path',
             ],
             [
               'Water returns later',
               'Whether sink or disposal use happened first',
-              'The fault is entirely inside the dishwasher',
+              'Describe possible backflow before booking',
             ],
             [
               'Water escapes onto the floor',
               'Timing and safely visible area affected',
-              'Another drain cycle is safe',
+              'Stop use and handle the leak first',
             ],
           ],
         },
       },
       {
+        heading: 'Distinguish a cycle that stopped from water that came back',
+        paragraphs: [
+          'Water seen while the display still showed time remaining may simply be from the active wash stage. If the program ended unexpectedly, note a power interruption, a door that opened or a fault code. Ask for help if the interruption repeats. Fixing an interrupted cycle involves a different question from finding out why the water could not leave a completed cycle.',
+          'If you saw the tub empty and found murky or smelly water hours later, tell the repair provider which sink or disposal was used in between. That sequence is consistent with a drain connection or return-flow issue, especially after plumbing work. Clean water accumulating while idle with no sink activity is worth describing separately, since it can prompt a check of the inlet side. Color is a clue and can change after water mixes with residue.',
+          'Sudsy water matters too. Mention dish soap, a change in detergent or unusual foam around the door. If water falls onto the floor, treat it as a leak and do not run another program for a demonstration.',
+        ],
+        links: [
+          {
+            label: 'If water reaches the floor, start with the dishwasher leak guide',
+            href: '/blog/dishwasher-leaking/',
+          },
+        ],
+      },
+      {
         heading: 'Mention the sink, disposal and recent plumbing work',
         paragraphs: [
           'Whirlpool explains that dishwasher drainage involves the hose and sink or disposal connection as well as appliance components. Tell the technician whether the kitchen sink drains normally, whether other drains are affected and whether the symptom followed sink, disposal or dishwasher installation work.',
-          'This history helps discuss the correct service. A building-drain restriction may need plumbing work rather than an appliance component replacement. Do not loosen a clamp, disconnect the drain hose, remove a disposal plug or pull the dishwasher out to confirm a theory.',
+          'A slow sink or water backing up into both sink bowls points toward a shared drain path. If the sink empties normally and the dishwasher suddenly stopped draining after its usual cycles, an appliance and drain-path assessment is a sensible starting point. A recently replaced disposal with immediate dishwasher drain trouble is a reason to contact the installer and mention the dishwasher connection.',
+          'GE Appliances explains that the drain connection may use a countertop air gap or a raised hose loop, depending on the setup. Note any water escaping at a visible air gap or gather an under-sink photo from a dry, safe position. The installer can check the hose routing and required fittings for your model and local plumbing rules. Leave clamps, panels and disposal connections in place.',
         ],
       },
       {
@@ -563,7 +595,7 @@ export const localGuides = [
         heading: 'Prepare access and the repair decision',
         paragraphs: [
           'Provide the brand, accessible model, ZIP code and a photo of the installation. Mention wet cabinetry, a tight kitchen or a custom panel. Clear loose items from the route when safe, but leave the dishwasher attached and in place. For rentals, confirm who can approve the visit and work.',
-          'Ask what the assessment found, what the proposed repair addresses and whether a separate drain issue remains. A symptom alone cannot establish the required part or price. 5VA repairs household dishwashers and does not service restaurant equipment or sell retail spare parts.',
+          'Lead with the sequence: “The cycle said Complete, the floor of the tub was still covered, and the sink drains normally. It started two days ago after a new disposal.” Ask what the assessment found and whether any part of the plumbing needs separate attention. 5VA assesses household dishwashers at homes in Philadelphia ZIPs 19115 and 19116, Montgomery County, and the other listed PA and NJ ZIPs. Call or text to confirm coverage and discuss the proposed work after diagnosis.',
         ],
         links: [
           {
@@ -571,9 +603,10 @@ export const localGuides = [
             href: '/services/dishwasher-repair/',
           },
           {
-            label: 'Review a repair proposal versus replacement',
-            href: '/blog/appliance-repair-or-replace/',
+            label: 'Understand what affects dishwasher repair estimates',
+            href: '/blog/dishwasher-repair-cost/',
           },
+          { label: 'Check home-visit coverage', href: '/service-areas/' },
         ],
       },
     ],
@@ -595,6 +628,10 @@ export const localGuides = [
       {
         title: 'Whirlpool: dishwasher not draining',
         url: 'https://producthelp.whirlpool.com/Dishwashers/Product_Info/Dishwasher_Product_Assistance/Dishwasher_Not_Draining',
+      },
+      {
+        title: 'GE Appliances: dishwasher drain path and installation details',
+        url: 'https://products.geappliances.com/appliance/gea-support-search-content?contentId=16240',
       },
     ],
   },
