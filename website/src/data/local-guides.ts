@@ -124,7 +124,7 @@ export const localGuides = [
     description:
       'New refrigerator buzz, click, rattle or grinding sound? Compare the timing, cooling and ice-maker behavior before arranging a repair assessment.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-10-26',
+    updatedOn: '2026-11-26',
     takeaway:
       'A new noise matters most in context: when it happens, how it changed and whether cooling changed too. Record from outside the refrigerator; do not remove panels or move it to locate the sound.',
     sections: [
@@ -166,6 +166,19 @@ export const localGuides = [
             ],
           ],
         },
+      },
+      {
+        heading: 'Why is my refrigerator buzzing?',
+        paragraphs: [
+          'A short buzz during ice or water use can come from a valve opening. Whirlpool also describes an ice maker trying to fill when the refrigerator has no water connection. If you already know it was installed without one, check your model’s instructions for turning the ice maker off from the normal controls. Leave the refrigerator, hoses, and valves in place.',
+          'A low buzz that comes and goes after a large grocery load or frequent door openings can accompany normal cooling demand. A new repeated buzz while the doors are closed, weaker water flow, or ice that stopped forming deserves a more specific report. Write down whether the buzz happens only with the dispenser or continues independently. If food is warming at the same time, check temperatures and protect it first.',
+        ],
+        links: [
+          {
+            label: 'Compare refrigerator ice-maker and dispenser symptoms',
+            href: '/blog/ice-maker-not-working/',
+          },
+        ],
       },
       {
         heading: 'Check the cooling complaint separately',
@@ -230,6 +243,10 @@ export const localGuides = [
       {
         title: 'GE Appliances: normal refrigerator sounds',
         url: 'https://products.geappliances.com/appliance/gea-support-search-content?contentId=15901',
+      },
+      {
+        title: 'Whirlpool: refrigerator buzzing, ice-making, and cooling demand',
+        url: 'https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Product_Assistance/Refrigerator_Noise_-_Buzzing',
       },
       {
         title: 'GE Appliances: unusual refrigerator noises',
@@ -375,7 +392,7 @@ export const localGuides = [
     description:
       'Dryer runs but stays cold? Compare cycle settings and electric or gas supply clues, then know when to book in-home dryer repair near Philadelphia.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-11-22',
+    updatedOn: '2026-11-26',
     takeaway:
       'If the drum turns but a normally heated cycle stays cold, note the program and dryer type. A conventional electric dryer can tumble with partial power, and a gas dryer can tumble without burner heat. Leave the connections in place and stop using the dryer if you notice a burning smell, unusual heat or tripping power.',
     sections: [
@@ -416,10 +433,17 @@ export const localGuides = [
         ],
       },
       {
-        heading: 'Read the cycle and heat setting first',
+        heading: 'Whirlpool dryer not heating? Check the cycle you actually ran',
         paragraphs: [
-          'Whirlpool identifies Air Only or Air/Fluff as settings that do not add heat. Check the function selected on your dryer against its own manual and the garment instructions. A cool-down stage at the end of a program is also different from a dryer that never produced the requested heat.',
-          'Photograph the original controls before changing several options. If an ordinary heated cycle previously worked and now does not, that change is worth reporting. Do not repeatedly extend the program to compensate for an unexplained problem. You do not need to reproduce the fault to request an assessment.',
+          'Whirlpool identifies Air Only and Air/Fluff as options that intentionally add no heat. Check the temperature option as well as the cycle name on the display. Timed Dry tells you how the cycle is timed, so consult the manual for the selected temperature. A cool load that comes out after the final cool-down is a different clue from laundry that stayed cold during a normally heated program.',
+          'Photograph the original settings and record whether the drum turned for the whole program. Whirlpool’s no-heat guidance separates conventional electric models from gas models because either can tumble without producing the expected heat for different reasons. If you are unsure which model you have, use a receipt or a dry, reachable model label instead of pulling the unit out to look behind it.',
+          'If the same Whirlpool cycle used to dry a similar load, note the last normal use and the first cold load. Add any display message and whether a warm load took longer before the heat seemed to stop. Keep cord covers, exhaust connections, and fuel lines in place. You can explain all of this without running another test cycle.',
+        ],
+        links: [
+          {
+            label: 'What an airflow problem can change on a vented dryer',
+            href: '/blog/how-to-clean-dryer-vent/',
+          },
         ],
       },
       {
@@ -496,6 +520,10 @@ export const localGuides = [
         url: 'https://producthelp.whirlpool.com/Laundry/Dryers/Product_Info/Dryer_Product_Assistance/Dryer_is_Not_Heating',
       },
       {
+        title: 'Whirlpool: conventional electric dryers that run without heat',
+        url: 'https://producthelp.whirlpool.com/Laundry/Dryers/Dryer/Operation/Not_Heating/Not_Heating_-_Electric_Dryer',
+      },
+      {
         title: 'GE Appliances: electric dryer runs without heating',
         url: 'https://products.geappliances.com/appliance/gea-support-search-content?contentId=16921',
       },
@@ -518,7 +546,7 @@ export const localGuides = [
     description:
       'Standing water after a dishwasher cycle? Compare an interrupted wash, a failed drain and water returning after sink use. Know when to call for repair.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-11-22',
+    updatedOn: '2026-11-26',
     takeaway:
       'Check where and when you saw water. A little in the recessed sump can be normal for your model. A pool over the tub floor after a completed cycle, or dirty water appearing hours later, deserves attention. Stop using a leaking dishwasher and leave hot or contaminated water alone.',
     sections: [
@@ -589,6 +617,17 @@ export const localGuides = [
         paragraphs: [
           'Photograph an error code and note the selected program before clearing messages or changing settings. Say if draining was heard, if the machine stopped with time remaining or if an interruption occurred during the cycle. These observations are more useful than a pump diagnosis based on a sound.',
           'Follow only the normal cancel or recovery procedure in the manual, and do not repeat it when the machine leaks or an electrical concern exists. If the issue recurs after normal operation, leave it stopped and arrange assessment. You do not need another overflow to demonstrate the problem.',
+        ],
+      },
+      {
+        heading: 'Use the exact brand alert to choose what to read next',
+        paragraphs: [
+          'A Bosch E24 code makes the drain path and recent installation worth describing. A Bosch E15 or Samsung LC alert can involve water the protection system detected outside the normal wash area, even if the floor looks dry. If you saw more than one alert, record their order and check the manufacturer instructions for the complete model number.',
+        ],
+        links: [
+          { label: 'Bosch E24 drain alert', href: '/blog/bosch-dishwasher-e24/' },
+          { label: 'Bosch E15 water protection alert', href: '/blog/bosch-dishwasher-e15/' },
+          { label: 'Samsung LC or LE moisture alert', href: '/blog/samsung-dishwasher-lc-code/' },
         ],
       },
       {

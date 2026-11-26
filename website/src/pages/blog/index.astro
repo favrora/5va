@@ -7,42 +7,84 @@ import { articles } from '../../data/journal';
 const guideGroups = [
   {
     appliance: 'Refrigerators',
+    icon: 'fridge',
     serviceLabel: 'Refrigerator repair',
     service: 'refrigerator-repair',
     guides: [
       { slug: 'refrigerator-not-cooling', label: 'Refrigerator not cooling' },
-      { slug: 'ice-maker-not-working', label: 'Water flows but there’s no ice' },
-      { slug: 'fridge-water-filter-replacement', label: 'Replace a refrigerator water filter' },
+      { slug: 'samsung-refrigerator-not-cooling', label: 'Samsung refrigerator not cooling' },
+      { slug: 'refrigerator-freezing-food', label: 'Food freezing in the fridge' },
     ],
   },
   {
     appliance: 'Washing machines',
+    icon: 'washer',
     serviceLabel: 'Washer repair',
     service: 'washer-repair',
     guides: [
-      { slug: 'washer-not-draining', label: 'Washer not draining' },
-      { slug: 'washing-machine-smells', label: 'Washing machine smells' },
-      { slug: 'washing-machine-not-filling-with-water', label: 'Washer not filling with water' },
+      { slug: 'washer-not-draining', label: 'Washer not draining or spinning' },
+      { slug: 'lg-washer-ue-code', label: 'LG washer UE code' },
+      { slug: 'samsung-washer-sc-code', label: 'Samsung washer SC or 5C code' },
     ],
   },
   {
     appliance: 'Dryers',
+    icon: 'dryer',
     serviceLabel: 'Dryer repair',
     service: 'dryer-repair',
     guides: [
       { slug: 'dryer-not-heating-philadelphia', label: 'Dryer not heating' },
-      { slug: 'dryer-squeaking', label: 'Dryer squeaking' },
-      { slug: 'how-to-clean-dryer-vent', label: 'Dryer vent and lint screen checks' },
+      { slug: 'samsung-dryer-not-heating', label: 'Samsung dryer not heating' },
+      { slug: 'dryer-repair-cost', label: 'Dryer repair costs and belt quotes' },
     ],
   },
   {
     appliance: 'Dishwashers',
+    icon: 'dishwasher',
     serviceLabel: 'Dishwasher repair',
     service: 'dishwasher-repair',
     guides: [
-      { slug: 'dishwasher-not-draining', label: 'Dishwasher not draining' },
-      { slug: 'dishwasher-leaking', label: 'Dishwasher leaking' },
-      { slug: 'dishwasher-wont-turn-on', label: 'Dishwasher won’t turn on' },
+      { slug: 'dishwasher-not-getting-water', label: 'Dishwasher not filling' },
+      { slug: 'samsung-dishwasher-lc-code', label: 'Samsung dishwasher LC' },
+      { slug: 'bosch-dishwasher-e15', label: 'Bosch dishwasher E15' },
+      { slug: 'bosch-dishwasher-e24', label: 'Bosch dishwasher E24' },
+    ],
+  },
+  {
+    appliance: 'Freezers',
+    icon: 'freezer',
+    serviceLabel: 'Freezer repair',
+    service: 'freezer-repair',
+    guides: [
+      { slug: 'freezer-not-freezing', label: 'Freezer not freezing' },
+      { slug: 'how-to-defrost-a-freezer', label: 'Defrost a freezer safely' },
+    ],
+  },
+  {
+    appliance: 'Ice makers',
+    icon: 'ice',
+    serviceLabel: 'Ice maker repair',
+    service: 'ice-maker-repair',
+    guides: [
+      { slug: 'ice-maker-not-working', label: 'Water flows but there’s no ice' },
+      { slug: 'whirlpool-ice-maker-not-working', label: 'Whirlpool ice maker not working' },
+      { slug: 'samsung-ice-maker-not-working', label: 'Samsung ice maker not working' },
+    ],
+  },
+  {
+    appliance: 'Ovens and stoves',
+    icon: 'oven',
+    serviceLabel: 'Oven and stove repair',
+    service: 'oven-stove-repair',
+    guides: [{ slug: 'oven-not-heating', label: 'Oven not heating' }],
+  },
+  {
+    appliance: 'Microwaves',
+    icon: 'microwave',
+    serviceLabel: 'Microwave repair',
+    service: 'microwave-repair',
+    guides: [
+      { slug: 'microwave-not-heating-philadelphia', label: 'Microwave runs but doesn’t heat' },
     ],
   },
 ];
@@ -73,15 +115,19 @@ const schema = {
         <span>/</span>
         <span>Blog</span>
       </div>
-      <h1>The 5VA Appliance Repair blog</h1>
+      <h1>Appliance troubleshooting and repair guides</h1>
       <p class="lead">
-        Clear next steps for kitchen and laundry problems. Learn what to record safely, how to
-        prepare for a visit, and when to discuss a residential appliance repair. Our guides are
-        published by <a href="/about/">5VA Appliance Repair</a>.
+        Find your symptom or error code, see what you can check safely, and know when to arrange
+        service. Practical guidance from <a href="/about/">5VA Appliance Repair</a>.
       </p>
-      <a class="text-link" href="/blog/appliance-repair-or-replace/#repair-or-replace-calculator">
-        Compare repair and replacement costs <Icon name="arrow" size={18} />
-      </a>
+      <div class="guide-hub-actions">
+        <a class="button button-dark" href="#guide-navigation-title">
+          Browse by appliance
+        </a>
+        <a class="text-link" href="/blog/appliance-repair-or-replace/#repair-or-replace-calculator">
+          Compare repair and replacement costs <Icon name="arrow" size={18} />
+        </a>
+      </div>
     </div>
   </section>
   <section class="section">
@@ -89,9 +135,14 @@ const schema = {
       <nav class="guide-navigation" aria-labelledby="guide-navigation-title">
         <h2 id="guide-navigation-title">Find a guide by appliance</h2>
         <div class="guide-navigation-grid">
-          {guideGroups.map(({ appliance, service, serviceLabel, guides }) => (
+          {guideGroups.map(({ appliance, icon, service, serviceLabel, guides }) => (
             <div class="guide-navigation-card">
-              <h3>{appliance}</h3>
+              <h3>
+                <span class="guide-navigation-icon">
+                  <Icon name={icon} size={21} />
+                </span>
+                {appliance}
+              </h3>
               <ul>
                 {guides.map(({ slug, label }) => (
                   <li>
@@ -169,6 +220,13 @@ const schema = {
 </Layout>
 
 <style>
+  .guide-hub-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1.5rem;
+  }
   .guide-navigation {
     margin-block-end: clamp(2rem, 5vw, 3.75rem);
   }
@@ -179,13 +237,29 @@ const schema = {
   }
   .guide-navigation-card {
     min-width: 0;
-    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(1rem, 2.5vw, 1.375rem);
     border: 1px solid var(--line);
-    border-radius: 1rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
   }
   .guide-navigation-card h3 {
     margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
     font-size: 1.125rem;
+  }
+  .guide-navigation-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 2.5rem;
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    background: var(--surface-soft);
   }
   .guide-navigation-card ul {
     display: grid;
@@ -193,6 +267,9 @@ const schema = {
     margin: 0.625rem 0;
     padding: 0;
     list-style: none;
+  }
+  .guide-navigation-card > .text-link {
+    margin-top: auto;
   }
   .guide-navigation-card a {
     padding-block: 0.625rem;

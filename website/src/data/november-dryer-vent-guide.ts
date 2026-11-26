@@ -7,6 +7,7 @@ type Guide = Pick<
   | 'category'
   | 'description'
   | 'publishedOn'
+  | 'updatedOn'
   | 'primaryKeyword'
   | 'relatedServices'
   | 'takeaway'
@@ -22,6 +23,7 @@ export const novemberDryerVentGuide: Guide = {
   description:
     'Learn what you can safely clear at the lint screen and a ground-level vent hood, when the duct needs professional cleaning, and when to seek dryer repair.',
   publishedOn: '2026-11-22',
+  updatedOn: '2026-11-26',
   primaryKeyword: 'how to clean dryer vent',
   relatedServices: ['dryer-repair'],
   takeaway:
@@ -92,6 +94,10 @@ export const novemberDryerVentGuide: Guide = {
         {
           label: 'Compare causes when a dryer has no heat',
           href: '/blog/dryer-not-heating-philadelphia/',
+        },
+        {
+          label: 'If a Samsung dryer stayed cold or displayed a vent code',
+          href: '/blog/samsung-dryer-not-heating/',
         },
         { label: 'Arrange an in-home dryer assessment', href: '/services/dryer-repair/' },
         { label: 'Check the home-visit ZIP codes', href: '/service-areas/' },

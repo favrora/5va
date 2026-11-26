@@ -16,6 +16,7 @@
   --radius-lg: 28px;
   --shadow-card: 0 4px 20px #153c3106;
   --shadow-raised: 0 18px 42px #153c3110;
+  --shadow-glass: inset 0 1px 0 #ffffffeb, 0 1px 4px #153c310c;
   --shadow-header: 0 8px 18px -10px #102f2938, 0 2px 4px #102f290a;
   --space-1: 4px;
   --space-2: 8px;
@@ -134,7 +135,7 @@ summary {
   transform: translateX(4px);
 }
 
-/* A compact navigation shell, with a solid fallback for translucent surfaces. */
+/* Navigation surfaces use an opaque base and enhance to glass where supported. */
 .topbar {
   background: var(--forest-deep);
 }
@@ -1869,12 +1870,53 @@ summary {
 /* Editorial home and compact navigation: a warm, tangible appliance-repair identity. */
 .site-header {
   background: var(--paper);
+  box-shadow: var(--shadow-header);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  box-shadow: var(--shadow-header);
 }
 .header-inner {
   height: 76px;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
+    .site-header {
+      background: linear-gradient(115deg, #fbfaf6f8, #fbfaf6df 72%, #f4f7edf2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.25);
+      backdrop-filter: blur(16px) saturate(1.25);
+    }
+  }
+}
+@media (min-width: 951px) {
+  .desktop-nav {
+    gap: 3px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    background: linear-gradient(155deg, #fffdfb, #edf2e9);
+    box-shadow: var(--shadow-glass);
+  }
+  .desktop-nav > a {
+    display: grid;
+    place-items: center;
+    min-height: 40px;
+    padding: 7px clamp(0.65rem, 1.3vw, 1.15rem);
+    border-radius: 100px;
+    white-space: nowrap;
+    transition:
+      background-color var(--link-motion),
+      color var(--link-motion);
+  }
+  .desktop-nav > a::after {
+    display: none;
+  }
+  .desktop-nav > a:is(:hover, :focus-visible) {
+    color: var(--ink);
+    background-color: #e5ecdf;
+  }
+  .desktop-nav > a[aria-current] {
+    color: var(--paper);
+    background-color: var(--ink);
+  }
 }
 .header-call .header-call-mobile,
 .hero-call-action .hero-call-mobile {
@@ -1953,12 +1995,29 @@ summary {
   max-height: 100dvh;
   padding: 0 0 24px;
   border-radius: 24px 0 0 24px;
+  background: linear-gradient(155deg, #fffdf9 0%, var(--paper) 55%, #eef3ea 100%);
+  box-shadow: -24px 0 80px #102f2942;
   overflow-y: auto;
 }
 .mobile-menu::backdrop {
   background: #102f2980;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu[open] {
+    animation: drawer-enter 230ms var(--ease-out) 1;
+  }
+}
+@keyframes drawer-enter {
+  from {
+    transform: translateX(1rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 .drawer-head {
   padding: 20px 24px;
@@ -1974,43 +2033,51 @@ summary {
   height: 64px;
 }
 .mobile-menu nav {
+  display: grid;
   margin: 0;
   padding: 0 24px;
+  gap: 4px;
 }
 .mobile-menu nav a {
-  padding: 16px 0;
-  min-height: 58px;
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  padding: 7px 10px;
+  min-height: 48px;
+  font-size: clamp(1rem, 4vw, 1.25rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
   justify-content: flex-start;
   gap: 12px;
-  border-color: #dce4d6;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  transition:
+    background-color var(--link-motion),
+    border-color var(--link-motion);
 }
-.mobile-menu nav a:hover,
-.mobile-menu nav a[aria-current] {
-  color: #416742;
+.mobile-menu nav a:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--ink);
+  background: #edf2e7;
+  border-color: var(--line);
 }
-.mobile-menu nav a[aria-current]::before {
-  content: '';
-  flex: 0 0 6px;
-  width: 6px;
-  height: 6px;
+.drawer-link-icon {
+  display: grid;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  place-items: center;
   border-radius: 50%;
-  background: #527d44;
+  color: var(--ink);
+  background: #e6edde;
+}
+.mobile-menu nav a[aria-current] .drawer-link-icon {
+  color: var(--paper);
+  background: var(--ink);
 }
 .drawer-contact {
-  margin: 24px 24px 0;
-  padding: 20px;
-  border-radius: 20px;
+  margin: 20px 24px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: #edf2e5;
-}
-.drawer-contact > p {
-  font-size: 17px;
-  line-height: 1.5;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 16px;
+  box-shadow: var(--shadow-glass);
 }
 .drawer-contact .button {
   display: flex;
@@ -2041,7 +2108,9 @@ summary {
 
 .repair-hero.repair-hero-editorial {
   color: var(--ink);
-  background: radial-gradient(ellipse at 88% 14%, #f5dfa253, transparent 52%), var(--paper);
+  background:
+    radial-gradient(ellipse at 88% 8%, #f4db914f, transparent 52%),
+    radial-gradient(ellipse at 12% 98%, #dce8d36b, transparent 50%), var(--paper);
   padding-block: 56px 36px;
   border-bottom: 1px solid var(--line);
 }
@@ -2269,12 +2338,13 @@ summary {
 
 .site-footer {
   padding: 36px 0 22px;
+  background: linear-gradient(155deg, #102f29 50%, #153b30);
 }
 .footer-top {
   display: grid;
-  grid-template-columns: 1.15fr 0.75fr 1.1fr;
+  grid-template-columns: 1.1fr 1fr 0.8fr 1.12fr;
   align-items: start;
-  gap: 42px;
+  gap: clamp(20px, 3.5vw, 42px);
   padding-bottom: 26px;
 }
 .footer-identity .brand-light .official-logo {
@@ -2296,6 +2366,10 @@ summary {
   grid-template-columns: 1fr;
   gap: 4px;
   padding-top: 9px;
+}
+.footer-links h2 {
+  color: #f5f7ee;
+  margin: 0 0 4px;
 }
 .footer-links a {
   display: inline-flex;
@@ -2564,7 +2638,7 @@ summary {
     padding-bottom: 22px;
   }
   .footer-top > div:first-child {
-    grid-column: auto;
+    grid-column: 1 / -1;
   }
   .footer-identity .brand-light .official-logo {
     width: 100px;

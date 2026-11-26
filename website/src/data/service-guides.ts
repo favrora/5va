@@ -11,17 +11,28 @@ const compareCosts: ServiceGuide = {
 export const serviceGuides: Record<string, ServiceGuide[]> = {
   'refrigerator-repair': [
     {
-      label: 'Replacing a refrigerator water filter',
-      href: '/blog/fridge-water-filter-replacement/',
+      label: 'What to do if your refrigerator is not cooling',
+      href: '/blog/refrigerator-not-cooling/',
     },
-    { label: 'Water dispenses but the ice maker stopped', href: '/blog/ice-maker-not-working/' },
-    { label: 'Refrigerator not cooling', href: '/blog/refrigerator-not-cooling/' },
-    { label: 'Refrigerator leaking water', href: '/blog/refrigerator-leaking-water/' },
     {
-      label: 'Refrigerator making an unusual noise',
+      label: 'Find where a refrigerator is leaking water',
+      href: '/blog/refrigerator-leaking-water/',
+    },
+    {
+      label: 'Identify when a refrigerator makes an unusual noise',
       href: '/blog/refrigerator-making-noise-philadelphia/',
     },
     { label: 'What affects refrigerator repair cost', href: '/blog/refrigerator-repair-cost/' },
+    {
+      label: 'Samsung refrigerator not cooling',
+      href: '/blog/samsung-refrigerator-not-cooling/',
+    },
+    { label: 'Refrigerator freezing food', href: '/blog/refrigerator-freezing-food/' },
+    { label: 'Water dispenses but the ice maker stopped', href: '/blog/ice-maker-not-working/' },
+    {
+      label: 'Replacing a refrigerator water filter',
+      href: '/blog/fridge-water-filter-replacement/',
+    },
   ],
   'washer-repair': [
     {
@@ -33,6 +44,8 @@ export const serviceGuides: Record<string, ServiceGuide[]> = {
     { label: 'Washer not draining', href: '/blog/washer-not-draining/' },
     { label: 'Washer not spinning', href: '/blog/washer-not-spinning-philadelphia/' },
     { label: 'Washer leaking water', href: '/blog/washer-leaking-water-philadelphia/' },
+    { label: 'LG washer UE imbalance code', href: '/blog/lg-washer-ue-code/' },
+    { label: 'Samsung washer SC or 5C drain code', href: '/blog/samsung-washer-sc-code/' },
     {
       label: 'What affects washing machine repair cost',
       href: '/blog/washing-machine-repair-cost/',
@@ -45,6 +58,7 @@ export const serviceGuides: Record<string, ServiceGuide[]> = {
     { label: 'Dryer squeaking during a cycle', href: '/blog/dryer-squeaking/' },
     { label: 'Dryer runs but clothes stay damp', href: '/blog/dryer-not-drying/' },
     { label: 'Dryer not heating', href: '/blog/dryer-not-heating-philadelphia/' },
+    { label: 'Samsung dryer not heating', href: '/blog/samsung-dryer-not-heating/' },
     { label: 'Dryer won’t start', href: '/blog/dryer-wont-start/' },
     { label: 'What affects dryer repair cost', href: '/blog/dryer-repair-cost/' },
   ],
@@ -59,6 +73,10 @@ export const serviceGuides: Record<string, ServiceGuide[]> = {
     { label: 'Dishwasher leaking onto the floor', href: '/blog/dishwasher-leaking/' },
     { label: 'Dishwasher not draining', href: '/blog/dishwasher-not-draining/' },
     { label: 'Dishwasher not cleaning dishes', href: '/blog/dishwasher-not-cleaning/' },
+    { label: 'Dishwasher not getting water', href: '/blog/dishwasher-not-getting-water/' },
+    { label: 'Samsung dishwasher LC moisture code', href: '/blog/samsung-dishwasher-lc-code/' },
+    { label: 'Bosch dishwasher E15 water detection code', href: '/blog/bosch-dishwasher-e15/' },
+    { label: 'Bosch dishwasher E24 drain code', href: '/blog/bosch-dishwasher-e24/' },
     { label: 'What affects dishwasher repair cost', href: '/blog/dishwasher-repair-cost/' },
   ],
   'freezer-repair': [
@@ -78,10 +96,82 @@ export const serviceGuides: Record<string, ServiceGuide[]> = {
       label: 'Samsung refrigerator ice maker checks',
       href: '/blog/samsung-ice-maker-not-working/',
     },
+    { label: 'Whirlpool ice maker not working', href: '/blog/whirlpool-ice-maker-not-working/' },
     { label: 'Ice maker stopped but water still dispenses', href: '/blog/ice-maker-not-working/' },
     { label: 'If the freezer is also warming up', href: '/blog/freezer-not-freezing/' },
     { label: 'If the refrigerator is also warm', href: '/blog/refrigerator-not-cooling/' },
     compareCosts,
+  ],
+};
+
+type LocalVisitLink = {
+  label: string;
+  href: `/service-areas/${string}`;
+  detail: string;
+};
+
+export const serviceLocalLinks: Partial<Record<string, LocalVisitLink[]>> = {
+  'refrigerator-repair': [
+    {
+      label: 'Abington refrigerator visits',
+      href: '/service-areas/montgomery-county/#abington',
+      detail: 'See which township addresses we serve and what to share for a built-in unit.',
+    },
+    {
+      label: 'Refrigerator repair in Levittown',
+      href: '/service-areas/levittown/',
+      detail: 'Confirm ZIP 19054 or 19056 and read what to have ready before the visit.',
+    },
+  ],
+  'washer-repair': [
+    {
+      label: 'Willow Grove and Upper Moreland',
+      href: '/service-areas/montgomery-county/#willow-grove',
+      detail: 'Check coverage and what to tell us about a stacked washer in a closet.',
+    },
+    {
+      label: 'Northeast Philadelphia visit access',
+      href: '/service-areas/northeast-philadelphia/',
+      detail: 'Prepare access and approval for a washer in a shared building or rental.',
+    },
+  ],
+  'dryer-repair': [
+    {
+      label: 'Dryer repair in Levittown',
+      href: '/service-areas/levittown/',
+      detail: 'Check the service ZIP and share any basement stairs or narrow access.',
+    },
+    {
+      label: 'Willow Grove and Upper Moreland laundry visits',
+      href: '/service-areas/montgomery-county/#willow-grove',
+      detail: 'Confirm the service address and describe where the dryer is installed.',
+    },
+  ],
+  'dishwasher-repair': [
+    {
+      label: 'Bryn Athyn and Huntingdon Valley',
+      href: '/service-areas/montgomery-county/#bryn-athyn',
+      detail: 'Check coverage and see what to share about a built-in dishwasher.',
+    },
+    {
+      label: 'Preparing for a Northeast Philadelphia visit',
+      href: '/service-areas/northeast-philadelphia/',
+      detail: 'Plan access to the kitchen and confirm who can approve the work.',
+    },
+  ],
+  'freezer-repair': [
+    {
+      label: 'In-home appliance repair in Levittown',
+      href: '/service-areas/levittown/',
+      detail: 'Confirm your ZIP and tell us where the freezer is installed.',
+    },
+  ],
+  'ice-maker-repair': [
+    {
+      label: 'Feasterville-Trevose appliance visits',
+      href: '/service-areas/feasterville-trevose/',
+      detail: 'Check ZIP 19053 and share any access restrictions around the refrigerator.',
+    },
   ],
 };
 

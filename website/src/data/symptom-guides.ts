@@ -24,7 +24,7 @@ export const symptomGuides: Guide[] = [
     description:
       'Dishwasher leaving grit, white film or detergent behind? Find what to check on one rack or both, and when to call for dishwasher repair.',
     publishedOn: '2026-11-11',
-    updatedOn: '2026-11-22',
+    updatedOn: '2026-11-26',
     primaryKeyword: 'dishwasher not cleaning dishes',
     relatedServices: ['dishwasher-repair'],
     takeaway:
@@ -81,13 +81,17 @@ export const symptomGuides: Guide[] = [
         heading: 'Know when cleaning trouble is part of a different fault',
         paragraphs: [
           'If the tub still holds a large amount of water after the cycle, record the water level and any error message. The wash complaint may be part of a drainage problem. A small amount in the sump can be normal on some models, so describe where the water sits and check the manual before drawing a conclusion.',
-          'A cycle that ends early, an error that repeats, or dishes that remain dirty on both racks after ordinary use deserve a closer look. A service assessment can distinguish a loading issue from trouble with filling, circulation, heating, or detergent delivery. The appearance of one load cannot identify which component failed.',
+          'If both racks look untouched and the detergent remains dry despite an open dispenser, note whether the dishwasher got past the first stage. A program that aborted before filling and a full program that failed to move wash water call for different checks. Record any code and recent installation work. The appearance of a load alone cannot tell you which component needs attention.',
           'Stop using the appliance if it leaks, produces a burning smell, or shows an electrical problem. Leave it in place and get appropriate help. A photo and the last successful cycle are enough to start a service conversation.',
         ],
         links: [
           {
             label: 'When a dishwasher leaves standing water',
             href: '/blog/dishwasher-not-draining/',
+          },
+          {
+            label: 'If the dishwasher starts but appears to get no water',
+            href: '/blog/dishwasher-not-getting-water/',
           },
           {
             label: 'What to do when the dishwasher leaks onto the floor',
@@ -140,6 +144,7 @@ export const symptomGuides: Guide[] = [
     description:
       'Find safe next steps for a dryer that will not start, from a blank control panel to a dryer that clicks, hums, or stops as the cycle begins.',
     publishedOn: '2026-11-11',
+    updatedOn: '2026-11-26',
     primaryKeyword: 'dryer won’t start',
     relatedServices: ['dryer-repair'],
     takeaway:
@@ -193,12 +198,16 @@ export const symptomGuides: Guide[] = [
         ],
       },
       {
-        heading: 'Treat a dryer that runs cold as a separate symptom',
+        heading: 'Separate no start, no tumble, and no heat',
         paragraphs: [
           'If the drum continues to turn normally and the clothes stay cold or damp, say so. That is a running dryer with a heat or drying performance complaint. If it stops partway through, note whether it was a timed cycle or a sensor cycle and whether there was an error or unusual sound.',
-          'Descriptions such as “hums and never moves,” “display went black,” and “drum kept turning with no heat” are better starting points than a suspected part name. They help the service provider prepare for an on-site inspection and avoid a premature parts purchase.',
+          'A countdown that began while the drum stayed still belongs with no-tumble symptoms. A panel that never accepted Start belongs with no-start symptoms. Keep the dryer off if it stalled or hummed with no movement. Report what happened as the cycle began before asking about a belt, motor, or heating-related repair.',
         ],
         links: [
+          {
+            label: 'When the countdown runs but the drum does not turn',
+            href: '/blog/dryer-not-spinning/',
+          },
           {
             label: 'What to check when a dryer runs but does not heat',
             href: '/blog/dryer-not-heating-philadelphia/',

@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import CTA from '../../components/CTA.astro';
 import RepairScope from '../../components/RepairScope.astro';
+import { business } from '../../data/business';
 import { services } from '../../data/content';
 const schema = {
   '@context': 'https://schema.org',
@@ -58,9 +59,64 @@ const schema = {
         ))}
       </div>
       <p class="repair-inline-help">
-        See all listed ZIP codes for <a href="/service-areas/pennsylvania/">Pennsylvania</a> and
-        <a href="/service-areas/new-jersey/">New Jersey</a>.
+        See all listed ZIP codes for <a href="/service-areas/pennsylvania/">Pennsylvania</a> and{' '}
+        <a href="/service-areas/new-jersey/">New Jersey</a>, or see how to book{' '}
+        <a href="#washer-and-dryer-repair">washer and dryer repair</a>.
       </p>
+    </div>
+  </section>
+  <section
+    class="section laundry-repair"
+    id="washer-and-dryer-repair"
+    aria-labelledby="laundry-repair-title"
+  >
+    <div class="container detail-grid">
+      <div class="prose">
+        <h2 id="laundry-repair-title">Washer and dryer repair</h2>
+        <p>
+          We assess household washers and dryers at your home. If you are unsure which machine is
+          causing the problem, say when you first notice it. Clothes that are dripping wet when they
+          leave the washer can make a working dryer seem slow.
+        </p>
+        <h3>Choose the machine that needs attention</h3>
+        <ul>
+          <li>
+            <a href="/services/washer-repair/">Washing machine repair</a> for a washer that will not
+            fill, drain or spin, or leaves water in the drum.
+          </li>
+          <li>
+            <a href="/services/dryer-repair/">Dryer repair</a> for a dryer that will not start,
+            heat, tumble or finish drying a normally spun load.
+          </li>
+        </ul>
+        <h3>Describe your laundry setup</h3>
+        <p>
+          For separate units, tell us whether they sit side by side or stack in a closet. Share the
+          model of the machine with the problem and leave both units installed. For an integrated
+          laundry center or a single-drum washer-dryer, share the exact model so we can confirm
+          whether we can assess it before you book.
+        </p>
+        <p>
+          For local coverage, see{' '}
+          <a href="/service-areas/levittown/">Levittown ZIPs 19054 and 19056</a> or{' '}
+          <a href="/service-areas/montgomery-county/#willow-grove">
+            Willow Grove and Upper Moreland addresses
+          </a>
+          .
+        </p>
+      </div>
+      <aside class="info-panel laundry-booking" aria-labelledby="laundry-booking-title">
+        <Icon name="washer" size={30} />
+        <h2 id="laundry-booking-title">Book a laundry repair visit</h2>
+        <p>Have the service address, model if visible, and the symptom ready.</p>
+        <a class="button button-yellow" href={business.phoneHref} data-placement="laundry-service">
+          <Icon name="phone" size={18} /> Call {business.phone}
+        </a>
+        <small>Free initial call. Visit and repair fees are separate.</small>
+        <a class="text-link" href={business.smsHref} data-placement="laundry-service">
+          Text us about your washer or dryer <Icon name="chat" size={17} />
+        </a>
+      </aside>
     </div>
   </section>
   <CTA />
@@ -75,5 +131,14 @@ const schema = {
   .appliance-card h2 {
     margin: 19px 0 12px;
     font-size: 21px;
+  }
+
+  .laundry-repair {
+    scroll-margin-block-start: 85px;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .laundry-booking .text-link {
+    overflow-wrap: anywhere;
   }
 </style>

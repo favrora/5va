@@ -62,6 +62,12 @@ const schema = {
           </li>
         ))}
       </ul>
+      <p class="coverage-local-links">
+        Looking for an address in Montgomery County? See{' '}
+        <a href="/service-areas/montgomery-county/#abington">Abington</a>,{' '}
+        <a href="/service-areas/montgomery-county/#willow-grove">Willow Grove</a>, or{' '}
+        <a href="/service-areas/montgomery-county/#bryn-athyn">Bryn Athyn</a>.
+      </p>
     </div>
   </section>
   <Coverage preserveZipAnchor />
@@ -93,6 +99,17 @@ const schema = {
 
   .coverage-directory {
     padding-block-start: clamp(28px, 4vw, 54px);
+  }
+
+  .coverage-local-links {
+    margin-block: 20px 0;
+    max-inline-size: 62ch;
+  }
+
+  .coverage-local-links a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .area-directory {

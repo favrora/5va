@@ -7,6 +7,16 @@ import { costGuides } from '../src/data/cost-guides.ts';
 import { symptomGuides } from '../src/data/symptom-guides.ts';
 
 const newRepairTopics = {
+  'samsung-dryer-not-heating': 'dryer-repair',
+  'lg-washer-ue-code': 'washer-repair',
+  'whirlpool-ice-maker-not-working': 'ice-maker-repair',
+  'samsung-washer-sc-code': 'washer-repair',
+  'samsung-dishwasher-lc-code': 'dishwasher-repair',
+  'samsung-refrigerator-not-cooling': 'refrigerator-repair',
+  'bosch-dishwasher-e15': 'dishwasher-repair',
+  'bosch-dishwasher-e24': 'dishwasher-repair',
+  'refrigerator-freezing-food': 'refrigerator-repair',
+  'dishwasher-not-getting-water': 'dishwasher-repair',
   'fridge-water-filter-replacement': 'refrigerator-repair',
   'samsung-ice-maker-not-working': 'ice-maker-repair',
   'how-to-defrost-a-freezer': 'freezer-repair',
@@ -59,8 +69,8 @@ const originalSlugs = [
 ];
 const normalize = (value) => value.trim().replace(/\s+/g, ' ').toLowerCase();
 
-test('the journal has thirty-seven appliance guides and preserves the original appliance topics', () => {
-  assert.equal(articles.length, 37);
+test('the journal has forty-seven appliance guides and preserves the original appliance topics', () => {
+  assert.equal(articles.length, 47);
   assert.deepEqual(
     articles
       .slice(0, newRepairCount)

@@ -1,12 +1,50 @@
 ---
 const costs = [
-  { key: 'repair', label: 'Total repair quote', required: true },
-  { key: 'replacement', label: 'Replacement price', required: true },
-  { key: 'delivery', label: 'Delivery' },
-  { key: 'installation', label: 'Installation' },
-  { key: 'removal', label: 'Haul-away' },
-  { key: 'other', label: 'Tax and other replacement costs' },
+  { key: 'repair', label: 'Complete repair quote', side: 'repair', mode: 'quote' },
+  { key: 'labor', label: 'Repair labor', side: 'repair', mode: 'itemized' },
+  { key: 'parts', label: 'Repair parts', side: 'repair', mode: 'itemized', optional: true },
+  { key: 'repairFees', label: 'Additional repair fees still owed', side: 'repair', optional: true },
+  { key: 'replacement', label: 'Replacement price', side: 'replacement' },
+  { key: 'delivery', label: 'Delivery', side: 'replacement', optional: true },
+  { key: 'installation', label: 'Installation', side: 'replacement', optional: true },
+  { key: 'removal', label: 'Haul-away', side: 'replacement', optional: true },
+  { key: 'other', label: 'Tax and other replacement costs', side: 'replacement', optional: true },
+] as const;
+
+type Cost = (typeof costs)[number];
+type CostKey = Cost['key'];
+
+const examples: {
+  name: string;
+  mode: 'quote' | 'itemized';
+  amounts: Partial<Record<CostKey, number>>;
+}[] = [
+  {
+    name: 'Washer with a repair quote',
+    mode: 'quote',
+    amounts: { repair: 230, replacement: 620, delivery: 40, installation: 65, removal: 25 },
+  },
+  {
+    name: 'Dryer with itemized labor and parts',
+    mode: 'itemized',
+    amounts: { labor: 145, parts: 85, repairFees: 35, replacement: 540, other: 35 },
+  },
+  {
+    name: 'Refrigerator with a large repair quote',
+    mode: 'quote',
+    amounts: { repair: 920, replacement: 750, delivery: 40, removal: 35, other: 45 },
+  },
+  {
+    name: 'Dishwasher with separate installation',
+    mode: 'itemized',
+    amounts: { labor: 160, parts: 115, replacement: 500, installation: 175, removal: 40 },
+  },
 ];
+
+const groups = [
+  { side: 'repair', heading: 'Repair costs' },
+  { side: 'replacement', heading: 'Replacement costs' },
+] as const;
 ---
 
 <section
@@ -15,43 +53,106 @@ const costs = [
   aria-labelledby="repair-cost-heading"
 >
   <h2 id="repair-cost-heading">Repair or replace cost calculator</h2>
-  <p>
-    Enter the amounts from your quotes in US dollars. Include any visit charge you still owe in the
-    repair total. Add only fees that are separate from the replacement price.
-  </p>
+  <p>Compare the upfront amounts from your quotes in US dollars. Enter each charge once.</p>
   <p data-calculator-fallback>
-    Add the replacement price, delivery, installation, haul-away, tax and any other required costs.
-    Subtract the complete repair quote from that total to find the difference.
+    Add the complete repair quote or add repair labor and parts. Then include any separate fees you
+    still owe. Add the replacement price, delivery, installation, haul-away, tax and any other fees
+    that are separate. Subtract one total from the other to find the difference.
   </p>
   <fieldset class="cost-fields" data-cost-fields hidden>
-    <legend>Enter your quotes</legend>
-    <p class="cost-help">
-      The first two amounts are required. Leave a fee blank if it is included or does not apply.
-    </p>
-    <div class="cost-grid">
-      {costs.map((cost) => (
-        <div class="cost-field">
-          <label for={`repair-cost-${cost.key}`}>{cost.label}</label>
-          <div class="cost-input">
-            <span aria-hidden="true">$</span>
-            <input
-              id={`repair-cost-${cost.key}`}
-              type="number"
-              min="0"
-              max="1000000"
-              step="0.01"
-              inputmode="decimal"
-              autocomplete="off"
-              required={cost.required}
-              data-cost={cost.key}
-            />
-          </div>
-        </div>
-      ))}
+    <legend>Your cost worksheet</legend>
+    <div class="cost-examples">
+      <p id="cost-example-note">
+        Try an example to see how the worksheet works. Example amounts are fictional. Loading one
+        replaces the entries below.
+      </p>
+      <div
+        class="cost-example-buttons"
+        role="group"
+        aria-label="Load a fictional example"
+        aria-describedby="cost-example-note"
+      >
+        {examples.map((example) => (
+          <button
+            type="button"
+            class="button button-outline"
+            data-cost-example={example.name}
+            data-example-mode={example.mode}
+            data-example-amounts={JSON.stringify(example.amounts)}
+          >
+            {example.name}
+          </button>
+        ))}
+      </div>
+      <p class="cost-example-status" role="status" data-cost-example-status></p>
     </div>
+    <fieldset class="cost-group cost-mode">
+      <legend>How did you receive the repair quote?</legend>
+      <div class="cost-mode-buttons">
+        <button
+          type="button"
+          class="button button-outline"
+          data-repair-mode="quote"
+          aria-pressed="true"
+        >
+          One total
+        </button>
+        <button
+          type="button"
+          class="button button-outline"
+          data-repair-mode="itemized"
+          aria-pressed="false"
+        >
+          Separate labor and parts
+        </button>
+      </div>
+    </fieldset>
+    <p id="cost-fee-note" class="cost-help">
+      Leave an optional charge blank when it is included in another amount or does not apply.
+    </p>
+    {groups.map(({ side, heading }) => (
+      <fieldset class="cost-group" aria-describedby="cost-fee-note">
+        <legend>{heading}</legend>
+        <div class="cost-grid">
+          {costs
+            .filter((cost) => cost.side === side)
+            .map((cost) => {
+              const mode = 'mode' in cost ? cost.mode : undefined;
+              const optional = 'optional' in cost && cost.optional;
+              return (
+                <div class="cost-field" data-cost-mode={mode} hidden={mode === 'itemized'}>
+                  <label for={`repair-cost-${cost.key}`}>
+                    {cost.label}
+                    {optional && <small>Optional</small>}
+                  </label>
+                  <div class="cost-input">
+                    <span aria-hidden="true">$</span>
+                    <input
+                      id={`repair-cost-${cost.key}`}
+                      type="number"
+                      min="0"
+                      max="1000000"
+                      step="0.01"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      required={!optional}
+                      disabled={mode === 'itemized'}
+                      data-cost={cost.key}
+                      data-cost-side={side}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+        </div>
+      </fieldset>
+    ))}
     <div class="cost-actions">
       <button class="button button-dark" type="button" data-cost-calculate>
         Compare costs
+      </button>
+      <button class="button button-outline" type="button" data-cost-reset>
+        Clear amounts
       </button>
       <button class="button button-outline" type="button" data-cost-print>
         Print worksheet
@@ -61,7 +162,7 @@ const costs = [
   <p class="cost-result" role="status" aria-atomic="true" data-cost-result></p>
   <dl class="cost-print-values">
     {costs.map((cost) => (
-      <div>
+      <div data-cost-print-line={cost.key}>
         <dt>{cost.label}</dt>
         <dd data-cost-print-value={cost.key}></dd>
       </div>
@@ -76,38 +177,73 @@ const costs = [
       <li>Check that the replacement fits your space, doorway and existing connections.</li>
       <li>Compare the appliance’s condition, repair history and time without it.</li>
     </ul>
-    <p>
-      The comparison uses your amounts. It stays in this browser and only compares upfront costs.
-    </p>
+    <p>The comparison stays in this tab and only compares upfront costs.</p>
   </div>
 </section>
 
 <script>
+  type ExampleAmounts = Partial<Record<string, number>>;
+
   const calculator = document.querySelector<HTMLElement>('#repair-or-replace-calculator');
   const fields = calculator?.querySelector<HTMLFieldSetElement>('[data-cost-fields]');
   const fallback = calculator?.querySelector<HTMLElement>('[data-calculator-fallback]');
   const result = calculator?.querySelector<HTMLElement>('[data-cost-result]');
+  const exampleStatus = calculator?.querySelector<HTMLElement>('[data-cost-example-status]');
   const printButton = calculator?.querySelector<HTMLButtonElement>('[data-cost-print]');
   const compareButton = calculator?.querySelector<HTMLButtonElement>('[data-cost-calculate]');
+  const clearButton = calculator?.querySelector<HTMLButtonElement>('[data-cost-reset]');
 
-  if (calculator && fields && fallback && result && printButton && compareButton) {
+  if (
+    calculator &&
+    fields &&
+    fallback &&
+    result &&
+    exampleStatus &&
+    printButton &&
+    compareButton &&
+    clearButton
+  ) {
     const inputs = [...fields.querySelectorAll<HTMLInputElement>('input[data-cost]')];
+    const modeFields = [...fields.querySelectorAll<HTMLElement>('[data-cost-mode]')];
+    const modeButtons = fields.querySelectorAll<HTMLButtonElement>('[data-repair-mode]');
+    const exampleButtons = fields.querySelectorAll<HTMLButtonElement>('[data-cost-example]');
     const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
     const formatCents = (cents: number) => currency.format(cents / 100);
+    let loadedExample = '';
+
+    const showRepairMode = (mode: string) => {
+      for (const button of modeButtons) {
+        button.setAttribute('aria-pressed', String(button.dataset.repairMode === mode));
+      }
+      for (const field of modeFields) {
+        const input = field.querySelector('input');
+        if (!input) continue;
+        const inactive = field.dataset.costMode !== mode;
+        field.hidden = inactive;
+        input.disabled = inactive;
+      }
+    };
 
     const compareCosts = () => {
-      if (inputs.some((input) => !input.reportValidity())) return false;
-      const [repair, ...replacementCosts] = inputs.map((input) =>
-        input.value ? Math.round(input.valueAsNumber * 100) : 0,
-      );
-      const replacement = replacementCosts.reduce((total, cents) => total + cents, 0);
+      const active = inputs.filter((input) => !input.disabled);
+      if (active.some((input) => !input.reportValidity())) return false;
+
+      const totals = { repair: 0, replacement: 0 };
+      for (const input of active) {
+        if (!input.value) continue;
+        const side = input.dataset.costSide === 'repair' ? 'repair' : 'replacement';
+        totals[side] += Math.round(input.valueAsNumber * 100);
+      }
+
+      const { repair, replacement } = totals;
       const difference = replacement - repair;
       let comparison = 'Both options have the same upfront cost.';
       if (difference !== 0) {
         const lowerCost = difference > 0 ? 'Repair' : 'Replacement';
         comparison = `${lowerCost} costs ${formatCents(Math.abs(difference))} less upfront.`;
       }
-      result.textContent = `Repair: ${formatCents(repair)}. Replacement total: ${formatCents(replacement)}. ${comparison}`;
+      const exampleLabel = loadedExample ? 'Example amounts. ' : '';
+      result.textContent = `${exampleLabel}Repair: ${formatCents(repair)}. Replacement total: ${formatCents(replacement)}. ${comparison}`;
       return true;
     };
 
@@ -120,10 +256,44 @@ const costs = [
       }
     };
 
-    compareButton.addEventListener('click', showComparison);
-    fields.addEventListener('input', () => {
+    const clearComparison = () => {
       result.textContent = '';
+      exampleStatus.textContent = loadedExample
+        ? 'Check all remaining example amounts against your quotes.'
+        : '';
+    };
+
+    for (const button of modeButtons) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        showRepairMode(button.dataset.repairMode ?? 'quote');
+        clearComparison();
+      });
+    }
+
+    for (const button of exampleButtons) {
+      button.addEventListener('click', () => {
+        const amounts: ExampleAmounts = JSON.parse(button.dataset.exampleAmounts ?? '{}');
+        loadedExample = button.dataset.costExample ?? '';
+        showRepairMode(button.dataset.exampleMode ?? 'quote');
+        for (const input of inputs) {
+          const amount = amounts[input.dataset.cost ?? ''];
+          input.value = amount === undefined ? '' : String(amount);
+        }
+        exampleStatus.textContent = `Loaded example: ${loadedExample}.`;
+        compareCosts();
+      });
+    }
+
+    compareButton.addEventListener('click', showComparison);
+    clearButton.addEventListener('click', () => {
+      loadedExample = '';
+      showRepairMode('quote');
+      for (const input of inputs) input.value = '';
+      result.textContent = '';
+      exampleStatus.textContent = 'All amounts cleared.';
     });
+    fields.addEventListener('input', clearComparison);
     fields.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' && event.target instanceof HTMLInputElement) {
         event.preventDefault();
@@ -132,11 +302,16 @@ const costs = [
     });
     printButton.addEventListener('click', () => {
       for (const input of inputs) {
-        const line = calculator.querySelector(`[data-cost-print-value="${input.dataset.cost}"]`);
-        if (line) {
-          line.textContent =
-            input.value && input.validity.valid ? currency.format(input.valueAsNumber) : '';
-        }
+        const row = calculator.querySelector<HTMLElement>(
+          `[data-cost-print-line="${input.dataset.cost}"]`,
+        );
+        const line = row?.querySelector('[data-cost-print-value]');
+        if (!row || !line) continue;
+        row.hidden = input.disabled;
+        line.textContent =
+          !input.disabled && input.value && input.validity.valid
+            ? currency.format(input.valueAsNumber)
+            : '';
       }
       if (inputs.every((input) => input.validity.valid)) compareCosts();
       document.documentElement.setAttribute('data-print-repair-cost', '');
@@ -159,7 +334,8 @@ const costs = [
     background: var(--cream);
   }
 
-  .cost-fields {
+  .cost-fields,
+  .cost-group {
     min-inline-size: 0;
     margin: 0;
     padding: 0;
@@ -170,6 +346,60 @@ const costs = [
     padding: 0;
     font-size: 1.1rem;
     font-weight: 700;
+  }
+
+  .cost-examples {
+    margin: 10px 0 18px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+  }
+
+  .cost-examples p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .cost-example-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .cost-example-buttons .button {
+    justify-content: flex-start;
+    padding-inline: 12px;
+    font-size: 0.875rem;
+    text-align: start;
+  }
+
+  .cost-examples .cost-example-status:not(:empty) {
+    margin-top: 10px;
+  }
+
+  .cost-mode-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .cost-mode-buttons [aria-pressed='true'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .cost-group + .cost-group {
+    margin-top: 18px;
+  }
+
+  .cost-group .cost-grid {
+    margin-top: 8px;
   }
 
   .cost-fields .cost-help {
@@ -190,11 +420,21 @@ const costs = [
     flex-direction: column;
   }
 
+  .cost-field[hidden] {
+    display: none;
+  }
+
   .cost-field label {
     display: block;
     margin-bottom: 4px;
     font-size: 0.9rem;
     font-weight: 650;
+  }
+
+  .cost-field small {
+    display: block;
+    color: var(--muted);
+    font-weight: 400;
   }
 
   .cost-input {
@@ -265,7 +505,7 @@ const costs = [
     display: none;
   }
 
-  @media (max-width: 360px) {
+  @media (max-width: 550px) {
     .cost-grid {
       grid-template-columns: minmax(0, 1fr);
       gap: 12px;
@@ -306,6 +546,10 @@ const costs = [
       display: grid;
       grid-template-columns: minmax(0, 1fr) 9rem;
       gap: 12px;
+    }
+
+    .cost-print-values > [hidden] {
+      display: none;
     }
 
     .cost-print-values dd {

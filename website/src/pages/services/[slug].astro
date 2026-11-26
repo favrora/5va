@@ -7,7 +7,7 @@ import ServiceBrief from '../../components/ServiceBrief.astro';
 import RepairScope from '../../components/RepairScope.astro';
 import { preparation } from '../../data/projects';
 import { services } from '../../data/content';
-import { serviceGuides, serviceProof } from '../../data/service-guides';
+import { serviceGuides, serviceLocalLinks, serviceProof } from '../../data/service-guides';
 import { serviceAreaSchema } from '../../data/territory';
 import { business, reviews } from '../../data/business';
 export function getStaticPaths() {
@@ -17,6 +17,7 @@ const { service } = Astro.props;
 const proof = serviceProof[service.slug];
 const review = reviews.find((item) => item.author === proof?.reviewer);
 const guides = serviceGuides[service.slug];
+const localLinks = serviceLocalLinks[service.slug];
 const relatedServiceSlugs: Record<string, string[]> = {
   'refrigerator-repair': ['freezer-repair', 'ice-maker-repair'],
   'washer-repair': ['dryer-repair'],
@@ -179,6 +180,18 @@ const schema = [
             Text us about this appliance <Icon name="arrow" size={17} />
           </a>
         </section>
+        {localLinks && (
+          <>
+            <h2>Local visit details</h2>
+            <ul>
+              {localLinks.map(({ label, href, detail }) => (
+                <li>
+                  <a href={href}>{label}</a>. {detail}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
         <h2>Your questions, answered</h2>
         <FAQ items={service.faqs} />
         <h2>Related repair services</h2>

@@ -19,12 +19,19 @@ const { showPrivacyChoices = false } = Astro.props;
           Selected PA &amp; NJ ZIPs
         </p>
       </div>
-      <nav class="footer-links" aria-label="Footer navigation">
+      <nav class="footer-links" aria-labelledby="footer-repair">
+        <h2 id="footer-repair">Repair</h2>
         <a href="/services/">Repair services</a>
-        <a href="/service-areas/">Service areas</a>
-        <a href="/about/">About 5VA</a>
-        <a href="/reviews/">Google reviews</a>
-        <a href="/blog/">Repair blog</a>
+        <a href="/services/refrigerator-repair/">Refrigerator repair</a>
+        <a href="/services/#washer-and-dryer-repair">Washer and dryer repair</a>
+        <a href="/blog/">Repair guides</a>
+      </nav>
+      <nav class="footer-links" aria-labelledby="footer-areas">
+        <h2 id="footer-areas">Service areas</h2>
+        <a href="/service-areas/philadelphia/">Philadelphia</a>
+        <a href="/service-areas/montgomery-county/">Montgomery County</a>
+        <a href="/service-areas/levittown/">Levittown</a>
+        <a href="/service-areas/">All service areas</a>
       </nav>
       <div class="footer-contact">
         <a
@@ -58,6 +65,8 @@ const { showPrivacyChoices = false } = Astro.props;
         © {new Date().getFullYear()} {business.name}
       </span>
       <div>
+        <a href="/about/">About 5VA</a>
+        <a href="/reviews/">Reviews</a>
         <a href="/privacy/">Privacy</a>
         {showPrivacyChoices && (
           <button type="button" class="privacy-choices" data-call-measurement-open hidden>

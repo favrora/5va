@@ -4,11 +4,11 @@ import Icon from './Icon.astro';
 import { business } from '../data/business';
 const path = Astro.url.pathname;
 const links = [
-  { href: '/services/', text: 'Our services' },
-  { href: '/service-areas/', text: 'Service areas' },
-  { href: '/about/', text: 'About us' },
-  { href: '/reviews/', text: 'Reviews' },
-  { href: '/blog/', text: 'Blog' },
+  { href: '/services/', text: 'Repair services', icon: 'tools' },
+  { href: '/service-areas/', text: 'Service areas', icon: 'pin' },
+  { href: '/blog/', text: 'Blog', icon: 'book' },
+  { href: '/reviews/', text: 'Reviews', icon: 'star' },
+  { href: '/about/', text: 'About', icon: 'house' },
 ];
 ---
 
@@ -91,15 +91,20 @@ const links = [
   <nav aria-label="Mobile navigation">
     {links.map((link) => (
       <a href={link.href} aria-current={path.startsWith(link.href) ? 'page' : undefined}>
+        <span class="drawer-link-icon">
+          <Icon name={link.icon} size={18} />
+        </span>
         <span>{link.text}</span>
       </a>
     ))}
-    <a href="/contact/">
-      <span>Get in touch</span>
+    <a href="/contact/" aria-current={path === '/contact/' ? 'page' : undefined}>
+      <span class="drawer-link-icon">
+        <Icon name="chat" size={18} />
+      </span>
+      <span>Contact</span>
     </a>
   </nav>
   <div class="drawer-contact">
-    <p>Appliance trouble? Let’s talk.</p>
     <a
       class="button button-dark"
       href={business.phoneHref}

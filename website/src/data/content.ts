@@ -7,10 +7,10 @@ export const services = [
     shortTitle: 'Refrigerators',
     icon: 'fridge',
     description:
-      'Warm food, unexpected leaks, or a fridge that will not settle down? Let’s find out what is happening.',
+      'Is your fridge getting warm, leaking or making a new noise? Tell us what changed and arrange an in-home assessment.',
     overviewTitle: 'Cooling, leaks and ice problems',
     intro:
-      'We assess household refrigerators that are not cooling, leak water, make an unfamiliar noise or develop heavy frost. Tell us whether the fresh-food compartment, freezer or both are affected. A temperature reading, error code and the time the problem began are more useful than a guessed replacement part.',
+      'We assess household refrigerators with cooling, leaking, noise and frost problems. Tell us which compartment is affected and when you first noticed the change. If you have a thermometer reading, tell us when you took it and whether it came from the compartment or the control display.',
     symptoms: [
       'Refrigerator compartment feels warmer than usual',
       'Water collecting inside or beneath the appliance',
@@ -20,16 +20,20 @@ export const services = [
     ],
     details: [
       {
-        title: 'Warm fridge, cold freezer',
-        text: 'Note which compartment changed first and whether airflow seems different during ordinary use. Similar cooling symptoms can involve different systems; a running light or cold freezer does not identify the cause. Leave interior covers and vents in place for inspection.',
+        title: 'One compartment warms up or both',
+        text: 'If the freezer still holds its temperature but the refrigerator feels warm, note any visible frost and whether the refrigerator door closes normally. If both compartments are warming, say that first. The technician can use those observations to decide where to begin checking the cooling system and airflow. Keep door openings brief and deal with perishable food before waiting for a visit.',
       },
       {
-        title: 'Water or ice where it does not belong',
-        text: 'Describe the location: under a drawer, around the dispenser, beneath the cabinet or along a door. Mention recent filter or water-supply work. A photo of visible water or frost can help; do not disconnect a water line or chip away ice.',
+        title: 'Water in a drawer, at the dispenser or on the floor',
+        text: 'Tell us where the water first appears and whether it follows dispensing, a filter change or ordinary use. A picture of the visible puddle or frost helps the technician distinguish where to check first. Leave the refrigerator installed, with its water line and interior covers in place.',
       },
       {
-        title: 'Protect food and leave access clear',
-        text: 'Keep door openings brief and follow food-safety guidance if cooling is interrupted. Tell us if the refrigerator is built in or has restricted access. Leave the appliance installed; moving a heavy refrigerator can damage flooring, wiring or its water connection.',
+        title: 'New clicking, rattling or buzzing',
+        text: 'If the sound returns, note when it happens and whether the refrigerator is still cooling. A short recording from where you normally hear it can help if the noise stops before the visit. Mention any temperature change alongside the noise.',
+      },
+      {
+        title: 'What happens at a refrigerator visit',
+        text: 'Share the model number if the label is easy to reach. Mention an under-counter or built-in installation, a narrow opening or a connected water dispenser when booking. The technician checks the symptom at your home and explains the proposed work and price if repair is suitable. You decide whether to approve the work.',
       },
     ],
     faqs: [
@@ -388,26 +392,26 @@ export const areas: Area[] = [
     kind: 'City',
     title: 'In-Home Appliance Repair in Philadelphia, PA',
     description:
-      'In-home appliance repair in Philadelphia ZIPs 19115 and 19116. Call or text 5VA for household kitchen and laundry repairs, daily 7 AM–8 PM.',
+      'Book an in-home appliance repair visit in Philadelphia ZIPs 19115 and 19116. 5VA repairs refrigerators, washers, dryers and other household appliances.',
     coverage: 'Home visits in 19115 and 19116',
     intro:
-      'We repair household refrigerators, washers, dryers, dishwashers and other kitchen and laundry appliances at your home in Philadelphia ZIP codes 19115 and 19116.',
+      'Need a household appliance repaired at home in Philadelphia? 5VA serves ZIP codes 19115 and 19116. Choose your appliance below or call with the symptom to arrange a visit.',
     localNote:
-      'Mention stairs, parking or building-access instructions and whether the appliance is stacked or built in. Leave it installed and clear a safe path to the work area.',
+      'When you call or text, tell us what stopped working and share the model if you can see it without moving the appliance. We confirm the appointment and discuss any visit fee before you book. After inspection you can review the proposed repair and price before deciding.',
     zips: ['19115', '19116'],
   },
   {
     slug: 'northeast-philadelphia',
     name: 'Northeast Philadelphia',
     kind: 'City',
-    title: 'Appliance Repair Visits in Northeast Philadelphia',
+    title: 'Prepare for an Appliance Repair Visit in Northeast Philadelphia',
     description:
-      'Planning a home appliance repair visit in Northeast Philadelphia? Check ZIPs 19115 and 19116 and prepare access for stacked, built-in and rental appliances.',
+      'Plan appliance repair access in Northeast Philadelphia ZIPs 19115 and 19116. See what to tell 5VA about rentals, stairs, shared entrances or stacked laundry.',
     coverage: 'Visit and building access in 19115 and 19116',
     intro:
-      'Arrange in-home appliance repair in Northeast Philadelphia ZIP codes 19115 and 19116. If access involves a building manager, shared entrance or laundry closet, let us know when you call or text.',
+      'A shared entrance, a rental approval or a tight laundry closet can affect an in-home repair visit. Use this guide to prepare access in Northeast Philadelphia ZIP codes 19115 and 19116.',
     localNote:
-      'For a rental or shared building, arrange permission and access before booking. If the appliance sits in a closet or under a counter, describe the setup or send a photo without pulling it out.',
+      'Tell us which entrance to use and who will be there to let us in. Leave the appliance installed and clear the route from the entrance to the appliance.',
     zips: ['19115', '19116'],
   },
   {
@@ -416,7 +420,7 @@ export const areas: Area[] = [
     kind: 'AdministrativeArea',
     title: 'In-Home Appliance Repair in Montgomery County, PA',
     description:
-      'In-home washer, dryer, refrigerator and dishwasher repair throughout Montgomery County, PA. Call or text 5VA to confirm coverage and a home visit.',
+      'In-home appliance repair throughout Montgomery County, PA, including Abington, Willow Grove addresses in the county and Bryn Athyn. Call or text 5VA.',
     coverage: 'All addresses in Montgomery County, PA',
     intro:
       'We come to homes throughout Montgomery County, Pennsylvania, for residential kitchen and laundry appliance repair. County addresses are covered even when their ZIP is not in our separate ZIP list.',
@@ -431,12 +435,12 @@ export const areas: Area[] = [
     kind: 'City',
     title: 'In-Home Appliance Repair in Levittown, PA',
     description:
-      'Household appliance repair at your home in Levittown, PA ZIP codes 19054 and 19056. Call or text 5VA to confirm coverage and book a visit.',
+      'Need appliance repair in Levittown, PA? 5VA visits homes in ZIPs 19054 and 19056 for refrigerator, washer, dryer, dishwasher and other household repairs.',
     coverage: 'Home visits in 19054 and 19056',
     intro:
-      '5VA repairs residential kitchen and laundry appliances at your home in Levittown, Pennsylvania ZIP codes 19054 and 19056.',
+      '5VA provides appliance repair at home in Levittown, Pennsylvania, for service addresses in ZIP codes 19054 and 19056. Tell us which household appliance needs attention and what it is doing.',
     localNote:
-      'Use the ZIP on the address where the appliance is installed. Share the symptom and model, if easy to see. Mention basement stairs, a stacked laundry setup or a built-in appliance when arranging the visit.',
+      'Use the ZIP where the appliance is installed. If laundry is downstairs or the refrigerator sits in a tight cabinet opening, describe the access when you book. Leave the unit in place and share the model from a label you can reach.',
     zips: ['19054', '19056'],
   },
   {
@@ -651,10 +655,10 @@ export const articles = [
     description:
       'Washer not draining? Find out what standing water, a drain error, wet clothes or a backed-up standpipe can tell you before arranging repair.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-11-22',
+    updatedOn: '2026-11-26',
     sections: [
       {
-        heading: 'Separate standing water from very wet clothes',
+        heading: 'When a washing machine won’t drain or spin',
         paragraphs: [
           'Look at the result without forcing a door or reaching into a moving drum. Is water visibly standing inside, or has most water left while the clothes remain heavy? Say whether the program finished, paused with time remaining or displayed a message. These are different complaints, even though all may be described as “not draining.”',
           'If the washer leaks, stop use. Stay out of water near electrical equipment and obtain suitable urgent help for an immediate hazard. Do not tilt a full washer, disconnect a hose or force a locked door to empty it. A short symptom description is enough to begin discussing the next step.',
@@ -666,7 +670,7 @@ export const articles = [
             [
               'Visible water in the drum',
               'Cycle stage, displayed message and whether draining was heard',
-              'A drainage assessment',
+              'Start with the drainage problem; retained water may prevent the final spin',
             ],
             [
               'Water drains partway, then the same code returns',
@@ -676,7 +680,7 @@ export const articles = [
             [
               'Wet clothing; little visible water',
               'Spin setting and whether the program ended',
-              'Separate a missed spin from standing water',
+              'If the cycle ended, check the spin setting and whether the load was unusually bulky',
             ],
             [
               'Water outside the machine',
@@ -701,7 +705,11 @@ export const articles = [
         links: [
           {
             label: 'For wet clothes without standing water, read the spin guide',
-            href: '/blog/washer-not-spinning-philadelphia/',
+            href: '/blog/washer-not-spinning-philadelphia/#section-0',
+          },
+          {
+            label: 'If a Samsung washer shows SC or 5C, use the drain-code guide',
+            href: '/blog/samsung-washer-sc-code/',
           },
         ],
       },

@@ -7,6 +7,7 @@ type Guide = Pick<
   | 'category'
   | 'description'
   | 'publishedOn'
+  | 'updatedOn'
   | 'primaryKeyword'
   | 'relatedServices'
   | 'takeaway'
@@ -245,6 +246,7 @@ export const novemberDishwasherGuides: Guide[] = [
     description:
       'Distinguish a blank dishwasher panel from a locked, delayed, or unlatched machine. Learn what to record for safe diagnosis before arranging repair.',
     publishedOn: '2026-11-22',
+    updatedOn: '2026-11-26',
     primaryKeyword: 'dishwasher wont turn on',
     relatedServices: ['dishwasher-repair'],
     takeaway:
@@ -254,7 +256,7 @@ export const novemberDishwasherGuides: Guide[] = [
         heading: 'Decide whether the dishwasher is dark or refusing to start',
         paragraphs: [
           'Think of the last time you pressed a button. Did you see a clock or lock icon, get a beep, or watch a light flash when you closed the door? On some models the controls are hidden along the top of the door. A dark panel when the appliance is idle is different from a panel that remains blank after you use the waking step in the model manual.',
-          'Record what changed beforehand. A recent kitchen installation, an outage, a power interruption in nearby equipment, or new strain when closing the door can help identify which checks matter. If the machine was already washing and stopped with water left in it, record that separately. The last successful stage of a cycle is more useful than pressing Start repeatedly.',
+          'Record any recent installation, outage, or change in how the door closes. If the controls accepted Start but the tub stayed dry, note how far the displayed program advanced. Check your manual for what the model does before the initial fill. A tub left full after an interrupted wash is a different report. Save the last observed stage and code instead of pressing Start again to recreate either symptom.',
         ],
         table: {
           caption: 'Sort starting symptoms by the appliance’s response',
@@ -283,6 +285,10 @@ export const novemberDishwasherGuides: Guide[] = [
           ],
         },
         links: [
+          {
+            label: 'Dishwasher starts but does not appear to fill',
+            href: '/blog/dishwasher-not-getting-water/',
+          },
           {
             label: 'Dishwasher stops mid-cycle or leaves water behind',
             href: '/blog/dishwasher-not-draining/',

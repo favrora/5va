@@ -32,6 +32,8 @@ const schema = {
   inLanguage: 'en-US',
   wordCount: article.wordCount,
   articleSection: article.category,
+  keywords: [article.primaryKeyword],
+  isPartOf: { '@id': new URL('/blog/#webpage', Astro.site).href },
   ...(article.publishedOn ? { datePublished: article.publishedOn } : {}),
   ...(article.updatedOn || article.publishedOn
     ? { dateModified: article.updatedOn || article.publishedOn }

@@ -7,6 +7,7 @@ type Guide = Pick<
   | 'category'
   | 'description'
   | 'publishedOn'
+  | 'updatedOn'
   | 'primaryKeyword'
   | 'relatedServices'
   | 'takeaway'
@@ -23,6 +24,7 @@ export const novemberColdGuides = [
     description:
       'Match a fridge water filter to your refrigerator model, follow the correct flush procedure, and troubleshoot weak flow, drips, or errors after replacement.',
     publishedOn: '2026-11-22',
+    updatedOn: '2026-11-26',
     primaryKeyword: 'fridge water filter replacement',
     relatedServices: ['refrigerator-repair'],
     takeaway:
@@ -87,6 +89,10 @@ export const novemberColdGuides = [
             href: '/blog/ice-maker-not-working/',
           },
           {
+            label: 'If a Whirlpool ice maker stopped after a filter change',
+            href: '/blog/whirlpool-ice-maker-not-working/',
+          },
+          {
             label: 'Locate a refrigerator leak by where water collects',
             href: '/blog/refrigerator-leaking-water/',
           },
@@ -139,6 +145,7 @@ export const novemberColdGuides = [
     description:
       'Compare Samsung Ice Off settings, one-sided Ice Bites failures, frozen buckets, and ice maker error codes to find the right next step for your model.',
     publishedOn: '2026-11-22',
+    updatedOn: '2026-11-26',
     primaryKeyword: 'samsung ice maker not working',
     relatedServices: ['ice-maker-repair', 'refrigerator-repair'],
     takeaway:
@@ -211,6 +218,10 @@ export const novemberColdGuides = [
             label: 'Check a recent refrigerator filter replacement',
             href: '/blog/fridge-water-filter-replacement/',
           },
+          {
+            label: 'If food is warming as ice production stops',
+            href: '/blog/samsung-refrigerator-not-cooling/',
+          },
         ],
       },
       {
@@ -260,6 +271,7 @@ export const novemberColdGuides = [
     description:
       'Identify a manual-defrost freezer, protect frozen food, contain meltwater, and decide when recurring frost points to a door or cooling problem.',
     publishedOn: '2026-11-22',
+    updatedOn: '2026-11-26',
     primaryKeyword: 'how to defrost a freezer',
     relatedServices: ['freezer-repair', 'refrigerator-repair'],
     takeaway:
@@ -326,6 +338,10 @@ export const novemberColdGuides = [
           {
             label: 'How to separate refrigerator and freezer cooling symptoms',
             href: '/blog/refrigerator-not-cooling/',
+          },
+          {
+            label: 'If food is freezing on the fresh-food side instead',
+            href: '/blog/refrigerator-freezing-food/',
           },
         ],
       },

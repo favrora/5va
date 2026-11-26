@@ -25,6 +25,9 @@ async function walk(dir) {
 }
 const files = await walk(dist);
 const pages = files.filter((file) => file.endsWith('.html'));
+const articlesByPath = new Map(
+  articles.map((article) => [`/blog/${article.slug}/index.html`, article]),
+);
 const titles = new Set();
 const descriptions = new Set();
 const canonicalURLs = [];
@@ -109,6 +112,30 @@ for (const file of pages) {
     assert.equal(data['@context'], 'https://schema.org', `${label}: invalid schema context`);
     pageSchemas.push(data);
     schemas++;
+  }
+  const article = articlesByPath.get(label);
+  if (article) {
+    const structured = pageSchemas.find((data) => data['@type'] === 'Article');
+    const webPage = pageSchemas.find((data) => data['@id'] === `${canonical}#webpage`);
+    assert.ok(structured, `${label}: missing Article structured data`);
+    assert.equal(structured['@id'], `${canonical}#article`);
+    assert.equal(structured.mainEntityOfPage['@id'], webPage['@id']);
+    assert.equal(webPage.mainEntity['@id'], structured['@id']);
+    assert.equal(structured.isPartOf['@id'], `${release.site}/blog/#webpage`);
+    assert.equal(structured.author['@id'], `${release.site}/#business`);
+    assert.equal(structured.publisher['@id'], structured.author['@id']);
+    assert.equal(structured.datePublished, article.publishedOn);
+    assert.equal(structured.dateModified, article.updatedOn ?? article.publishedOn);
+    assert.equal(structured.image.url, new URL(article.image, release.site).href);
+    assert.deepEqual(structured.keywords, [article.primaryKeyword]);
+    assert.deepEqual(
+      structured.citation,
+      article.sources.map(({ url }) => url),
+    );
+    assert.deepEqual(
+      structured.about.map((service) => service['@id']),
+      article.relatedServices.map((slug) => `${release.site}/services/${slug}/#service`),
+    );
   }
   const company = pageSchemas.find((data) => data['@type'] === 'LocalBusiness');
   assert.ok(company, `${label}: shared business identity missing`);

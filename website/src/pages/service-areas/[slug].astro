@@ -12,6 +12,7 @@ export function getStaticPaths() {
 }
 
 const { area } = Astro.props;
+const isVisitGuide = area.slug === 'northeast-philadelphia';
 const areaServed = serviceAreaSchema.filter((item) =>
   'address' in item ? area.zips.includes(item.address.postalCode) : area.includesMontgomeryCounty,
 );
@@ -45,7 +46,11 @@ const otherAppliances = services.filter(
 );
 ---
 
-<Layout title={`${area.title} | 5VA`} description={area.description} schema={schema}>
+<Layout
+  title={`${area.title} | 5VA`}
+  description={area.description}
+  schema={isVisitGuide ? undefined : schema}
+>
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumb">
@@ -71,7 +76,7 @@ const otherAppliances = services.filter(
   <section class="section">
     <div class="container detail-grid">
       <div class="prose">
-        <h2>{area.zips.length ? 'Service ZIP codes' : 'Check your county address'}</h2>
+        <h2>{area.zips.length ? 'Service ZIP codes' : 'Coverage by county address'}</h2>
         {area.zips.length > 0 && (
           <ul class="area-postal-list" aria-label={`${area.name} service ZIP codes`}>
             {area.zips.map((zip) => (
@@ -81,18 +86,40 @@ const otherAppliances = services.filter(
         )}
         {area.slug === 'montgomery-county' && (
           <>
-            <h3>Huntingdon Valley and Bryn Athyn</h3>
+            <p>
+              Coverage follows the address where the appliance is installed. Every Montgomery County
+              address is covered, including ZIP codes outside our separately listed service ZIPs.
+              Share the municipality if it differs from the city on your mail.
+            </p>
+            <h3 class="local-anchor" id="abington">
+              Abington Township
+            </h3>
+            <p>
+              We visit homes throughout Abington Township, including the part of Willow Grove in the
+              township. If your{' '}
+              <a href="/services/refrigerator-repair/">refrigerator needs repair</a>, tell us
+              whether the freezer and the fridge are both affected and if the unit is built in.
+              Leave it installed for the visit.
+            </p>
+            <h3 class="local-anchor" id="willow-grove">
+              Willow Grove and Upper Moreland
+            </h3>
+            <p>
+              We serve Willow Grove addresses in Montgomery County and homes throughout Upper
+              Moreland Township. For{' '}
+              <a href="/services/#washer-and-dryer-repair">washer and dryer repair</a>, tell us
+              which machine is affected and whether the units are stacked or side by side. If they
+              share a closet, mention how it opens.
+            </p>
+            <h3 class="local-anchor" id="bryn-athyn">
+              Bryn Athyn and Huntingdon Valley
+            </h3>
             <p>
               We visit homes in Bryn Athyn Borough and the Montgomery County part of Huntingdon
-              Valley, including Lower Moreland Township. If your mailing address says Huntingdon
-              Valley, confirm the property's county before booking. ZIP 19006 alone doesn't
-              establish that the address is in Montgomery County.
-            </p>
-            <h3>Willow Grove, Upper Moreland and Abington</h3>
-            <p>
-              We also serve Willow Grove addresses in Montgomery County and homes throughout Upper
-              Moreland and Abington townships. Tell us the municipality if it differs from the
-              postal city on your address.
+              Valley, including Lower Moreland Township. A Huntingdon Valley mailing address or ZIP
+              19006 alone does not identify the county. For a{' '}
+              <a href="/services/dishwasher-repair/">built-in dishwasher repair</a>, tell us where
+              you see standing water or a leak without pulling the unit out.
             </p>
           </>
         )}
@@ -108,46 +135,78 @@ const otherAppliances = services.filter(
         )}
         {area.slug === 'levittown' && (
           <p>
-            These are the two Levittown ZIPs we serve.{' '}
-            <a href="/service-areas/#coverage">See other covered ZIP codes</a>.
+            We make home visits in these two Levittown ZIPs. For a nearby address, check{' '}
+            <a href="/service-areas/#coverage">the full service area</a> before arranging the visit.
           </p>
         )}
-        {area.slug === 'northeast-philadelphia' && (
-          <p>
-            See the main{' '}
-            <a href="/service-areas/philadelphia/">Philadelphia appliance repair page</a> for
-            service options and ZIP coverage.
-          </p>
+        {isVisitGuide ? (
+          <>
+            <p>
+              See <a href="/service-areas/philadelphia/">Philadelphia appliance repair</a> for
+              available repairs and booking details in these ZIPs.
+            </p>
+            <h2>Get the entrance and permission sorted out</h2>
+            <p>
+              For a rental, confirm who is approving the visit and repair before booking. For a
+              shared building, make sure that the person meeting the technician can open the
+              entrance and the appliance area. Mention stairs, parking restrictions, or a service
+              entrance when arranging the visit.
+            </p>
+            <h2>Show us how the appliance is installed</h2>
+            <p>
+              A photo from the doorway can show a stacked washer and dryer or a dishwasher under a
+              counter. The <a href="/services/#washer-and-dryer-repair">laundry setup guide</a> can
+              help you identify what to tell us about your installation. Share a model label only if
+              it is easy to see with the appliance in place.
+            </p>
+          </>
+        ) : (
+          <>
+            <h2>Kitchen and laundry appliance repair</h2>
+            {area.slug === 'philadelphia' && (
+              <p>
+                Start with the appliance that needs attention. If wet clothes are the problem, check{' '}
+                <a href="/services/#washer-and-dryer-repair">which laundry machine to book</a> based
+                on when you first notice the issue.
+              </p>
+            )}
+            <ul class="area-service-links">
+              {commonAppliances.map((appliance) => (
+                <li>
+                  <a href={`/services/${appliance.slug}/`}>{appliance.label}</a>
+                  <span>{appliance.symptom}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="mini-services">
+              {otherAppliances.map((service) => (
+                <a href={`/services/${service.slug}/`}>{service.shortTitle}</a>
+              ))}
+            </div>
+            {area.slug === 'levittown' && (
+              <p>
+                For a laundry pair in a closet or basement, see what to share when{' '}
+                <a href="/services/#washer-and-dryer-repair">booking a washer or dryer visit</a>. If
+                both refrigerator compartments are warming, put that detail first when you call. Our{' '}
+                <a href="/blog/refrigerator-not-cooling/">refrigerator cooling guide</a> covers food
+                safety while you arrange a visit.
+              </p>
+            )}
+            <RepairScope compact />
+          </>
         )}
+
+        <h2>{isVisitGuide ? 'Before the technician arrives' : 'Planning your home visit'}</h2>
+        <p>{area.localNote}</p>
         {area.slug === 'philadelphia' && (
           <p>
-            For access and rental preparation, see our{' '}
+            If you need to coordinate a shared entrance or rental approval, see our{' '}
             <a href="/service-areas/northeast-philadelphia/">Northeast Philadelphia visit guide</a>.
           </p>
         )}
-
-        <h2>Kitchen and laundry appliance repair</h2>
-        <ul class="area-service-links">
-          {commonAppliances.map((appliance) => (
-            <li>
-              <a href={`/services/${appliance.slug}/`}>{appliance.label}</a>
-              <span>{appliance.symptom}</span>
-            </li>
-          ))}
-        </ul>
-        <div class="mini-services">
-          {otherAppliances.map((service) => (
-            <a href={`/services/${service.slug}/`}>{service.shortTitle}</a>
-          ))}
-        </div>
-        <RepairScope compact />
-
-        <h2>Planning your home visit</h2>
-        <p>{area.localNote}</p>
         <p>
-          Use our <a href="/blog/appliance-repair-visit-checklist/">appliance visit checklist</a>{' '}
-          for model photos, access and permission to approve the work. We quote repair work after an
-          on-site inspection.
+          Use our <a href="/blog/appliance-repair-visit-checklist/">appliance visit checklist</a> to
+          get the model number and other details ready ahead of time.
         </p>
         <p>
           <a href="/service-areas/#coverage">See all PA and NJ service areas and ZIP codes</a>.
@@ -177,6 +236,10 @@ const otherAppliances = services.filter(
 </Layout>
 
 <style>
+  .local-anchor {
+    scroll-margin-block-start: 125px;
+  }
+
   .area-postal-list,
   .area-service-links {
     list-style: none;

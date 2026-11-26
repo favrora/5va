@@ -9,6 +9,8 @@ import { novemberColdGuides } from './november-cold-guides.ts';
 import { novemberDishwasherGuides } from './november-dishwasher-guides.ts';
 import { novemberLaundryGuides } from './november-laundry-guides.ts';
 import { novemberDryerVentGuide } from './november-dryer-vent-guide.ts';
+import { brandCodeGuides } from './brand-code-guides.ts';
+import { brandModelGuides } from './brand-model-guides.ts';
 export interface JournalSection {
   heading: string;
   paragraphs: string[];
@@ -61,6 +63,16 @@ const metadata: Record<
   },
 };
 const titles: Record<string, string> = {
+  'samsung-dryer-not-heating': 'Samsung Dryer Not Heating? Check the Cycle and Symptoms | 5VA',
+  'lg-washer-ue-code': 'LG Washer UE Code: Load Balance and Spin Checks | 5VA',
+  'whirlpool-ice-maker-not-working': 'Whirlpool Ice Maker Not Working? Water and Ice Checks | 5VA',
+  'samsung-washer-sc-code': 'Samsung Washer SC or 5C Code: Drain Checks | 5VA',
+  'samsung-dishwasher-lc-code': 'Samsung Dishwasher LC Code: Safe Leak Checks | 5VA',
+  'samsung-refrigerator-not-cooling': 'Samsung Refrigerator Not Cooling? What to Check | 5VA',
+  'bosch-dishwasher-e15': 'Bosch Dishwasher E15: What to Do After a Leak Alert | 5VA',
+  'bosch-dishwasher-e24': 'Bosch Dishwasher E24: Drain Path and Filter Checks | 5VA',
+  'refrigerator-freezing-food': 'Refrigerator Freezing Food? Check Cold Spots and Settings | 5VA',
+  'dishwasher-not-getting-water': 'Dishwasher Not Getting Water? How to Spot a Fill Fault | 5VA',
   'fridge-water-filter-replacement': 'Fridge Water Filter Replacement and Low Flow | 5VA',
   'samsung-ice-maker-not-working': 'Samsung Ice Maker Not Working? Model-Specific Checks | 5VA',
   'how-to-defrost-a-freezer': 'How to Defrost a Freezer and Protect Your Food | 5VA',
@@ -101,6 +113,17 @@ const titles: Record<string, string> = {
   'appliance-repair-or-replace': 'Repair or Replace an Appliance? Cost Calculator | 5VA',
 };
 const imageDescriptions: Record<string, string> = {
+  'samsung-dryer-not-heating': 'Open front-load dryer with a towel lying inside the drum',
+  'lg-washer-ue-code': 'Open top-load washer with a navy laundry load gathered on one side',
+  'whirlpool-ice-maker-not-working': 'Mostly empty freezer ice bin below a built-in ice maker',
+  'samsung-washer-sc-code': 'Closed front-load washer with wet laundry visible through the door',
+  'samsung-dishwasher-lc-code': 'Closed stainless steel dishwasher with a towel near its base',
+  'samsung-refrigerator-not-cooling':
+    'Open French-door refrigerator with empty shelves and clear drawers',
+  'bosch-dishwasher-e15': 'Closed stainless steel dishwasher beneath a light kitchen counter',
+  'bosch-dishwasher-e24': 'Open built-in dishwasher with the empty lower rack pulled out',
+  'refrigerator-freezing-food': 'Frost-coated leafy vegetables in a clear refrigerator drawer',
+  'dishwasher-not-getting-water': 'Open stainless steel dishwasher with plates in the rack',
   'fridge-water-filter-replacement': 'Refrigerator water filter cartridge on a kitchen counter',
   'samsung-ice-maker-not-working': 'Open refrigerator freezer with two ice storage compartments',
   'how-to-defrost-a-freezer': 'Open upright freezer with visible frost and a towel on the floor',
@@ -351,11 +374,12 @@ const newGuides: JournalInput[] = [
     primaryKeyword: 'washer not spinning Philadelphia',
     relatedServices: ['washer-repair', 'dryer-repair'],
     publishedOn: '2026-10-26',
+    updatedOn: '2026-11-26',
     takeaway:
       'Wet clothes do not identify a failed part. Note whether water remains in the drum, which cycle and spin setting were selected, and whether the machine shook or showed a message. Stop a leaking or violently moving washer and keep doors, panels and connections intact.',
     sections: [
       {
-        heading: 'Separate wet laundry from a tub full of water',
+        heading: 'See whether draining finished before spin stopped',
         paragraphs: [
           'A washer can leave clothes wetter than usual for several reasons, and the phrase “will not spin” does not describe all of them equally well. Start with what you can already see: is there standing water, or has water left the drum while the clothing remains heavy? Did the machine finish the program, pause with time remaining or display a message? These details help distinguish the complaint without assuming a pump, belt or control has failed.',
           'Do not force a locked front-load door to inspect the water level. Look through the glass if possible or describe the last stage you observed. On a top-loader, wait for the machine to stop and follow its normal lid instructions. A useful report can be as simple as “The wash and rinse seemed normal, but the final spin did not happen; there is no visible water left.” If water remains or the washer leaks, mention that before discussing another cycle.',
@@ -372,12 +396,12 @@ const newGuides: JournalInput[] = [
             [
               'Water still visible in the drum',
               'Last completed stage, message and whether draining was heard',
-              'Explain the drainage symptom before another cycle',
+              'Follow the drainage guide first; a washer may withhold high-speed spin while water is still inside',
             ],
             [
-              'Drum slows, pauses or redistributes the load',
+              'Drum turns slowly but stops before the fast spin',
               'Whether this happened once or with several ordinary loads',
-              'Report the pattern rather than naming a failed part',
+              'Compare a one-off bulky or uneven load with repeated failures on ordinary loads',
             ],
             [
               'Washer bangs, walks or leaks',
@@ -388,8 +412,8 @@ const newGuides: JournalInput[] = [
         },
         links: [
           {
-            label: 'If water remains, read the washer drainage guide',
-            href: '/blog/washer-not-draining/',
+            label: 'If water remains, compare drain and spin symptoms',
+            href: '/blog/washer-not-draining/#section-0',
           },
           {
             label: 'If water reaches the floor, read the washer leak guide',
@@ -411,6 +435,13 @@ const newGuides: JournalInput[] = [
           'A tightly packed load or a single heavy item can affect spinning. Whirlpool’s model guidance also notes that excessive suds can reduce spin performance. Share whether the problem appeared with a bulky blanket, mixed small and heavy items, a new detergent or a different detergent amount. These are relevant clues, but they do not prove that loading or detergent caused the problem in your machine.',
           'Wait for a normal safe unlock before touching laundry. Do not reach into a moving drum, defeat the lid lock or add more items to a machine that is already leaking or moving violently. If a routine load has been safely removed, note whether the same failure has happened before. You do not need to recreate it with another basket of clothes for a technician to understand the request.',
           'For future use, follow the product’s loading and detergent directions rather than a universal number of towels or capfuls. Washer sizes, fabrics and detergent concentrations vary. A repeatable problem with suitable ordinary loads deserves inspection; repeatedly changing soap or redistributing clothes is not a substitute for finding the cause.',
+        ],
+        links: [
+          {
+            label:
+              'For an LG washer that displays UE, compare load balance and repeated spin failures',
+            href: '/blog/lg-washer-ue-code/',
+          },
         ],
       },
       {
@@ -529,6 +560,8 @@ const newGuides: JournalInput[] = [
   },
 ];
 const inputs: JournalInput[] = [
+  ...brandCodeGuides,
+  ...brandModelGuides,
   ...novemberColdGuides,
   novemberDryerVentGuide,
   ...novemberLaundryGuides,
@@ -564,7 +597,7 @@ export const articles: JournalArticle[] = inputs.map((article) => {
     .split(/\s+/).length;
   return {
     ...article,
-    ...(article.slug === 'appliance-repair-or-replace' ? { updatedOn: '2026-11-11' } : {}),
+    ...(article.slug === 'appliance-repair-or-replace' ? { updatedOn: '2026-11-26' } : {}),
     seoTitle: titles[article.slug],
     wordCount: words,
     readTime: `${Math.max(1, Math.ceil(words / 200))} min read`,
@@ -582,6 +615,52 @@ export const articles: JournalArticle[] = inputs.map((article) => {
 // Prioritize what a reader of each guide can do next: narrow the symptom,
 // understand a quote or prepare for an assessment.
 const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
+  'samsung-dryer-not-heating': [
+    'dryer-not-heating-philadelphia',
+    'dryer-not-drying',
+    'dryer-repair-cost',
+  ],
+  'lg-washer-ue-code': [
+    'washer-not-spinning-philadelphia',
+    'washer-making-loud-noise',
+    'washer-not-draining',
+  ],
+  'whirlpool-ice-maker-not-working': [
+    'ice-maker-not-working',
+    'fridge-water-filter-replacement',
+    'freezer-not-freezing',
+  ],
+  'samsung-washer-sc-code': [
+    'washer-not-draining',
+    'washer-not-spinning-philadelphia',
+    'washer-leaking-water-philadelphia',
+  ],
+  'samsung-dishwasher-lc-code': [
+    'dishwasher-leaking',
+    'dishwasher-not-draining',
+    'dishwasher-repair-cost',
+  ],
+  'samsung-refrigerator-not-cooling': [
+    'refrigerator-not-cooling',
+    'freezer-not-freezing',
+    'refrigerator-repair-cost',
+  ],
+  'bosch-dishwasher-e15': ['dishwasher-leaking', 'bosch-dishwasher-e24', 'dishwasher-repair-cost'],
+  'bosch-dishwasher-e24': [
+    'dishwasher-not-draining',
+    'bosch-dishwasher-e15',
+    'dishwasher-repair-cost',
+  ],
+  'refrigerator-freezing-food': [
+    'refrigerator-not-cooling',
+    'refrigerator-making-noise-philadelphia',
+    'refrigerator-repair-cost',
+  ],
+  'dishwasher-not-getting-water': [
+    'dishwasher-wont-turn-on',
+    'dishwasher-not-cleaning',
+    'dishwasher-not-draining',
+  ],
   'fridge-water-filter-replacement': [
     'ice-maker-not-working',
     'samsung-ice-maker-not-working',
@@ -604,6 +683,7 @@ const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
     'dishwasher-repair-cost',
   ],
   'dishwasher-wont-turn-on': [
+    'dishwasher-not-getting-water',
     'dishwasher-not-draining',
     'dishwasher-leaking',
     'dishwasher-repair-cost',
@@ -632,11 +712,13 @@ const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
     'dryer-repair-cost',
   ],
   'dishwasher-leaking': [
+    'samsung-dishwasher-lc-code',
     'dishwasher-not-draining',
     'dishwasher-not-cleaning',
     'dishwasher-repair-cost',
   ],
   'ice-maker-not-working': [
+    'whirlpool-ice-maker-not-working',
     'samsung-ice-maker-not-working',
     'fridge-water-filter-replacement',
     'freezer-not-freezing',
@@ -679,6 +761,7 @@ const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
     'appliance-repair-philadelphia',
   ],
   'washer-not-spinning-philadelphia': [
+    'lg-washer-ue-code',
     'washer-making-loud-noise',
     'washer-not-draining',
     'washer-leaking-water-philadelphia',
@@ -689,6 +772,7 @@ const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
     'appliance-repair-visit-checklist',
   ],
   'refrigerator-making-noise-philadelphia': [
+    'refrigerator-freezing-food',
     'refrigerator-not-cooling',
     'refrigerator-repair-cost',
     'appliance-repair-visit-checklist',
@@ -699,11 +783,13 @@ const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
     'washing-machine-repair-cost',
   ],
   'dryer-not-heating-philadelphia': [
+    'samsung-dryer-not-heating',
     'dryer-not-drying',
     'dryer-repair-cost',
     'appliance-repair-visit-checklist',
   ],
   'dishwasher-not-draining': [
+    'bosch-dishwasher-e24',
     'dishwasher-leaking',
     'dishwasher-repair-cost',
     'appliance-repair-visit-checklist',
@@ -729,12 +815,14 @@ const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
     'washing-machine-repair-cost',
   ],
   'refrigerator-not-cooling': [
+    'samsung-refrigerator-not-cooling',
     'refrigerator-repair-cost',
     'freezer-not-freezing',
     'refrigerator-making-noise-philadelphia',
   ],
   'washer-not-draining': [
     'washing-machine-repair-cost',
+    'samsung-washer-sc-code',
     'washing-machine-smells',
     'washer-not-spinning-philadelphia',
     'washer-leaking-water-philadelphia',

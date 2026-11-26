@@ -15,7 +15,7 @@ export const costGuides: Guide[] = [
     primaryKeyword: 'refrigerator repair cost',
     relatedServices: ['refrigerator-repair', 'freezer-repair'],
     publishedOn: '2026-10-31',
-    updatedOn: '2026-11-11',
+    updatedOn: '2026-11-26',
     takeaway:
       'Published US guides put many refrigerator repairs in the low hundreds of dollars, but the fault and model determine the work. A useful quote separates diagnosis, parts, labor and any remaining charges. 5VA gives the repair price after an on-site inspection; national figures below are context, not our rates.',
     sections: [
@@ -50,6 +50,10 @@ export const costGuides: Guide[] = [
           {
             label: 'Read the refrigerator-not-cooling checklist',
             href: '/blog/refrigerator-not-cooling/',
+          },
+          {
+            label: 'Compare new refrigerator buzzing and cooling changes',
+            href: '/blog/refrigerator-making-noise-philadelphia/',
           },
           {
             label: 'Separate refrigerator leak symptoms',
@@ -165,7 +169,7 @@ export const costGuides: Guide[] = [
     primaryKeyword: 'washing machine repair cost',
     relatedServices: ['washer-repair', 'dryer-repair'],
     publishedOn: '2026-10-31',
-    updatedOn: '2026-11-22',
+    updatedOn: '2026-11-26',
     takeaway:
       'HomeGuide’s US planning range for washer repair is $100–$400. Get the full quote for your model, including the proposed work and any visit charge, before deciding. For a major repair, compare that quote with the full installed cost of a replacement.',
     sections: [
@@ -220,6 +224,11 @@ export const costGuides: Guide[] = [
             label: 'Wet clothes after a failed spin',
             href: '/blog/washer-not-spinning-philadelphia/',
           },
+          {
+            label: 'Samsung washer SC or 5C during drainage',
+            href: '/blog/samsung-washer-sc-code/',
+          },
+          { label: 'LG washer UE or Ub before the spin', href: '/blog/lg-washer-ue-code/' },
           {
             label: 'A loud washer: record the sound and cycle stage',
             href: '/blog/washer-making-loud-noise/',
@@ -357,7 +366,7 @@ export const costGuides: Guide[] = [
     primaryKeyword: 'dryer repair cost',
     relatedServices: ['dryer-repair', 'washer-repair'],
     publishedOn: '2026-10-31',
-    updatedOn: '2026-11-11',
+    updatedOn: '2026-11-26',
     takeaway:
       'A dryer repair bill should explain the diagnosed fault, the complete proposed work and any separate airflow or installation issue. National price guides are a starting reference, not a local quote. 5VA determines the repair price after an on-site inspection.',
     sections: [
@@ -406,9 +415,47 @@ export const costGuides: Guide[] = [
       {
         heading: 'Read component prices without diagnosing from them',
         paragraphs: [
-          'HomeGuide’s national examples include $100–$250 for belt replacement and $150–$350 for heating-element replacement. Those are published installed-job examples, not prices for every dryer and not a reason to buy either part. Gas and heat-pump models do not simply use the same conventional electric heating-element repair.',
+          'HomeGuide’s national examples include $150–$350 for heating-element replacement. Those are published installed-job examples, not prices for every dryer and not a reason to buy either part. Gas and heat-pump models do not simply use the same conventional electric heating-element repair.',
           'When a provider recommends a component, ask what the inspection established and whether another condition contributed to the failure. If airflow is involved, find out whether that work is included, requires a separate provider or remains outside the proposed repair. Replacing a component without understanding the rest of the scope may leave the original complaint unresolved.',
           'Ask whether the component is available and whether it is supplied individually or as an assembly. A return visit, difficult access or a different model-specific component can change the proposal. Discuss those facts before comparing a national average with a complete local job.',
+        ],
+      },
+      {
+        heading: 'How much does dryer belt replacement cost?',
+        paragraphs: [
+          'HomeGuide’s U.S. dryer belt replacement cost guide reports $100–$250 for the part and professional labor and $10–$70 for the belt alone. Treat those as national planning ranges. Ask whether a residential estimate includes the diagnosis, correct belt for the complete model number, labor, and any return visit. Ask for the total and how a paid visit charge is treated.',
+          'A dryer that powers on with no tumble can have more than one cause. Whirlpool’s model-specific parts diagram shows why a belt-only proposal can differ from one that also includes a tensioner or drum supports. If an inspection finds another worn part, ask which part changed the scope and what the work will correct. Mention a stacked dryer, a tight closet, or squeaking before the drum stopped. Keep the cabinet and connections in place.',
+        ],
+        table: {
+          caption: 'Compare two dryer belt replacement estimates by what each covers',
+          headings: ['Quote item', 'Ask for', 'Why it changes the comparison'],
+          rows: [
+            [
+              'Belt and labor',
+              'Full model number and installed total',
+              'A posted belt price covers only the part',
+            ],
+            [
+              'Additional drive or support work',
+              'Name of the part and inspection finding',
+              'A belt-only repair and a larger repair have different scope',
+            ],
+            [
+              'Access or return visit',
+              'Whether everything is included in the total',
+              'Stacked installations and ordered parts may affect scheduling',
+            ],
+          ],
+        },
+        links: [
+          {
+            label: 'When a dryer runs but the drum will not turn',
+            href: '/blog/dryer-not-spinning/',
+          },
+          {
+            label: 'Describe a squeak before it becomes a no-tumble problem',
+            href: '/blog/dryer-squeaking/',
+          },
         ],
       },
       {
@@ -495,6 +542,14 @@ export const costGuides: Guide[] = [
         url: 'https://homeguide.com/costs/dryer-repair-cost',
       },
       {
+        title: 'HomeGuide: national dryer belt parts and labor',
+        url: 'https://homeguide.com/costs/dryer-belt-replacement-cost',
+      },
+      {
+        title: 'Whirlpool: example dryer model repair parts list',
+        url: 'https://www.whirlpool.com/content/dam/global/documents/202211/repair-parts-list-w11639125-reva.pdf',
+      },
+      {
         title: 'Angi: dryer repair guide, updated September 18, 2026',
         url: 'https://www.angi.com/articles/dryer-repair-cost.htm',
       },
@@ -513,7 +568,7 @@ export const costGuides: Guide[] = [
     primaryKeyword: 'dishwasher repair cost',
     relatedServices: ['dishwasher-repair'],
     publishedOn: '2026-10-31',
-    updatedOn: '2026-11-11',
+    updatedOn: '2026-11-26',
     takeaway:
       'Compare the complete assessed repair with an installed replacement, not just a dishwasher’s retail price. Published national ranges are planning context; 5VA determines the actual repair price after an on-site inspection.',
     sections: [
@@ -545,6 +600,17 @@ export const costGuides: Guide[] = [
             label: 'Record a dishwasher drainage problem clearly',
             href: '/blog/dishwasher-not-draining/',
           },
+        ],
+      },
+      {
+        heading: 'Bring exact dishwasher codes to the estimate',
+        paragraphs: [
+          'Record the display and where you saw water. A drainage alert on a Bosch dishwasher is a different starting point from water detected in its base or a moisture alert on an applicable Samsung model. Ask the provider to explain which checks establish the cause before approving a pump or leak repair. Mention recent disposal or sink work when you ask whether the quote includes the drain connection.',
+        ],
+        links: [
+          { label: 'Bosch E24 and standing water', href: '/blog/bosch-dishwasher-e24/' },
+          { label: 'Bosch E15 and water in the base', href: '/blog/bosch-dishwasher-e15/' },
+          { label: 'Samsung LC or LE moisture alert', href: '/blog/samsung-dishwasher-lc-code/' },
         ],
       },
       {
