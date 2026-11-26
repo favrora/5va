@@ -10,6 +10,8 @@ import { pageDates } from '../src/data/page-dates.ts';
 import { routes } from '../src/data/routes.ts';
 import { join, resolve } from 'node:path';
 import assert from 'node:assert/strict';
+import sharp from 'sharp';
+import { shareImages } from '../src/data/share-images.ts';
 if (existsSync('.env')) process.loadEnvFile('.env');
 const release = getReleaseSettings();
 const expectedPostalCodes = Object.values(postalCodes).flat().sort();
@@ -39,6 +41,19 @@ const publicRoutes = new Set(routes);
 const titles = new Set();
 const descriptions = new Set();
 const canonicalURLs = [];
+const shareURLs = new Set();
+for (const [name, size] of [
+  ['favicon-32.png', 32],
+  ['favicon-48.png', 48],
+  ['apple-touch-icon.png', 180],
+]) {
+  const { format, width, height, hasAlpha } = await sharp(join(dist, name)).metadata();
+  assert.deepEqual(
+    { format, width, height, hasAlpha },
+    { format: 'png', width: size, height: size, hasAlpha: true },
+    name,
+  );
+}
 let internalLinks = 0;
 let schemas = 0;
 let images = 0;
@@ -122,6 +137,38 @@ for (const file of pages) {
     schemas++;
   }
   const publicPath = new URL(canonical).pathname;
+  const meta = (name, attribute = 'property') =>
+    html.match(new RegExp(`<meta ${attribute}="${name}" content="([^"]+)"`))?.[1];
+  const shareImage = shareImages.get(label.endsWith('/404.html') ? '/404.html' : publicPath);
+  assert.ok(shareImage, `${label}: expected a unique share image`);
+  const shareUrl = meta('og:image');
+  assert.equal(shareUrl, new URL(shareImage.src, canonical).href, `${label}: social image URL`);
+  assert.ok(!shareURLs.has(shareUrl), `${label}: duplicate share image`);
+  shareURLs.add(shareUrl);
+  assert.ok(meta('og:title')?.trim(), `${label}: missing social title`);
+  assert.equal(
+    meta('og:title'),
+    meta('twitter:title', 'name'),
+    `${label}: consistent social title`,
+  );
+  assert.equal(meta('og:description'), description, `${label}: accurate social description`);
+  assert.equal(meta('twitter:description', 'name'), description);
+  assert.equal(meta('og:url'), canonical, `${label}: social canonical URL`);
+  assert.equal(meta('twitter:card', 'name'), 'summary_large_image');
+  assert.equal(meta('twitter:image', 'name'), shareUrl, `${label}: consistent social image`);
+  assert.ok(meta('og:image:alt')?.trim(), `${label}: descriptive social image alt is required`);
+  assert.equal(meta('twitter:image:alt', 'name'), meta('og:image:alt'));
+  assert.equal(meta('og:image:type'), 'image/jpeg');
+  const imageFile = join(dist, shareImage.src);
+  const { format, width, height } = await sharp(imageFile).metadata();
+  assert.ok((await stat(imageFile)).size <= 150000, `${label}: share image exceeds 150KB`);
+  assert.deepEqual(
+    { format, width, height },
+    { format: 'jpeg', width: shareImage.width, height: shareImage.height },
+  );
+  assert.equal(meta('og:image:width'), String(width));
+  assert.equal(meta('og:image:height'), String(height));
+  assert.equal(meta('og:type'), articlesByPath.has(label) ? 'article' : 'website');
   const archivePage = archivePagesByPath.get(publicPath);
   if (archivePage) {
     const itemList = pageSchemas.find((data) => data['@type'] === 'ItemList');
@@ -176,6 +223,13 @@ for (const file of pages) {
     assert.equal(structured.datePublished, article.publishedOn);
     assert.equal(structured.dateModified, article.updatedOn ?? article.publishedOn);
     assert.equal(structured.image.url, new URL(article.image, release.site).href);
+    assert.equal(structured.image.caption, article.imageAlt, `${label}: image caption`);
+    assert.equal(
+      webPage.primaryImageOfPage.url,
+      structured.image.url,
+      `${label}: article image is the cover`,
+    );
+    assert.equal(webPage.primaryImageOfPage.caption, article.imageAlt);
     assert.deepEqual(structured.keywords, [article.primaryKeyword]);
     assert.deepEqual(
       structured.citation,
@@ -402,5 +456,5 @@ assert.ok(
   `Per-page JavaScript budget exceeded: ${largestPageJavaScript}`,
 );
 console.log(
-  `Build verified: ${pages.length} HTML pages, ${internalLinks} local links, ${schemas} JSON-LD blocks, ${images} dimensioned images; ${javascriptBytes.toLocaleString()} external JS bytes + ${uniqueInlineBytes.toLocaleString()} unique inline JS bytes; largest page ${largestPageJavaScript.toLocaleString()} JS bytes. Sitemap matches all ${locations.length} public URLs.`,
+  `Build verified: ${pages.length} HTML pages, ${internalLinks} local links, ${schemas} JSON-LD blocks, ${images} dimensioned images and ${shareURLs.size} share previews; ${javascriptBytes.toLocaleString()} external JS bytes + ${uniqueInlineBytes.toLocaleString()} unique inline JS bytes; largest page ${largestPageJavaScript.toLocaleString()} JS bytes. Sitemap matches all ${locations.length} public URLs.`,
 );

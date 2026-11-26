@@ -93,7 +93,44 @@ const { article, heading: Heading = 'h2', compact = false } = Astro.props;
 
   .story-card-compact .story-copy {
     padding: clamp(0.875rem, 2vw, 1.25rem);
-    padding-right: 2.75rem;
+    padding-right: 3.5rem;
+  }
+
+  .story-card-compact {
+    transition:
+      background-color var(--link-motion),
+      border-color var(--link-motion),
+      box-shadow var(--link-motion);
+  }
+
+  .story-card-compact :global(.story-arrow) {
+    width: 2rem;
+    height: 2rem;
+    top: 1rem;
+    right: 0.875rem;
+    padding: 0.4rem;
+    border-radius: 50%;
+    background: var(--surface-soft);
+    color: var(--accent-strong);
+    transition:
+      color var(--link-motion),
+      background-color var(--link-motion);
+  }
+
+  .story-card-compact:is(:hover, :focus-visible) {
+    transform: none;
+    background: var(--surface-soft);
+    box-shadow: var(--shadow-card);
+  }
+
+  .story-card-compact:is(:hover, :focus-visible) .story-image img {
+    transform: none;
+  }
+
+  .story-card-compact:is(:hover, :focus-visible) :global(.story-arrow) {
+    transform: none;
+    background: var(--accent-strong);
+    color: white;
   }
 
   .story-card-compact .story-copy h3 {
@@ -124,7 +161,7 @@ const { article, heading: Heading = 'h2', compact = false } = Astro.props;
     }
 
     .story-card-compact :global(.story-arrow) {
-      top: calc(50% - 9px);
+      top: calc(50% - 1rem);
     }
   }
 

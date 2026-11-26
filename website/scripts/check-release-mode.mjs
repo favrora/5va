@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import sharp from 'sharp';
 import assert from 'node:assert/strict';
 import { PRODUCTION_ORIGIN } from '../release-config.mjs';
 
@@ -65,11 +66,9 @@ try {
     assert.doesNotMatch(home + contact, /<(?:form|input|textarea|select)(?:\s|>)/i);
     assert.match(contact, /href="tel:\+12677048588"/);
     assert.match(contact, /href="sms:\+12677048588"/);
-    assert.ok(home.includes(`property="og:image" content="${origin}/images/5va-social.png"`));
-    const social = await readFile(join(output, 'images/5va-social.png'));
-    assert.equal(social.subarray(1, 4).toString(), 'PNG');
-    assert.equal(social.readUInt32BE(16), 1200);
-    assert.equal(social.readUInt32BE(20), 630);
+    assert.ok(home.includes(`property="og:image" content="${origin}/images/share/home.jpg"`));
+    const { format, width, height } = await sharp(join(output, 'images/share/home.jpg')).metadata();
+    assert.deepEqual({ format, width, height }, { format: 'jpeg', width: 1200, height: 630 });
   }
   console.log(
     'Release fixtures verified: explicit approved production origin, all indexable production URLs, noindex previews and 404, robots/sitemap, phone-only contacts, no private address or review-star manipulation. Existing dist/ unchanged.',

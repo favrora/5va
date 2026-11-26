@@ -75,9 +75,7 @@ const schema = {
   title={article.seoTitle}
   description={article.description}
   schema={schema}
-  socialImage={article.image}
-  socialImageAlt={article.imageAlt}
-  socialImageHeight={800}
+  primaryImage={{ src: article.image, alt: article.imageAlt, width: 1200, height: 800 }}
 >
   <section class="page-hero guide-hero">
     <div class="container">

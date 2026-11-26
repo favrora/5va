@@ -35,6 +35,7 @@ for (const path of [
 
 for (const path of [
   '/',
+  '/privacy/',
   '/services/',
   '/service-areas/',
   '/service-areas/philadelphia/',

@@ -11,6 +11,7 @@
   --accent: #245bc3;
   --accent-strong: #174994;
   --navy: #101f38;
+  --navy-hover: #203557;
   --on-navy: #d8e2f2;
   --radius: 20px;
   --radius-sm: 12px;
@@ -81,7 +82,7 @@ summary {
     border-color var(--link-motion),
     box-shadow var(--link-motion);
 }
-:where(a):is(:hover, :focus-visible) {
+a:where(:not(.button):is(:hover, :focus-visible)) {
   color: var(--accent);
 }
 :where(a, button, summary):focus-visible {
@@ -117,21 +118,24 @@ summary {
   background: var(--yellow);
   color: var(--navy);
 }
-.button-yellow:hover {
+.button-yellow:is(:hover, :focus-visible) {
   background: #ffda70;
 }
 .button-dark {
   background: var(--navy);
+  color: var(--surface);
 }
-.button-dark:hover {
-  background: #203557;
+.button-dark:is(:hover, :focus-visible, :active) {
+  background: var(--navy-hover);
+  color: var(--surface);
 }
 .button-outline {
   background: #ffffff66;
   border-color: #a2b0c4;
+  color: var(--ink);
 }
-.button-outline:hover {
-  background: white;
+.button-outline:is(:hover, :focus-visible) {
+  background: var(--surface);
   border-color: var(--ink);
 }
 .text-link {
@@ -768,6 +772,9 @@ summary {
   font-size: clamp(24px, 2.6vw, 34px);
   line-height: 1.4;
 }
+.contact-big-number:is(:hover, :focus-visible, :active) {
+  color: var(--yellow);
+}
 .phone-contact-panel > p {
   font-size: 14px;
   line-height: 1.8;
@@ -1189,15 +1196,22 @@ summary {
   gap: 10px;
 }
 .mobile-call-bar > a:first-child {
-  background: var(--ink);
+  background: var(--navy);
+  color: white;
+}
+.mobile-call-bar > a:first-child:is(:hover, :focus-visible, :active) {
+  background: var(--navy-hover);
   color: white;
 }
 .mobile-call-bar > a:last-child {
   background: #e6ecf3;
   border: 1px solid #b3c1d1;
-}
-.mobile-call-bar > a:last-child {
   color: var(--ink);
+}
+.mobile-call-bar > a:last-child:is(:hover, :focus-visible, :active) {
+  background: var(--surface);
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
 }
 .mobile-call-bar small {
   font-size: 10px;

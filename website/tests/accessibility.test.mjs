@@ -132,6 +132,20 @@ test('the dark hero and service brief keep readable text contrast', () => {
   }
 });
 
+test('primary dark action stays readable through hover, focus and press', () => {
+  const normal = declaration('.button-dark', 'color');
+  const base = declaration('.button-dark', 'background');
+  const interactive = loadedRules.find(
+    ({ selector, context }) =>
+      !context.length && selector === '.button-dark:is(:hover, :focus-visible, :active)',
+  )?.declarations;
+  assert.ok(interactive, 'dark action needs an explicit interactive color');
+  assert.equal(interactive.get('color'), normal);
+  for (const background of [base, interactive.get('background')]) {
+    assert.ok(contrast(color(normal), color(background)) >= 4.5);
+  }
+});
+
 test('the visible focus ring contrasts at least 3:1 on light, yellow, and dark sections', () => {
   for (const selector of ['a:focus-visible', 'button:focus-visible', 'input:focus-visible']) {
     const outline = declaration(selector, 'outline');

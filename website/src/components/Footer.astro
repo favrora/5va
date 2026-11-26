@@ -69,7 +69,14 @@ const { showPrivacyChoices = false } = Astro.props;
         <a href="/reviews/">Reviews</a>
         <a href="/privacy/">Privacy</a>
         {showPrivacyChoices && (
-          <button type="button" class="privacy-choices" data-call-measurement-open hidden>
+          <button
+            type="button"
+            class="privacy-choices"
+            aria-controls="call-privacy"
+            aria-expanded="false"
+            data-call-measurement-open
+            hidden
+          >
             Privacy choices
           </button>
         )}
@@ -98,8 +105,7 @@ const { showPrivacyChoices = false } = Astro.props;
     background: none;
     color: inherit;
     font: inherit;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration: none;
     transition: color var(--link-motion);
   }
   .privacy-choices:is(:hover, :focus-visible) {

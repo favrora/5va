@@ -205,6 +205,7 @@ export function initCallMeasurement({
   }
   function closeCard() {
     card!.hidden = true;
+    returnFocus?.setAttribute('aria-expanded', 'false');
     if (returnFocus) returnFocus.focus({ preventScroll: true });
     else if (card!.contains(page.activeElement)) openers[0]?.focus({ preventScroll: true });
     returnFocus = undefined;
@@ -217,7 +218,10 @@ export function initCallMeasurement({
     allow!.textContent = allowed ? 'Keep enabled' : 'Allow measurement';
     decline!.textContent = allowed ? 'Turn off measurement' : 'No thanks';
     card!.hidden = false;
-    if (opener) allow!.focus({ preventScroll: true });
+    if (opener) {
+      opener.setAttribute('aria-expanded', 'true');
+      allow!.focus({ preventScroll: true });
+    }
   }
   function clearMeasurementCookies() {
     try {
@@ -315,5 +319,5 @@ export function initCallMeasurement({
   if (choice === 'allowed') {
     allowed = true;
     loadTag();
-  } else if (!choice) showCard();
+  }
 }

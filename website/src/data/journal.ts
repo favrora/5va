@@ -113,68 +113,88 @@ const titles: Record<string, string> = {
   'appliance-repair-or-replace': 'Repair or Replace an Appliance? Cost Calculator | 5VA',
 };
 const imageDescriptions: Record<string, string> = {
-  'samsung-dryer-not-heating': 'Open front-load dryer with a towel lying inside the drum',
-  'lg-washer-ue-code': 'Open top-load washer with a navy laundry load gathered on one side',
-  'whirlpool-ice-maker-not-working': 'Mostly empty freezer ice bin below a built-in ice maker',
-  'samsung-washer-sc-code': 'Closed front-load washer with wet laundry visible through the door',
-  'samsung-dishwasher-lc-code': 'Closed stainless steel dishwasher with a towel near its base',
+  'lg-washer-ue-code':
+    'Open white top-load washer with a dark-blue fabric bundle beside the central agitator',
+  'samsung-washer-sc-code':
+    'Silver front-load washer with clothing visible through its circular glass door',
+  'samsung-dishwasher-lc-code':
+    'Closed stainless dishwasher between pale cabinets, with a green towel to its left',
+  'bosch-dishwasher-e15': 'Closed stainless dishwasher between wood drawers and cabinets',
+  'bosch-dishwasher-e24':
+    'Open built-in dishwasher with the empty bottom rack extended over the door',
+  'samsung-dryer-not-heating':
+    'Open silver front-load dryer with a folded white towel inside the drum',
+  'whirlpool-ice-maker-not-working': 'Ice maker above an open white bin containing a few ice cubes',
   'samsung-refrigerator-not-cooling':
-    'Open French-door refrigerator with empty shelves and clear drawers',
-  'bosch-dishwasher-e15': 'Closed stainless steel dishwasher beneath a light kitchen counter',
-  'bosch-dishwasher-e24': 'Open built-in dishwasher with the empty lower rack pulled out',
-  'refrigerator-freezing-food': 'Frost-coated leafy vegetables in a clear refrigerator drawer',
-  'dishwasher-not-getting-water': 'Open stainless steel dishwasher with plates in the rack',
-  'fridge-water-filter-replacement': 'Refrigerator water filter cartridge on a kitchen counter',
-  'samsung-ice-maker-not-working': 'Open refrigerator freezer with two ice storage compartments',
-  'how-to-defrost-a-freezer': 'Open upright freezer with visible frost and a towel on the floor',
-  'dishwasher-smells': 'Open dishwasher with an empty lower rack and visible filter area',
+    'Open French-door refrigerator with empty shelves and clear produce drawers',
+  'refrigerator-freezing-food':
+    'Frost-edged leafy greens inside a clear refrigerator produce drawer',
+  'dishwasher-not-getting-water':
+    'Open stainless dishwasher with white plates standing in the lower rack',
+  'fridge-water-filter-replacement':
+    'White refrigerator filter cartridge and an open notebook on a kitchen island',
+  'samsung-ice-maker-not-working':
+    'Open bottom freezer drawer with two bins, one holding ice cubes',
+  'how-to-defrost-a-freezer':
+    'Empty upright freezer with the door ajar and a towel spread below it',
+  'how-to-clean-dryer-vent': 'Metal dryer exhaust hood mounted below a window on a brick wall',
+  'dryer-not-spinning': 'Open white dryer with a blue towel at the bottom of its metal drum',
+  'dryer-smells-like-burning':
+    'Closed white clothes dryer beside a laundry basket, with its display dark',
+  'washing-machine-not-filling-with-water':
+    'Open top-load washer seen from above, with an empty perforated basket',
+  'dishwasher-smells':
+    'Open dishwasher with an empty rack extended and the filter area visible behind it',
   'dishwasher-not-drying':
-    'Water droplets on a plastic container beside plates in a dishwasher rack',
-  'dishwasher-wont-turn-on': 'Closed stainless steel dishwasher with unlit controls',
-  'dryer-not-spinning': 'Open dryer door showing a stationary drum',
-  'dryer-smells-like-burning': 'Closed household dryer with an unlit control panel',
-  'washing-machine-not-filling-with-water': 'Open top-load washer showing the empty wash basket',
-  'how-to-clean-dryer-vent': 'Exterior dryer exhaust hood on a brick wall',
-  'dryer-squeaking': 'Closed stainless steel clothes dryer beside folded towels',
-  'washing-machine-smells': 'Open front-load washer showing the rubber door gasket and steel drum',
-  'dryer-not-drying': 'Open household dryer with damp cream towels inside',
-  'dishwasher-leaking': 'Closed stainless steel dishwasher with a small puddle below the door',
-  'ice-maker-not-working':
-    'Open freezer compartment with a nearly empty ice bin below the ice maker',
-  'washer-making-loud-noise': 'White front-loading washer with blue and cream towels',
-  'dishwasher-not-cleaning': 'Open household dishwasher with cups in the upper rack',
-  'dryer-wont-start': 'Closed front-loading dryer beside a basket of folded laundry',
+    'Upside-down plastic container with droplets beside upright plates in a dishwasher',
+  'dishwasher-wont-turn-on':
+    'Closed stainless dishwasher under a counter between sage-green cabinets',
+  'dryer-squeaking': 'Silver tumble dryer beside a wooden stool with a stack of folded towels',
+  'washing-machine-smells':
+    'Open white front-load washer showing the rubber gasket around its drum',
+  'dryer-not-drying': 'Pale towels hanging over the opening of a white front-load dryer',
+  'dishwasher-leaking': 'Small puddle on the floor below a closed stainless dishwasher',
+  'ice-maker-not-working': 'Nearly empty ice bin below the maker in an open freezer compartment',
+  'washer-making-loud-noise':
+    'White front-load washer with blue and cream towels visible through the door',
+  'dishwasher-not-cleaning': 'Open dishwasher with cups and plates in the extended upper rack',
+  'dryer-wont-start': 'Closed white dryer with an empty drum and a laundry basket beside it',
   'refrigerator-repair-cost':
-    'Closed stainless steel household refrigerator beside a notebook on a kitchen counter',
+    'Stainless French-door refrigerator next to a counter with an open notebook',
   'washing-machine-repair-cost':
-    'Front-loading household washer with towels and a notebook in an ivory laundry room',
-  'dryer-repair-cost': 'Closed household tumble dryer beside a laundry basket and notebook',
+    'White front-load washer beneath a counter, beside shelves of folded towels',
+  'dryer-repair-cost':
+    'Household dryer beside a laundry basket, with a notebook on the adjacent counter',
   'dishwasher-repair-cost':
-    'Open built-in household dishwasher with dishes beneath a kitchen worktop',
+    'Dishwasher with dishes in both racks, built into dark-green kitchen cabinets',
   'refrigerator-compressor-replacement-cost':
-    'Rear of a household refrigerator showing an intact compressor and cooling tubing',
-  'washer-not-spinning-philadelphia':
-    'Closed household front-loading washer with laundry visible through the door and a basket nearby',
+    'Back of a refrigerator with the compressor, tubing, and coils visible',
   'microwave-not-heating-philadelphia':
-    'Closed residential countertop microwave beside a ceramic bowl in a warm ivory kitchen',
-  'washer-leaking-water-philadelphia':
-    'Small water puddle beside a closed household washing machine in a laundry room',
+    'Countertop microwave with a dark display next to a ceramic bowl',
+  'washer-not-spinning-philadelphia':
+    'Silver front-load washer with clothes visible and a full laundry basket beside it',
+  'washer-leaking-water-philadelphia': 'Puddle on a tiled floor beside a washer and a rolled towel',
   'refrigerator-making-noise-philadelphia':
-    'Closed stainless steel refrigerator with a notebook and phone on the kitchen counter',
+    'Stainless refrigerator opposite a kitchen island with a phone and notebook',
   'appliance-repair-philadelphia':
-    'Residential refrigerator and range in a sunlit Philadelphia-style kitchen',
+    'Kitchen refrigerator and range with a tool bag on the floor by the oven',
   'dryer-not-heating-philadelphia':
-    'Open household dryer with towels and a removable lint screen nearby',
+    'Open white dryer with the empty drum and lower lint screen area visible',
   'dishwasher-not-draining':
-    'Open residential dishwasher with dishes and water visible in the bottom',
-  'oven-not-heating': 'Household electric range and oven in a warm ivory kitchen',
-  'refrigerator-leaking-water': 'Water at the base of a household refrigerator with a towel nearby',
-  'freezer-not-freezing': 'Open upright household freezer with food and frost around drawers',
+    'Open dishwasher with loaded racks and water visible around the lower filter area',
+  'oven-not-heating':
+    'Stainless electric range with a glass cooktop between light kitchen cabinets',
+  'refrigerator-leaking-water':
+    'Stainless refrigerator with water and a folded towel on the floor beside it',
+  'freezer-not-freezing':
+    'Open upright freezer with food packages visible through its clear drawers',
   'appliance-repair-visit-checklist':
-    'Phone, notebook, and appliance information prepared on a kitchen counter',
-  'refrigerator-not-cooling': 'Open refrigerator with food and an appliance thermometer',
-  'washer-not-draining': 'Front-loading washer with damp clothes behind the closed door',
-  'appliance-repair-or-replace': 'Tools and a notebook for planning an appliance assessment',
+    'Phone, appliance paperwork, notebook, and a tool bag on a counter in front of a washer',
+  'refrigerator-not-cooling':
+    'Open refrigerator stocked with food and a round thermometer on a shelf',
+  'washer-not-draining':
+    'White washer with clothes in the front window and an empty basket beside it',
+  'appliance-repair-or-replace': 'Tool bag, tape measure, and notebook on a kitchen island',
 };
 type JournalInput = Omit<
   JournalArticle,

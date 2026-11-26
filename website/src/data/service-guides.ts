@@ -177,7 +177,7 @@ export const serviceLocalLinks: Partial<Record<string, LocalVisitLink[]>> = {
 
 const laundryPhoto = {
   name: 'laundry',
-  alt: 'Household washing machine and dryer pictured on the 5VA Google Business Profile',
+  alt: 'Front-load dryer next to a top-load washer with wall plumbing behind them',
 };
 
 type ServiceProof = {
@@ -190,7 +190,7 @@ export const serviceProof: Partial<Record<string, ServiceProof>> = {
   'refrigerator-repair': {
     photo: {
       name: 'refrigerator',
-      alt: 'Stainless steel refrigerator with a 5VA tool bag nearby',
+      alt: 'Stainless French-door refrigerator with a red tool bag on the floor',
     },
     reviewer: 'Tim Kurb',
   },
@@ -204,13 +204,13 @@ export const serviceProof: Partial<Record<string, ServiceProof>> = {
   'oven-stove-repair': {
     photo: {
       name: 'range',
-      alt: 'Household double-oven range pictured on the 5VA Google Business Profile',
+      alt: 'Stainless double-oven range beneath a patterned tile backsplash',
     },
   },
   'dishwasher-repair': {
     photo: {
       name: 'dishwasher',
-      alt: 'Household dishwasher pictured on the 5VA Google Business Profile',
+      alt: 'Built-in stainless dishwasher with a red-and-white towel on the handle',
     },
     reviewer: 'Ashley Natalini',
   },

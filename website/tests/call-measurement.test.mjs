@@ -215,7 +215,7 @@ function fixture({
   };
 }
 
-test('all new visitors see a choice without loading Google or saving click identifiers', () => {
+test('new visits stay quiet and offer measurement choices in the footer', () => {
   for (const search of [
     '',
     '?utm_source=google',
@@ -225,16 +225,20 @@ test('all new visitors see a choice without loading Google or saving click ident
     '?wbraid=example',
   ]) {
     const f = fixture({ search });
-    assert.equal(f.card.hidden, false, search);
+    assert.equal(f.card.hidden, true, search);
     assert.equal(f.opener.hidden, false);
-    assert.equal(f.activeElement, undefined, 'automatic prompt must not steal focus');
+    assert.equal(f.activeElement, undefined, 'a new visitor retains focus');
     assert.equal(f.scripts.length, 0);
     assert.equal(f.browser.dataLayer, undefined);
     assert.equal(f.storage.size, 0, 'do not save ad click parameters');
     f.contact({ event: 'phone_click', placement: 'home-hero' });
     f.contact({ event: 'sms_click', placement: 'footer' });
     assert.equal(f.events().length, 0);
+    f.opener.fire('click');
+    assert.equal(f.card.hidden, false);
+    assert.equal(f.opener.getAttribute('aria-expanded'), 'true');
     f.decline.fire('click');
+    assert.equal(f.opener.getAttribute('aria-expanded'), 'false');
     assert.equal(f.scripts.length, 0);
     assert.equal(f.browser.dataLayer, undefined);
     assert.equal(f.reloads, 0);
@@ -323,7 +327,9 @@ test('the old call-only preference never enables Analytics or the expanded permi
     });
     assert.equal(f.scripts.length, 0);
     assert.equal(f.browser.dataLayer, undefined);
-    assert.equal(f.card.hidden, false, 'the expanded scope needs a fresh choice');
+    assert.equal(f.card.hidden, true, 'a legacy choice never starts measurement or opens a prompt');
+    f.opener.fire('click');
+    assert.equal(f.card.hidden, false, 'a new choice is available from the footer');
     assert.equal(f.storage.has(CONSENT_KEY), false);
     f.contact({ event: 'phone_click', placement: 'header' });
     assert.equal(f.events().length, 0);
