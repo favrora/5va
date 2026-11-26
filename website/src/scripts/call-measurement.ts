@@ -1,7 +1,7 @@
 const TAG_ID = 'AW-18107060066';
-const GTM_ID = 'GTM-PRJL6C36';
 const CONVERSION = `${TAG_ID}/gh8dCJiDvKgdEOKej7pD`;
 export const ANALYTICS_ID = 'G-Y98Z0R2BVN';
+export const ADDITIONAL_ANALYTICS_ID = 'G-0XMKHF6CBH';
 const NUMBER = '+1 (267) 704-8588';
 const PHONE_HREF = 'tel:+12677048588';
 export const CONSENT_KEY = '5va-measurement-v2';
@@ -33,7 +33,6 @@ export function initCallMeasurement({
   let allowed = false;
   let loaded = false;
   let tag: HTMLScriptElement | undefined;
-  let container: HTMLScriptElement | undefined;
   let returnFocus: HTMLButtonElement | undefined;
   const initialMessage = message.textContent;
   const callLinks = [...page.querySelectorAll<HTMLAnchorElement>(`a[href="${PHONE_HREF}"]`)];
@@ -179,12 +178,14 @@ export function initCallMeasurement({
       page_location: pageLocation(),
       page_referrer: referrerOrigin(),
     };
-    gtag('config', ANALYTICS_ID, {
-      send_page_view: true,
-      ...pageContext,
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-    });
+    for (const destination of [ANALYTICS_ID, ADDITIONAL_ANALYTICS_ID]) {
+      gtag('config', destination, {
+        send_page_view: true,
+        ...pageContext,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      });
+    }
     gtag('config', TAG_ID);
     gtag('config', CONVERSION, {
       phone_conversion_number: NUMBER,
@@ -193,15 +194,9 @@ export function initCallMeasurement({
     });
     tag = page.createElement('script');
     tag.async = true;
-    tag.src = `https://www.googletagmanager.com/gtag/js?id=${TAG_ID}`;
+    tag.src = `https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}`;
     tag.onerror = restoreNumber;
-    layer.push({ ...pageContext, 'gtm.start': now(), event: 'gtm.js' });
     page.head.appendChild(tag);
-
-    container = page.createElement('script');
-    container.async = true;
-    container.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
-    page.head.appendChild(container);
   }
   function closeCard() {
     card!.hidden = true;
@@ -254,7 +249,6 @@ export function initCallMeasurement({
         // Cookie access can be blocked; a denied reload must still happen.
       }
       tag?.remove();
-      container?.remove();
       // A loaded third-party script cannot reliably be unloaded. Start a new denied page.
       browser.location.reload();
     }
@@ -313,7 +307,11 @@ export function initCallMeasurement({
     };
     const target = browser as TagWindow;
     target.gtag?.('event', name, { send_to: ANALYTICS_ID, ...parameters });
-    target.dataLayer?.push({ event: `5va_${name}`, ...parameters });
+    // Preserve the second property's existing event names without its old page-load trigger.
+    target.gtag?.('event', name === 'phone_click' ? 'click_phone' : 'text_us', {
+      send_to: ADDITIONAL_ANALYTICS_ID,
+      ...parameters,
+    });
   });
   const choice = readChoice();
   if (choice === 'allowed') {

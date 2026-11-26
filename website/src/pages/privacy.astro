@@ -45,16 +45,15 @@ import Layout from '../layouts/Layout.astro';
       <p>
         When enabled, Google Analytics on this website measures page visits. Our site also sends
         clicks on call and SMS links with the page and a general button location, such as the header
-        or footer. For these events, we supply the page address without its query string or fragment
-        and only the referring website’s origin. A recognized Google Business Profile campaign can
-        be labeled without sending its query string. The site does not attach your message, name,
-        appliance details or ZIP code to contact clicks.
+        or footer. For the click events sent by our site code, we supply the address without its
+        query string or fragment and only the referring website’s origin. A recognized Google
+        Business Profile campaign can be labeled without sending its query string. The site does not
+        attach your message, name, appliance details or ZIP code to contact clicks.
       </p>
       <p>
-        Two Google Analytics configurations load when you enable measurement. Google Tag Manager
-        loads one of them and may also measure site interactions according to its Google Analytics
-        settings. Google may use analytics cookies and process technical information about your
-        browser and device. Read about{' '}
+        The website sends this measurement to two Google Analytics properties. Google may use
+        analytics cookies and process technical information about your browser, device and the URLs
+        you visit. Read about{' '}
         <a href="https://policies.google.com/technologies/partner-sites">
           how Google uses data from sites that use its services
         </a>
