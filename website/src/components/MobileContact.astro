@@ -7,8 +7,10 @@ const isBlog = /^\/blog(?:\/|$)/.test(Astro.url.pathname);
 
 <details id="mobile-contact" class="mobile-call-bar" open={!isBlog}>
   <summary aria-label="Contact 5VA" aria-controls="mobile-contact-actions">
-    <span>Contact 5VA</span>
-    <Icon name="chevron-up" size={17} />
+    <span class="mobile-contact-label">Contact 5VA</span>
+    <span class="mobile-contact-toggle" aria-hidden="true">
+      <Icon name="chevron-up" size={16} />
+    </span>
   </summary>
   <div class="mobile-call-panel" id="mobile-contact-actions">
     <div class="mobile-call-actions">
@@ -56,99 +58,137 @@ const isBlog = /^\/blog(?:\/|$)/.test(Astro.url.pathname);
 
   @media (max-width: 700px) {
     :global(html) {
-      --mobile-contact-clearance: calc(64px + env(safe-area-inset-bottom));
+      --mobile-contact-clearance: calc(73px + env(safe-area-inset-bottom, 0px));
       scroll-padding-bottom: var(--mobile-contact-clearance);
     }
-    :global(html:has(.mobile-call-bar[open])) {
-      --mobile-contact-clearance: calc(124px + env(safe-area-inset-bottom));
-    }
     .mobile-call-bar {
+      --contact-left: max(12px, env(safe-area-inset-left, 0px));
+      --contact-right: max(12px, env(safe-area-inset-right, 0px));
       display: block;
       position: fixed;
-      inset: auto 0 0;
+      right: var(--contact-right);
+      bottom: calc(9px + env(safe-area-inset-bottom, 0px));
       z-index: 45;
+      inline-size: min(350px, calc(100% - var(--contact-left) - var(--contact-right)));
+      min-block-size: 56px;
+      filter: drop-shadow(0 5px 9px #101f3825);
       pointer-events: none;
     }
     .mobile-call-bar > summary {
-      display: flex;
+      position: absolute;
+      inset-inline-end: 6px;
+      inset-block-end: 6px;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 28px;
       align-items: center;
-      justify-content: center;
-      gap: 7px;
-      width: max-content;
-      min-width: 44px;
-      min-height: 44px;
-      margin: 0 16px calc(8px + env(safe-area-inset-bottom)) auto;
-      padding-inline: 11px;
-      border: 1px solid #b3c1d1;
-      border-radius: var(--radius-sm);
+      gap: 4px;
+      inline-size: 130px;
+      block-size: 44px;
+      padding-inline: 9px 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
       background: var(--surface);
       color: var(--ink);
-      box-shadow: 0 3px 12px #101f381a;
       font-size: 13px;
       font-weight: 750;
       list-style: none;
       cursor: pointer;
       pointer-events: auto;
+      transition:
+        inline-size var(--link-motion),
+        padding var(--link-motion),
+        background-color var(--link-motion),
+        border-color var(--link-motion);
     }
     .mobile-call-bar > summary::-webkit-details-marker {
       display: none;
     }
-    .mobile-call-bar > summary:is(:hover, :focus-visible) {
+    .mobile-call-bar > summary:focus-visible {
+      outline-offset: -3px;
+      box-shadow: none;
+    }
+    .mobile-contact-label {
+      overflow: hidden;
+      white-space: nowrap;
+      transition: opacity var(--link-motion);
+    }
+    .mobile-contact-toggle {
+      display: grid;
+      place-items: center;
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 50%;
       background: var(--surface-soft);
       color: var(--accent-strong);
+      transition:
+        background-color var(--link-motion),
+        transform var(--link-motion);
     }
-    .mobile-call-bar > summary:focus-visible {
-      outline-offset: -5px;
-    }
-    .mobile-call-bar > summary > :global(svg) {
+    .mobile-contact-toggle > :global(svg) {
+      stroke-width: 2;
       transition: transform var(--link-motion);
     }
+    summary:is(:hover, :focus-visible) .mobile-contact-toggle {
+      background: #e0eaf7;
+    }
+    summary:active .mobile-contact-toggle {
+      transform: scale(0.92);
+    }
     .mobile-call-bar[open] > summary {
-      margin-bottom: 0;
-      border-bottom: 0;
-      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      inline-size: 44px;
+      column-gap: 0;
+      padding-inline: 7px;
+      border-color: transparent;
+      background: transparent;
     }
-    .mobile-call-bar[open] > summary > span {
-      display: none;
+    .mobile-call-bar[open] .mobile-contact-label {
+      opacity: 0;
     }
-    .mobile-call-bar[open] > summary > :global(svg) {
+    .mobile-call-bar[open] .mobile-contact-toggle > :global(svg) {
       transform: rotate(180deg);
     }
     .mobile-call-actions {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      padding: 9px 16px calc(9px + env(safe-area-inset-bottom));
-      border-top: 1px solid #c8d3e0;
-      background: #f8fafcf7;
-      box-shadow: 0 -6px 25px #101f3810;
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
+      gap: 5px;
+      padding: 5px 53px 5px 5px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
       pointer-events: auto;
     }
     .mobile-call-actions > a {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      min-height: 50px;
-      padding: 8px 11px;
-      border-radius: 11px;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.35;
+      gap: 7px;
+      min-height: 44px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .mobile-call-actions > a:focus-visible {
+      outline-offset: -3px;
+      box-shadow: none;
     }
     .mobile-call-actions > a:first-child {
       background: var(--navy);
       color: white;
+    }
+    .mobile-call-actions > a:first-child:focus-visible {
+      outline-color: var(--yellow);
     }
     .mobile-call-actions > a:first-child:is(:hover, :focus-visible, :active) {
       background: var(--navy-hover);
       color: white;
     }
     .mobile-call-actions > a:last-child {
-      border: 1px solid #b3c1d1;
-      background: #e6ecf3;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
       color: var(--ink);
     }
     .mobile-call-actions > a:last-child:is(:hover, :focus-visible, :active) {
@@ -158,10 +198,13 @@ const isBlog = /^\/blog(?:\/|$)/.test(Astro.url.pathname);
     }
     .mobile-call-actions > a > :global(svg) {
       flex-shrink: 0;
+      inline-size: 16px;
+      block-size: 16px;
     }
     .mobile-call-actions small {
       display: block;
-      color: #cdd8e5;
+      margin-block-start: 2px;
+      color: var(--on-navy);
       font-size: 10px;
       font-weight: 400;
     }
@@ -180,6 +223,17 @@ const isBlog = /^\/blog(?:\/|$)/.test(Astro.url.pathname);
         .mobile-call-bar[open]::details-content {
           block-size: auto;
         }
+        .mobile-call-actions {
+          opacity: 0;
+          transform: translateY(6px);
+          transition:
+            opacity var(--link-motion),
+            transform var(--link-motion);
+        }
+        .mobile-call-bar[open] .mobile-call-actions {
+          opacity: 1;
+          transform: none;
+        }
       }
       @supports not (interpolate-size: allow-keywords) {
         .mobile-call-bar[open] .mobile-call-actions {
@@ -190,8 +244,7 @@ const isBlog = /^\/blog(?:\/|$)/.test(Astro.url.pathname);
   }
   @keyframes mobile-contact-enter {
     from {
-      opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(4px);
     }
   }
 </style>
