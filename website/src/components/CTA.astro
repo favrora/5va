@@ -3,11 +3,12 @@ import Icon from './Icon.astro';
 import { business } from '../data/business';
 interface Props {
   title?: string;
+  class?: string;
 }
-const { title = 'Appliance trouble?\nLet’s talk about the repair' } = Astro.props;
+const { title = 'Appliance trouble?\nLet’s talk about the repair', class: className } = Astro.props;
 ---
 
-<section class="cta-section">
+<section class:list={['cta-section', className]}>
   <div class="container cta-inner">
     <div>
       <h2>
