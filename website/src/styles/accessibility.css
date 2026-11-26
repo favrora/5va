@@ -211,26 +211,6 @@ iframe:focus-visible {
   .footer-bottom > div {
     gap: 16px;
   }
-  .mobile-call-bar {
-    grid-template-columns: 0.9fr 1.4fr;
-  }
-  .mobile-call-bar > a {
-    font-size: 12px;
-    padding: 8px;
-    line-height: 1.4;
-  }
-  .mobile-call-bar > a:first-child > span {
-    font-size: 13px;
-  }
-  .mobile-call-bar small {
-    font-size: 11px;
-  }
-  .mobile-call-bar > a > svg {
-    width: 16px;
-  }
-  .site-footer {
-    padding-bottom: 115px;
-  }
 }
 @media (max-width: 420px) {
   .service-grid {
@@ -276,12 +256,5 @@ iframe:focus-visible {
   }
   .hero-floating-card > div > span {
     font-size: 10px;
-  }
-  .mobile-call-bar {
-    gap: 7px;
-    padding-inline: 9px;
-  }
-  .mobile-call-bar > a {
-    font-size: 11px;
   }
 }

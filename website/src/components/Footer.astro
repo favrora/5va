@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import MobileContact from './MobileContact.astro';
 import { business } from '../data/business';
 const { showPrivacyChoices = false } = Astro.props;
 ---
@@ -85,18 +86,7 @@ const { showPrivacyChoices = false } = Astro.props;
     </div>
   </div>
 </footer>
-<div class="mobile-call-bar">
-  <a href={business.phoneHref} data-track="phone_click" data-placement="mobile-bar">
-    <Icon name="phone" size={18} />
-    <span>
-      Call 5VA <small>Free call</small>
-    </span>
-  </a>
-  <a href={business.smsHref} data-placement="mobile-bar">
-    <Icon name="chat" size={18} />
-    <span>Text 5VA</span>
-  </a>
-</div>
+<MobileContact />
 
 <style>
   .privacy-choices {

@@ -1,0 +1,197 @@
+---
+import Icon from './Icon.astro';
+import { business } from '../data/business';
+
+const isBlog = /^\/blog(?:\/|$)/.test(Astro.url.pathname);
+---
+
+<details id="mobile-contact" class="mobile-call-bar" open={!isBlog}>
+  <summary aria-label="Contact 5VA" aria-controls="mobile-contact-actions">
+    <span>Contact 5VA</span>
+    <Icon name="chevron-up" size={17} />
+  </summary>
+  <div class="mobile-call-panel" id="mobile-contact-actions">
+    <div class="mobile-call-actions">
+      <a href={business.phoneHref} data-track="phone_click" data-placement="mobile-bar">
+        <Icon name="phone" size={18} />
+        <span>
+          Call 5VA <small>Free call</small>
+        </span>
+      </a>
+      <a href={business.smsHref} data-placement="mobile-bar">
+        <Icon name="chat" size={18} />
+        Text 5VA
+      </a>
+    </div>
+  </div>
+</details>
+
+<script is:inline>
+  (() => {
+    const bar = document.getElementById('mobile-contact');
+    const preference = '5va:mobile-contact';
+    try {
+      const saved = localStorage.getItem(preference);
+      if (saved === 'open' || saved === 'closed') bar.open = saved === 'open';
+    } catch {
+      // Native disclosure remains available when storage is blocked.
+    }
+    let previousState = bar.open;
+    bar.addEventListener('toggle', () => {
+      if (bar.open === previousState) return;
+      previousState = bar.open;
+      try {
+        localStorage.setItem(preference, bar.open ? 'open' : 'closed');
+      } catch {
+        // Local preference does not affect contact links.
+      }
+    });
+  })();
+</script>
+
+<style>
+  .mobile-call-bar {
+    display: none;
+  }
+
+  @media (max-width: 700px) {
+    :global(html) {
+      --mobile-contact-clearance: calc(64px + env(safe-area-inset-bottom));
+      scroll-padding-bottom: var(--mobile-contact-clearance);
+    }
+    :global(html:has(.mobile-call-bar[open])) {
+      --mobile-contact-clearance: calc(124px + env(safe-area-inset-bottom));
+    }
+    .mobile-call-bar {
+      display: block;
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 45;
+      pointer-events: none;
+    }
+    .mobile-call-bar > summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: max-content;
+      min-width: 44px;
+      min-height: 44px;
+      margin: 0 16px calc(8px + env(safe-area-inset-bottom)) auto;
+      padding-inline: 11px;
+      border: 1px solid #b3c1d1;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 3px 12px #101f381a;
+      font-size: 13px;
+      font-weight: 750;
+      list-style: none;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    .mobile-call-bar > summary::-webkit-details-marker {
+      display: none;
+    }
+    .mobile-call-bar > summary:is(:hover, :focus-visible) {
+      background: var(--surface-soft);
+      color: var(--accent-strong);
+    }
+    .mobile-call-bar > summary:focus-visible {
+      outline-offset: -5px;
+    }
+    .mobile-call-bar > summary > :global(svg) {
+      transition: transform var(--link-motion);
+    }
+    .mobile-call-bar[open] > summary {
+      margin-bottom: 0;
+      border-bottom: 0;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    }
+    .mobile-call-bar[open] > summary > span {
+      display: none;
+    }
+    .mobile-call-bar[open] > summary > :global(svg) {
+      transform: rotate(180deg);
+    }
+    .mobile-call-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 9px 16px calc(9px + env(safe-area-inset-bottom));
+      border-top: 1px solid #c8d3e0;
+      background: #f8fafcf7;
+      box-shadow: 0 -6px 25px #101f3810;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      pointer-events: auto;
+    }
+    .mobile-call-actions > a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 50px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .mobile-call-actions > a:first-child {
+      background: var(--navy);
+      color: white;
+    }
+    .mobile-call-actions > a:first-child:is(:hover, :focus-visible, :active) {
+      background: var(--navy-hover);
+      color: white;
+    }
+    .mobile-call-actions > a:last-child {
+      border: 1px solid #b3c1d1;
+      background: #e6ecf3;
+      color: var(--ink);
+    }
+    .mobile-call-actions > a:last-child:is(:hover, :focus-visible, :active) {
+      border-color: var(--accent-strong);
+      background: var(--surface);
+      color: var(--accent-strong);
+    }
+    .mobile-call-actions > a > :global(svg) {
+      flex-shrink: 0;
+    }
+    .mobile-call-actions small {
+      display: block;
+      color: #cdd8e5;
+      font-size: 10px;
+      font-weight: 400;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) and
+        selector(::details-content) {
+        .mobile-call-bar::details-content {
+          interpolate-size: allow-keywords;
+          block-size: 0;
+          overflow: clip;
+          transition:
+            block-size var(--link-motion),
+            content-visibility var(--link-motion) allow-discrete;
+        }
+        .mobile-call-bar[open]::details-content {
+          block-size: auto;
+        }
+      }
+      @supports not (interpolate-size: allow-keywords) {
+        .mobile-call-bar[open] .mobile-call-actions {
+          animation: mobile-contact-enter var(--link-motion);
+        }
+      }
+    }
+  }
+  @keyframes mobile-contact-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+</style>

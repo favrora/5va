@@ -79,7 +79,8 @@
   @media (max-width: 950px) {
     .call-privacy {
       right: 16px;
-      bottom: calc(86px + env(safe-area-inset-bottom));
+      bottom: var(--mobile-contact-clearance, 20px);
+      max-height: calc(100dvh - var(--mobile-contact-clearance, 20px) - 16px);
       padding: 18px;
     }
   }

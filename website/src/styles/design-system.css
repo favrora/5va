@@ -1206,42 +1206,6 @@ a:where(:not(.button):is(:hover, :focus-visible)) {
   align-items: center;
   min-height: 30px;
 }
-.mobile-call-bar {
-  background: #f8fafcf7;
-  border-top: 1px solid #c8d3e0;
-  box-shadow: 0 -6px 25px #101f3810;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-}
-.mobile-call-bar > a {
-  min-height: 50px;
-  border-radius: 11px;
-  font-size: 14px;
-  gap: 10px;
-}
-.mobile-call-bar > a:first-child {
-  background: var(--navy);
-  color: white;
-}
-.mobile-call-bar > a:first-child:is(:hover, :focus-visible, :active) {
-  background: var(--navy-hover);
-  color: white;
-}
-.mobile-call-bar > a:last-child {
-  background: #e6ecf3;
-  border: 1px solid #b3c1d1;
-  color: var(--ink);
-}
-.mobile-call-bar > a:last-child:is(:hover, :focus-visible, :active) {
-  background: var(--surface);
-  border-color: var(--accent-strong);
-  color: var(--accent-strong);
-}
-.mobile-call-bar small {
-  font-size: 10px;
-  color: #cdd8e5;
-}
-
 @media (max-width: 1100px) {
   .container {
     width: calc(100% - 56px);
@@ -1678,7 +1642,6 @@ a:where(:not(.button):is(:hover, :focus-visible)) {
   }
   .site-footer {
     padding-top: 36px;
-    padding-bottom: 112px;
   }
   .footer-top {
     grid-template-columns: 1fr 1fr;
@@ -1734,15 +1697,6 @@ a:where(:not(.button):is(:hover, :focus-visible)) {
   }
   .footer-bottom > div {
     gap: 20px;
-  }
-  .mobile-call-bar {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    padding: 9px 16px calc(9px + env(safe-area-inset-bottom));
-  }
-  .mobile-call-bar > a {
-    font-size: 14px;
-    padding: 8px 12px;
   }
 }
 @media (max-width: 400px) {
@@ -2601,7 +2555,7 @@ a:where(:not(.button):is(:hover, :focus-visible)) {
     font-size: 9px;
   }
   .site-footer {
-    padding: 30px 0 106px;
+    padding: 30px 0 var(--mobile-contact-clearance, 124px);
   }
   .footer-top {
     grid-template-columns: 1fr 1fr;
