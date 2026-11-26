@@ -27,15 +27,19 @@ export const brandWordmarkLight = websiteWordmark(
   'Light 5VA Appliance Repair wordmark on a transparent background.',
 );
 
-// The browser icon uses the existing wrench at a legible size in the navy palette.
+// The browser icon uses the official lettering and wrench at small sizes.
 const wrench = brandMark.match(/<path d="M371 153[^>]*"\/>/)?.[0];
-if (!wrench) throw new Error('The 5VA wrench is missing from the official mark');
+const lettering = brandMark.match(/<g transform="translate\(-5 20\)">[\s\S]*?<\/g>/)?.[0];
+if (!wrench || !lettering) throw new Error('The official 5VA logo paths are missing');
 export const browserIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <title>5VA Appliance Repair</title>
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="#101f38"/>
-  <svg x="12" y="12" width="40" height="40" viewBox="289 134 108 114" fill="#f7c94d">
+  <rect width="64" height="64" rx="14" fill="#101f38"/>
+  <svg x="25" y="8" width="14" height="15" viewBox="289 134 108 114" fill="#f7c94d">
     ${wrench}
     <circle cx="313" cy="215" r="4" fill="#101f38"/>
+  </svg>
+  <svg x="6" y="27" width="52" height="24" viewBox="95 269 515 205" fill="#faf7ef">
+    ${lettering}
   </svg>
 </svg>
 `;

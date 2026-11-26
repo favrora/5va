@@ -21,20 +21,22 @@ const links = [
       <span class="topbar-long">In-home repair · Every day, 7am–8pm</span>
       <span class="topbar-short">Every day, 7am–8pm</span>
     </span>
-    <a
-      href={business.mapsUrl}
-      title={`Google rating checked ${business.reviewedOn}; open Google for the latest`}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <span class="stars" data-google-stars aria-hidden="true">
-        ★★★★★
-      </span>{' '}
-      <b data-google-rating>{business.rating}</b> on Google{' '}
-      <span class="topbar-reviews">
-        · <span data-review-count>{business.reviewCount}</span> reviews
-      </span>
-    </a>
+    {path !== '/' && (
+      <a
+        href={business.mapsUrl}
+        title={`Google rating checked ${business.reviewedOn}; open Google for the latest`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="stars" data-google-stars aria-hidden="true">
+          ★★★★★
+        </span>{' '}
+        <b data-google-rating>{business.rating}</b> on Google{' '}
+        <span class="topbar-reviews">
+          · <span data-review-count>{business.reviewCount}</span> reviews
+        </span>
+      </a>
+    )}
   </div>
 </div>
 <header class="site-header">

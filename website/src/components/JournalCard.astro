@@ -41,6 +41,7 @@ const { article, heading: Heading = 'h2', compact = false } = Astro.props;
     background: var(--surface);
     text-decoration: none;
     transition:
+      color var(--link-motion),
       border-color var(--link-motion),
       box-shadow var(--link-motion),
       transform var(--link-motion);
@@ -67,8 +68,10 @@ const { article, heading: Heading = 'h2', compact = false } = Astro.props;
     color: var(--accent);
   }
 
-  .story-card:is(:hover, :focus-visible) :global(.story-arrow) {
-    transform: translateX(3px);
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .story-card:hover :global(.story-arrow) {
+      transform: translateX(3px);
+    }
   }
 
   .story-copy {
@@ -98,6 +101,7 @@ const { article, heading: Heading = 'h2', compact = false } = Astro.props;
 
   .story-card-compact {
     transition:
+      color var(--link-motion),
       background-color var(--link-motion),
       border-color var(--link-motion),
       box-shadow var(--link-motion);
@@ -129,8 +133,8 @@ const { article, heading: Heading = 'h2', compact = false } = Astro.props;
 
   .story-card-compact:is(:hover, :focus-visible) :global(.story-arrow) {
     transform: none;
-    background: var(--accent-strong);
-    color: white;
+    background: var(--line);
+    color: var(--accent-strong);
   }
 
   .story-card-compact .story-copy h3 {
@@ -162,12 +166,6 @@ const { article, heading: Heading = 'h2', compact = false } = Astro.props;
 
     .story-card-compact :global(.story-arrow) {
       top: calc(50% - 1rem);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .story-card:is(:hover, :focus-visible) :global(.story-arrow) {
-      transform: none;
     }
   }
 </style>

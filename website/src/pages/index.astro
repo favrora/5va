@@ -18,20 +18,26 @@ const cues: Record<string, string> = {
 };
 const photos = [
   {
+    name: 'technician',
+    large: 'technician-1200.webp',
+    title: 'Refrigerator service',
+    alt: '5VA technician behind a refrigerator beside a kitchen counter, holding service hoses',
+    width: 1200,
+    height: 900,
+    thumbnail: {
+      src: '/images/work/technician-480.webp',
+      srcset: '/images/work/technician-480.webp 480w, /images/work/technician-800.webp 800w',
+      width: 480,
+      height: 360,
+    },
+  },
+  {
     name: 'dishwasher',
     large: 'dishwasher-1200.webp',
     title: 'Dishwasher',
     alt: 'Stainless steel dishwasher beneath a granite counter, with a towel on its handle',
     width: 1200,
     height: 1600,
-  },
-  {
-    name: 'refrigerator',
-    large: 'refrigerator-800.webp',
-    title: 'Refrigerator',
-    alt: 'Stainless steel French-door refrigerator beside a red technician’s tool bag',
-    width: 609,
-    height: 812,
   },
   {
     name: 'laundry',
@@ -50,35 +56,62 @@ const photos = [
     height: 580,
   },
 ];
-const faqs = [
+const symptomGuides = [
   {
-    q: 'What does the free call cover?',
-    a: 'The initial conversation is free, with no obligation to book. We discuss any visit fee before confirming the appointment. You can review the proposed repair and price after an on-site inspection.',
+    icon: 'fridge',
+    title: 'Fridge getting warm?',
+    detail:
+      'Notice whether the freezer is still cold. That distinction helps guide a cooling diagnosis.',
+    label: 'Fridge cooling guide',
+    href: '/blog/refrigerator-not-cooling/',
   },
   {
-    q: 'Do I need to bring the appliance anywhere?',
-    a: 'No. We come to your home. Leave the appliance installed and let us know if it is stacked, built in or difficult to reach.',
+    icon: 'washer',
+    title: 'Washer leaving a puddle in the drum?',
+    detail: 'Standing water and wet clothes with an empty drum point to different problems.',
+    label: 'Washer drainage guide',
+    href: '/blog/washer-not-draining/',
   },
   {
-    q: 'What should I send by text?',
-    a: 'Send your town or ZIP code, appliance type, model if available, and a short description of the problem. A photo of the accessible model label or error code can help. Leave the appliance installed and do not remove panels.',
+    icon: 'dryer',
+    title: 'Dryer running without heat?',
+    detail:
+      'Note whether the drum turns and whether clothes come out cold or just take longer to dry.',
+    label: 'Dryer heating guide',
+    href: '/blog/dryer-not-heating-philadelphia/',
   },
 ];
+
+const faqs = [
+  {
+    q: 'What if I can’t find the model number?',
+    a: 'You can still contact us. Tell us the brand if you know it, what the appliance is doing and any error code you can see. A photo of a label you can reach easily is helpful.',
+  },
+  {
+    q: 'Can you assess an appliance in a rental home?',
+    a: 'Call or text with the property location and appliance details. Before the visit, arrange access with the tenant and confirm who can approve the work.',
+  },
+  {
+    q: 'Can you look at a built-in or stacked appliance?',
+    a: 'Tell us how it’s installed when you contact us so we can confirm service and access. Leave heavy or built-in appliances in place.',
+  },
+];
+
 const appointment = [
   {
-    icon: 'chat',
-    title: 'Describe the problem',
-    text: 'Call or text with the appliance, symptom and your town or ZIP code.',
+    icon: 'calendar',
+    title: 'Book a home visit',
+    text: 'Tell us what’s wrong and share your town or ZIP code. We’ll confirm whether we can help, discuss any visit fee and arrange a time.',
   },
   {
-    icon: 'house',
-    title: 'Confirm a home visit',
-    text: 'We confirm coverage, the appointment and any visit fee before you book.',
+    icon: 'diagnosis',
+    title: 'Understand the problem',
+    text: 'We check the appliance in your home. Show us where it leaks, when it stops or what appears on the display.',
   },
   {
-    icon: 'tools',
-    title: 'Decide after the inspection',
-    text: 'Review the proposed work and price before approving a repair.',
+    icon: 'quotation',
+    title: 'Choose whether to repair',
+    text: 'If a repair makes sense, we explain the work and price so you can decide before approving it.',
   },
 ];
 
@@ -96,28 +129,28 @@ const locations = [
   },
 ];
 
-const technicianAlt =
-  '5VA technician kneeling behind a refrigerator with red, yellow and blue service hoses';
+const heroImage = {
+  src: '/images/work/home-hero-1200.webp',
+  alt: 'Studio illustration of a front-load washer, French-door refrigerator and gas range',
+  width: 1200,
+  height: 800,
+};
 ---
 
 <Layout
   title="In-Home Appliance Repair in Philadelphia | 5VA"
   description="Call or text 5VA for in-home appliance repair in Philadelphia 19115 and 19116, Montgomery County and select PA and NJ ZIPs. Free initial call."
-  primaryImage={{
-    src: '/images/work/technician-1200.webp',
-    alt: technicianAlt,
-    width: 1200,
-    height: 900,
-  }}
+  primaryImage={heroImage}
 >
   <section class="home-intro" aria-labelledby="home-title">
     <div class="container home-intro-grid">
       <div class="home-intro-copy">
         <h1 id="home-title">
-          Appliance repair <span>in Philadelphia</span>
+          In-home appliance repair <span>in Philadelphia</span>
         </h1>
         <p class="home-intro-lead">
-          We come to your home to repair kitchen and laundry appliances.
+          Fridge warming up or washer stuck mid-cycle? We come to your home to repair household
+          kitchen and laundry appliances.
         </p>
         <div class="home-intro-actions">
           <a
@@ -133,40 +166,32 @@ const technicianAlt =
           </a>
         </div>
         <p class="home-intro-terms">Free initial call. Visit and repair fees are separate.</p>
-        <a class="home-intro-coverage" href="/service-areas/#coverage">
-          <Icon name="pin" size={17} />
-          Check service areas <Icon name="arrow" size={15} />
+        <a
+          href={business.mapsUrl}
+          class="home-rating"
+          target="_blank"
+          rel="noopener noreferrer"
+          title={`Rating checked ${business.reviewedOn}`}
+        >
+          <Icon name="star" size={17} />
+          <strong data-google-rating>{business.rating}</strong>
+          <span>
+            from <span data-review-count>{business.reviewCount}</span> Google reviews
+          </span>
+          <Icon name="diagonal" size={14} />
         </a>
       </div>
-
       <div class="home-intro-media">
-        <figure class="home-intro-photo">
-          <img
-            src="/images/work/technician-1200.webp"
-            srcset="/images/work/technician-480.webp 480w, /images/work/technician-640-v2.webp 640w, /images/work/technician-800.webp 800w, /images/work/technician-1200.webp 1200w"
-            sizes="(max-width: 400px) calc(100vw - 32px), (max-width: 700px) calc(100vw - 40px), (max-width: 1280px) calc(49vw - 34px), 590px"
-            alt={technicianAlt}
-            width="1200"
-            height="900"
-            fetchpriority="high"
-            decoding="async"
-          />
-        </figure>
-        <div class="home-photo-foot">
-          <span class="home-photo-label">
-            <Icon name="tools" size={17} /> 5VA repair visit
-          </span>
-          <a
-            href={business.mapsUrl}
-            class="home-rating"
-            target="_blank"
-            rel="noopener noreferrer"
-            title={`Google rating checked ${business.reviewedOn}`}
-          >
-            <Icon name="star" size={17} />
-            <strong>{business.rating}</strong> <span>{business.reviewCount} Google reviews</span>
-          </a>
-        </div>
+        <img
+          src={heroImage.src}
+          srcset="/images/work/home-hero-480.webp 480w, /images/work/home-hero-768.webp 768w, /images/work/home-hero-1200.webp 1200w"
+          sizes="(max-width: 400px) calc(100vw - 32px), (max-width: 760px) min(520px, calc(100vw - 40px)), (max-width: 1280px) calc(55vw - 42px), 670px"
+          alt={heroImage.alt}
+          width={heroImage.width}
+          height={heroImage.height}
+          fetchpriority="high"
+          decoding="async"
+        />
       </div>
     </div>
   </section>
@@ -174,7 +199,10 @@ const technicianAlt =
   <section class="home-block home-appliances" id="services" aria-labelledby="home-appliances-title">
     <div class="container">
       <div class="home-heading">
-        <h2 id="home-appliances-title">What needs repair?</h2>
+        <div>
+          <h2 id="home-appliances-title">What needs repair?</h2>
+          <p>Find your appliance and see the problems we can help with at home.</p>
+        </div>
         <a class="text-link" href="/services/">
           All repair services <Icon name="arrow" size={18} />
         </a>
@@ -198,8 +226,7 @@ const technicianAlt =
       <p class="home-scope" id="repair-only">
         <Icon name="shield" size={19} />
         <span>
-          Home appliance repair only. No appliance sales, retail parts sales, commercial repairs or
-          drop-off.
+          Home appliance repair only. No sales, retail parts, commercial repairs or drop-off.
         </span>
       </p>
     </div>
@@ -208,7 +235,7 @@ const technicianAlt =
   <section class="home-block home-visit" aria-labelledby="home-visit-title">
     <div class="container home-visit-grid">
       <div class="home-steps">
-        <h2 id="home-visit-title">From first call to repair</h2>
+        <h2 id="home-visit-title">What happens on a repair visit?</h2>
         <ol>
           {appointment.map((step) => (
             <li>
@@ -223,12 +250,16 @@ const technicianAlt =
           ))}
         </ol>
         <a class="text-link" href="/blog/appliance-repair-visit-checklist/">
-          What to have ready for your visit <Icon name="arrow" size={17} />
+          How to prepare for your visit <Icon name="arrow" size={17} />
         </a>
       </div>
       <aside class="home-coverage" aria-labelledby="home-coverage-title">
-        <Icon name="pin" size={23} />
-        <h2 id="home-coverage-title">Where we make home visits</h2>
+        <div class="home-coverage-heading">
+          <span class="home-icon">
+            <Icon name="location-road" size={24} />
+          </span>
+          <h2 id="home-coverage-title">Where we make home visits</h2>
+        </div>
         <ul>
           {locations.map((location) => (
             <li>
@@ -243,8 +274,8 @@ const technicianAlt =
           ))}
         </ul>
         <p>
-          More locations in select <a href="/service-areas/pennsylvania/">PA</a> and{' '}
-          <a href="/service-areas/new-jersey/">NJ</a> ZIPs.
+          We also serve select areas in <a href="/service-areas/pennsylvania/">Pennsylvania</a> and{' '}
+          <a href="/service-areas/new-jersey/">New Jersey</a>.
         </p>
         <a class="text-link" href="/service-areas/#coverage">
           View all areas and ZIP codes <Icon name="arrow" size={17} />
@@ -268,18 +299,21 @@ const technicianAlt =
               data-image-height={photo.height}
             >
               <img
-                src={`/images/work/${photo.name}-card-320.webp`}
-                srcset={`/images/work/${photo.name}-card-160.webp 160w, /images/work/${photo.name}-card-320.webp 320w, /images/work/${photo.name}-card-480.webp 480w`}
-                sizes="(max-width: 700px) calc(50vw - 28px), (max-width: 1280px) calc(28vw - 25px), 320px"
+                src={photo.thumbnail?.src ?? `/images/work/${photo.name}-card-320.webp`}
+                srcset={
+                  photo.thumbnail?.srcset ??
+                  `/images/work/${photo.name}-card-160.webp 160w, /images/work/${photo.name}-card-320.webp 320w, /images/work/${photo.name}-card-480.webp 480w`
+                }
+                sizes="(max-width: 760px) calc(50vw - 25px), (max-width: 1280px) calc(27vw - 30px), 330px"
                 alt={photo.alt}
-                width="480"
-                height="640"
+                width={photo.thumbnail?.width ?? 480}
+                height={photo.thumbnail?.height ?? 640}
                 loading="lazy"
                 decoding="async"
               />
               <span>
                 <strong>{photo.title}</strong>
-                <Icon name="diagonal" size={16} />
+                <Icon name="plus" size={17} />
               </span>
             </a>
           ))}
@@ -290,15 +324,18 @@ const technicianAlt =
       </div>
       <div class="home-reviews">
         <h2>What customers say</h2>
-        <p>
-          <strong>{business.rating}</strong> from {business.reviewCount} Google reviews{' '}
-          <small>Checked {business.reviewedOn}</small>
-        </p>
         {reviews.slice(0, 2).map((review) => (
           <figure>
+            <Icon name="review-quote" class="home-review-icon" size={24} />
             <blockquote>“{review.text}”</blockquote>
             <figcaption>
-              {review.author} <span>{review.service}</span>
+              <span class="home-review-initials" aria-hidden="true">
+                {review.initials}
+              </span>
+              <span>
+                <strong>{review.author}</strong>
+                <small>{review.service}</small>
+              </span>
             </figcaption>
           </figure>
         ))}
@@ -309,17 +346,43 @@ const technicianAlt =
     </div>
   </section>
 
-  <section class="home-block home-questions" aria-labelledby="home-questions-title">
-    <div class="container home-questions-grid">
-      <div>
-        <h2 id="home-questions-title">Before you call</h2>
+  <section class="home-block home-guides" aria-labelledby="home-guides-title">
+    <div class="container">
+      <div class="home-heading">
+        <div>
+          <h2 id="home-guides-title">Start with what you noticed</h2>
+          <p>These guides help you describe the problem and decide when to call.</p>
+        </div>
         <a class="text-link" href="/blog/">
-          Browse repair guides <Icon name="arrow" size={17} />
+          All repair guides <Icon name="arrow" size={17} />
         </a>
       </div>
+      <ul class="home-guide-grid">
+        {symptomGuides.map((guide) => (
+          <li>
+            <a class="home-guide" href={guide.href}>
+              <span class="home-icon">
+                <Icon name={guide.icon} size={25} />
+              </span>
+              <h3>{guide.title}</h3>
+              <p>{guide.detail}</p>
+              <span class="home-guide-link">
+                {guide.label} <Icon class="home-arrow" name="arrow" size={16} />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="home-block home-questions" aria-labelledby="home-questions-title">
+    <div class="container home-questions-grid">
+      <h2 id="home-questions-title">Before you call</h2>
       <FAQ items={faqs} />
     </div>
   </section>
+
   <CTA title="Tell us what needs repair" />
   <dialog class="work-dialog" id="work-dialog" aria-labelledby="work-dialog-title">
     <button id="work-dialog-close" type="button" aria-label="Close photo">
@@ -327,10 +390,10 @@ const technicianAlt =
     </button>
     <h2 id="work-dialog-title">5VA Google photo</h2>
     <img
-      src="/images/work/refrigerator-800.webp"
-      alt={photos[1].alt}
-      width="609"
-      height="812"
+      src={`/images/work/${photos[0].large}`}
+      alt={photos[0].alt}
+      width={photos[0].width}
+      height={photos[0].height}
       loading="lazy"
       decoding="async"
     />

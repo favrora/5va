@@ -268,11 +268,6 @@
     border-color var(--link-motion),
     box-shadow var(--link-motion);
 }
-.appliance-card:hover {
-  transform: translateY(-5px);
-  border-color: #647b99;
-  box-shadow: 0 12px 28px #13213910;
-}
 .appliance-card-icon {
   width: 59px;
   height: 59px;
@@ -280,10 +275,6 @@
   place-items: center;
   border-radius: 17px;
   background: #e4eaf1;
-  transition: background var(--link-motion);
-}
-.appliance-card:hover .appliance-card-icon {
-  background: var(--yellow);
 }
 .appliance-card h3 {
   font-size: 20px;

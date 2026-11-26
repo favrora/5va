@@ -125,10 +125,6 @@ p {
     box-shadow var(--link-motion);
   min-height: 54px;
 }
-.button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 22px #13213915;
-}
 .button-yellow {
   background: var(--yellow);
   color: var(--ink);
@@ -154,12 +150,6 @@ p {
   align-items: center;
   gap: 12px;
   line-height: 1.5;
-}
-.text-link svg {
-  transition: transform var(--link-motion);
-}
-.text-link:hover svg {
-  transform: translateX(4px);
 }
 .text-link:is(:hover, :focus-visible) {
   color: var(--accent);
@@ -647,7 +637,6 @@ p {
     box-shadow var(--link-motion);
 }
 .service-card:hover {
-  transform: translateY(-6px);
   background: #fffdf5;
   border-color: #a2b1c2;
   box-shadow: 0 12px 26px #13213909;
@@ -708,7 +697,11 @@ p {
 }
 .service-card:hover .round-arrow {
   background: var(--yellow);
-  transform: rotate(45deg);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .service-card:hover .round-arrow {
+    transform: rotate(45deg);
+  }
 }
 .about-band {
   background: #e4e9ef;
@@ -836,9 +829,6 @@ p {
   color: #4285f4;
   letter-spacing: -0.08em;
 }
-.google-g.small {
-  font-size: 18px;
-}
 .google-score strong {
   font-size: 33px;
   line-height: 1;
@@ -911,21 +901,10 @@ p {
   font-size: 9px;
   color: var(--muted);
 }
-.review-source {
-  display: flex;
-  gap: 5px;
-  align-items: center;
-  font-size: 9px;
-  margin-top: 20px;
-  color: var(--muted);
-}
 .review-disclosure {
   margin-top: 23px;
   font-size: 9px;
   line-height: 1.8;
-}
-.review-disclosure a {
-  text-decoration: underline;
 }
 .area-grid {
   display: grid;
@@ -2005,10 +1984,6 @@ p {
   }
   .review-author small {
     font-size: 9px;
-  }
-  .review-source {
-    font-size: 9px;
-    margin-top: 16px;
   }
   .review-disclosure {
     font-size: 9px;

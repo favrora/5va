@@ -9,7 +9,7 @@ A production website for a Philadelphia-area appliance repair business, built wi
 - **Static delivery.** Astro generates HTML from shared layouts and typed content. Navigation, service information, and contact links work without JavaScript. Interactive features enhance the rendered pages.
 - **Search and content architecture.** Service and article routes use shared data, canonical URLs, and structured metadata. The sitemap is generated from the same route data. Release configuration limits indexable builds to the production origin.
 - **Performance and accessibility.** Responsive WebP covers, self-hosted fonts, keyboard navigation, and reduced-motion support are part of the site implementation.
-- **Consent-aware measurement.** Optional analytics and call measurement load after consent. Direct contact links provide a fallback when measurement is unavailable.
+- **Privacy controls for measurement.** Limited analytics runs without analytics cookies. Optional cookies and ad-call attribution require a visitor choice, and direct contact links remain available.
 - **Verified releases.** GitHub Actions runs the test suite, builds the site, and validates generated HTML before deployment. The receiver stages each release and activates it atomically.
 
 ## Run locally

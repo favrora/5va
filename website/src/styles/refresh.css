@@ -11,9 +11,10 @@
 .site-footer a:focus-visible {
   color: var(--yellow);
 }
-.site-footer .brand:hover {
-  text-decoration: none;
-  transform: translateY(-2px);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-footer .brand:hover {
+    transform: translateY(-2px);
+  }
 }
 .contact-big-number {
   font-size: clamp(23px, 2.7vw, 38px);
@@ -370,8 +371,10 @@
   object-fit: cover;
   transition: transform var(--link-motion);
 }
-.work-photo:hover > img {
-  transform: scale(1.04);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work-photo:hover > img {
+    transform: scale(1.04);
+  }
 }
 .work-photo > span {
   display: flex;
@@ -491,10 +494,6 @@
 .story-card[hidden] {
   display: none;
 }
-.story-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 35px #13213912;
-}
 .story-image {
   overflow: hidden;
   aspect-ratio: 1.5;
@@ -505,9 +504,6 @@
   height: 100%;
   object-fit: cover;
   transition: transform var(--link-motion);
-}
-.story-card:hover .story-image img {
-  transform: scale(1.045);
 }
 .story-copy {
   padding: 25px;
@@ -627,14 +623,14 @@
 .context-reading {
   margin: 25px 0;
 }
-.prose a {
+.prose a:where(:not(.button)) {
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition:
     color var(--link-motion),
     text-decoration-color var(--link-motion);
 }
-.prose a:hover {
+.prose a:where(:not(.button)):hover {
   color: #906700;
 }
 .guide-contact > a {

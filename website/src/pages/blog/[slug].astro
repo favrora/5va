@@ -303,8 +303,10 @@ const schema = {
     text-decoration: none;
   }
 
-  .guide-context-links a:is(:hover, :focus-visible) :global(svg) {
-    transform: translateX(3px);
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .guide-context-links a:hover :global(svg) {
+      transform: translateX(3px);
+    }
   }
 
   .guide-end {
@@ -440,7 +442,6 @@ const schema = {
   }
 
   .guide-support-actions .button:is(:hover, :focus-visible) {
-    color: var(--on-navy);
     text-decoration: none;
   }
 

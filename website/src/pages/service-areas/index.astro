@@ -112,6 +112,10 @@ const schema = {
     text-underline-offset: 3px;
   }
 
+  .coverage-local-links a:is(:hover, :focus-visible) {
+    color: var(--accent-strong);
+  }
+
   .area-directory {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

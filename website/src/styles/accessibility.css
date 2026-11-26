@@ -54,7 +54,6 @@ iframe:focus-visible {
   font-size: 14px;
 }
 .free-call,
-.review-source,
 .review-disclosure,
 .review-author small,
 .contact-option span,
@@ -63,10 +62,6 @@ iframe:focus-visible {
 .cta-actions > span,
 .cta-actions .text-link {
   font-size: 12px !important;
-}
-.review-source {
-  line-height: 1.8;
-  padding: 6px 0;
 }
 .review-author strong,
 .journal-meta,

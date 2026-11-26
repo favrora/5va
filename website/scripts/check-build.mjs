@@ -280,7 +280,7 @@ for (const file of pages) {
   if (!label.includes('404')) {
     assert.ok(
       html.includes(`data-review-count>${business.reviewCount}</span>`),
-      `${label}: shared header review count must match the Google snapshot`,
+      `${label}: visible review count must match the Google snapshot`,
     );
   }
   assert.equal(company.areaServed.length, 36, `${label}: exact territory required`);

@@ -132,16 +132,37 @@ const schema = [
         <h2>How to book an in-home visit</h2>
         <ol class="service-visit-steps">
           <li>
-            <strong>Call or text.</strong> Share your town or ZIP, the problem and the model if it’s
-            easy to find.
+            <div class="visit-step">
+              <span class="visit-step-icon">
+                <Icon name="chat" size={20} />
+              </span>
+              <span>
+                <strong>Call or text.</strong> Share your town or ZIP, the problem and the model if
+                it’s easy to find.
+              </span>
+            </div>
           </li>
           <li>
-            <strong>Confirm the visit.</strong> We check coverage and appliance suitability and
-            discuss any diagnostic fee before you book.
+            <div class="visit-step">
+              <span class="visit-step-icon">
+                <Icon name="calendar" size={20} />
+              </span>
+              <span>
+                <strong>Confirm the visit.</strong> We check coverage and appliance suitability and
+                discuss any diagnostic fee before you book.
+              </span>
+            </div>
           </li>
           <li>
-            <strong>Decide after inspection.</strong> If a repair is suitable, review the proposed
-            work and price before approving it.
+            <div class="visit-step">
+              <span class="visit-step-icon">
+                <Icon name="quotation" size={20} />
+              </span>
+              <span>
+                <strong>Decide after inspection.</strong> If a repair is suitable, review the
+                proposed work and price before approving it.
+              </span>
+            </div>
           </li>
         </ol>
         <RepairScope compact />
@@ -286,6 +307,10 @@ const schema = [
     font-weight: 700;
   }
 
+  .service-coverage .service-zip-link:is(:hover, :focus-visible) {
+    color: var(--accent-strong);
+  }
+
   .service-hero-actions .button {
     margin-block-start: 0;
   }
@@ -306,9 +331,32 @@ const schema = [
     display: grid;
     gap: 12px;
     margin: 0 0 24px;
-    padding-inline-start: 1.4em;
+    padding-inline-start: 1.5em;
     color: var(--muted);
     line-height: 1.65;
+  }
+
+  .service-visit-steps li::marker {
+    color: var(--accent-strong);
+    font-weight: 700;
+  }
+
+  .visit-step {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.625rem;
+    padding-block: 0.2rem;
+  }
+
+  .visit-step-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    color: var(--accent-strong);
+    background: var(--surface-soft);
+    border-radius: var(--radius-sm);
   }
 
   .service-visit-steps strong {

@@ -7,15 +7,22 @@ const PHONE_HREF = 'tel:+12677048588';
 export const CONSENT_KEY = '5va-measurement-v2';
 export const CONSENT_SCOPE = 'analytics-and-ad-calls';
 export const CONSENT_MAX_AGE = 180 * 24 * 60 * 60 * 1000;
+const LEGACY_CONSENT_KEY = '5va-call-measurement-v1';
+const destinations = [ANALYTICS_ID, ADDITIONAL_ANALYTICS_ID] as const;
+const deniedConsent = {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+};
 
 type Choice = 'allowed' | 'denied';
+type Preference = Choice | 'limited' | 'blocked';
 type TagWindow = Window & {
   dataLayer?: unknown[];
   gtag?: (...parameters: unknown[]) => void;
-};
+} & Partial<Record<`ga-disable-${(typeof destinations)[number]}`, boolean>>;
 
-// This permission includes Analytics and ad-call measurement. The old call-only permission
-// is intentionally not read. Hard-gate both products, including cookieless Analytics pings.
 export function initCallMeasurement({
   window: browser = window,
   document: page = document,
@@ -67,52 +74,81 @@ export function initCallMeasurement({
         link.setAttribute('aria-label', ariaLabel.replaceAll(NUMBER, display));
     }
   }
-  function readChoice(): Choice | undefined {
+  function browserOptOut() {
+    const options = browser.navigator as
+      (Navigator & { globalPrivacyControl?: boolean }) | undefined;
+    return (
+      options?.globalPrivacyControl === true || ['1', 'yes'].includes(options?.doNotTrack ?? '')
+    );
+  }
+  function readChoice(): Preference {
+    if (browserOptOut()) return 'blocked';
     try {
+      if (browser.sessionStorage?.getItem(CONSENT_KEY) === 'denied') return 'denied';
       const raw = browser.localStorage.getItem(CONSENT_KEY);
-      const saved = JSON.parse(raw || 'null');
+      if (raw === null) {
+        const legacyRaw = browser.localStorage.getItem(LEGACY_CONSENT_KEY);
+        if (legacyRaw === null) return 'limited';
+        const legacy = JSON.parse(legacyRaw);
+        if (
+          legacy?.version !== 1 ||
+          !['allowed', 'denied'].includes(legacy.choice) ||
+          !Number.isFinite(legacy.savedAt) ||
+          legacy.savedAt > now()
+        )
+          return 'blocked';
+        return legacy.choice === 'denied' ? 'denied' : 'limited';
+      }
+      const saved = JSON.parse(raw);
       const age = now() - saved?.savedAt;
       if (
-        saved?.version === 2 &&
-        saved.scope === CONSENT_SCOPE &&
-        ['allowed', 'denied'].includes(saved.choice) &&
-        typeof saved.savedAt === 'number' &&
-        Number.isFinite(age) &&
-        age >= 0 &&
-        age < CONSENT_MAX_AGE
-      ) {
-        if (saved.choice === 'allowed') {
-          // Do not re-enable from stale permission when storage has become read-only.
-          // A separate temporary probe must never overwrite another tab's newer denial.
-          const probe = `${CONSENT_KEY}-write-test`;
-          browser.localStorage.setItem(probe, '1');
-          try {
-            if (browser.localStorage.getItem(probe) !== '1') return;
-          } finally {
-            browser.localStorage.removeItem(probe);
-          }
-          if (browser.localStorage.getItem(CONSENT_KEY) !== raw) return;
-        }
-        return saved.choice;
+        saved?.version !== 2 ||
+        saved.scope !== CONSENT_SCOPE ||
+        !['allowed', 'denied'].includes(saved.choice) ||
+        typeof saved.savedAt !== 'number' ||
+        !Number.isFinite(age) ||
+        age < 0
+      )
+        return 'blocked';
+      if (saved.choice === 'denied') return 'denied';
+      if (age >= CONSENT_MAX_AGE) return 'limited';
+
+      // Use a separate storage key to verify a saved grant without overwriting a newer denial.
+      const probe = `${CONSENT_KEY}-write-test`;
+      browser.localStorage.setItem(probe, '1');
+      try {
+        if (browser.localStorage.getItem(probe) !== '1') return 'blocked';
+      } finally {
+        browser.localStorage.removeItem(probe);
       }
+      return browser.localStorage.getItem(CONSENT_KEY) === raw ? 'allowed' : 'blocked';
     } catch {
-      // Storage may be unavailable. Calls still work and no consent is assumed.
+      return 'blocked';
     }
   }
   function saveChoice(choice: Choice) {
+    let saved = false;
     try {
-      browser.localStorage.setItem(
-        CONSENT_KEY,
-        JSON.stringify({ version: 2, scope: CONSENT_SCOPE, choice, savedAt: now() }),
-      );
+      const raw = JSON.stringify({ version: 2, scope: CONSENT_SCOPE, choice, savedAt: now() });
+      browser.localStorage.setItem(CONSENT_KEY, raw);
+      saved = browser.localStorage.getItem(CONSENT_KEY) === raw;
     } catch {
-      // An explicit choice still applies to this page when storage is unavailable.
-      if (choice === 'denied') {
-        try {
-          browser.localStorage.removeItem(CONSENT_KEY);
-        } catch {
-          // The stored-acceptance roundtrip also blocks a read-only denied reload.
-        }
+      // Use this tab's storage as a fallback for a refusal.
+    }
+    try {
+      if (!saved && choice === 'denied') {
+        browser.sessionStorage?.setItem(CONSENT_KEY, 'denied');
+      } else if (saved) {
+        browser.sessionStorage?.removeItem(CONSENT_KEY);
+      }
+    } catch {
+      // The current page can still stop measurement if storage is unavailable.
+    }
+    if (!saved && choice === 'denied') {
+      try {
+        browser.localStorage.removeItem(CONSENT_KEY);
+      } catch {
+        // The saved-grant probe rejects read-only storage on a new page.
       }
     }
   }
@@ -147,10 +183,38 @@ export function initCallMeasurement({
     }
     return {};
   }
+  function enableAdCalls() {
+    const target = browser as TagWindow;
+    target.gtag?.('consent', 'update', {
+      ...deniedConsent,
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      analytics_storage: 'granted',
+    });
+    // Keep Google click identifiers on the optional Ads destination only.
+    const currentQuery = new URLSearchParams(browser.location.search);
+    const adLocation = new URL(pageLocation());
+    for (const name of ['gclid', 'gbraid', 'wbraid']) {
+      const values = currentQuery.getAll(name);
+      if (values.length === 1 && /^[\w-]{1,512}$/.test(values[0])) {
+        adLocation.searchParams.set(name, values[0]);
+      }
+    }
+    target.gtag?.('config', TAG_ID, {
+      page_location: adLocation.href,
+      page_referrer: referrerOrigin(),
+    });
+    target.gtag?.('config', CONVERSION, {
+      phone_conversion_number: NUMBER,
+      phone_conversion_callback: replaceNumber,
+      phone_conversion_options: { timeout: 5000, cache: false },
+    });
+  }
   function loadTag() {
-    if (!allowed || loaded) return;
+    if (loaded) return;
     loaded = true;
     const target = browser as TagWindow;
+    for (const destination of destinations) target[`ga-disable-${destination}`] = false;
     const layer = (target.dataLayer = target.dataLayer || []);
     const gtag =
       target.gtag ||
@@ -158,27 +222,18 @@ export function initCallMeasurement({
         layer.push(arguments);
       };
     target.gtag = gtag;
-    gtag('consent', 'default', {
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-      analytics_storage: 'denied',
-    });
-    gtag('consent', 'update', {
-      ad_storage: 'granted',
-      ad_user_data: 'granted',
-      ad_personalization: 'denied',
-      analytics_storage: 'granted',
-    });
+    gtag('consent', 'default', deniedConsent);
     gtag('set', 'allow_ad_personalization_signals', false);
     gtag('set', 'allow_google_signals', false);
-    gtag('js', new Date(now()));
     const pageContext = {
       ...landingCampaign(),
       page_location: pageLocation(),
       page_referrer: referrerOrigin(),
     };
-    for (const destination of [ANALYTICS_ID, ADDITIONAL_ANALYTICS_ID]) {
+    gtag('set', pageContext);
+    gtag('js', new Date(now()));
+    if (allowed) enableAdCalls();
+    for (const destination of destinations) {
       gtag('config', destination, {
         send_page_view: true,
         ...pageContext,
@@ -186,12 +241,6 @@ export function initCallMeasurement({
         allow_ad_personalization_signals: false,
       });
     }
-    gtag('config', TAG_ID);
-    gtag('config', CONVERSION, {
-      phone_conversion_number: NUMBER,
-      phone_conversion_callback: replaceNumber,
-      phone_conversion_options: { timeout: 5000, cache: false },
-    });
     tag = page.createElement('script');
     tag.async = true;
     tag.src = `https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}`;
@@ -207,15 +256,22 @@ export function initCallMeasurement({
   }
   function showCard(opener?: HTMLButtonElement) {
     returnFocus = opener;
-    message!.textContent = allowed
-      ? 'Google Analytics and ad-call measurement are enabled for this browser. You can turn them off; calls and texts will keep working.'
-      : initialMessage;
-    allow!.textContent = allowed ? 'Keep enabled' : 'Allow measurement';
-    decline!.textContent = allowed ? 'Turn off measurement' : 'No thanks';
+    const browserBlocked = browserOptOut();
+    if (browserBlocked || (!loaded && readChoice() !== 'limited')) {
+      message!.textContent =
+        'Website measurement is turned off in this browser. Calls and texts still work.';
+    } else {
+      message!.textContent = allowed
+        ? 'Google Analytics and ad-call measurement are enabled for this browser. You can turn them off; calls and texts will keep working.'
+        : initialMessage;
+    }
+    allow!.disabled = browserBlocked;
+    allow!.textContent = allowed ? 'Keep enabled' : 'Enable optional measurement';
+    decline!.textContent = 'Turn off measurement';
     card!.hidden = false;
     if (opener) {
       opener.setAttribute('aria-expanded', 'true');
-      allow!.focus({ preventScroll: true });
+      (browserBlocked ? decline : allow)!.focus({ preventScroll: true });
     }
   }
   function clearMeasurementCookies() {
@@ -232,37 +288,46 @@ export function initCallMeasurement({
         page.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax; Secure${domain}`;
     }
   }
-  function stopMeasurement() {
+  function stopMeasurement(reload: boolean) {
     allowed = false;
     restoreNumber();
     if (loaded) {
       const target = browser as TagWindow;
-      target.gtag?.('consent', 'update', {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        analytics_storage: 'denied',
-      });
+      for (const destination of destinations) target[`ga-disable-${destination}`] = true;
+      target.gtag?.('consent', 'update', deniedConsent);
       try {
         clearMeasurementCookies();
       } catch {
         // Cookie access can be blocked; a denied reload must still happen.
       }
       tag?.remove();
-      // A loaded third-party script cannot reliably be unloaded. Start a new denied page.
-      browser.location.reload();
+      // A loaded third-party script cannot reliably be unloaded.
+      if (reload) browser.location.reload();
     }
   }
   allow.addEventListener('click', () => {
+    if (browserOptOut()) return;
+    if (allowed) {
+      closeCard();
+      return;
+    }
     allowed = true;
     saveChoice('allowed');
     closeCard();
-    loadTag();
+    if (loaded) {
+      const target = browser as TagWindow;
+      if (target[`ga-disable-${ANALYTICS_ID}`]) {
+        if (readChoice() === 'allowed') browser.location.reload();
+        else allowed = false;
+      } else {
+        enableAdCalls();
+      }
+    } else loadTag();
   });
   decline.addEventListener('click', () => {
     saveChoice('denied');
     closeCard();
-    stopMeasurement();
+    stopMeasurement(readChoice() !== 'limited');
   });
   card.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeCard();
@@ -271,24 +336,26 @@ export function initCallMeasurement({
     opener.hidden = false;
     opener.addEventListener('click', () => showCard(opener));
   }
-  browser.addEventListener('storage', (event) => {
+  function checkPreference() {
+    if (!loaded || (browser as TagWindow)[`ga-disable-${ANALYTICS_ID}`]) return;
+    const preference = readChoice();
     if (
-      (event.key === CONSENT_KEY || event.key === null) &&
-      allowed &&
-      readChoice() !== 'allowed'
+      preference === 'denied' ||
+      preference === 'blocked' ||
+      (allowed && preference === 'limited')
     ) {
       closeCard();
-      stopMeasurement();
+      stopMeasurement(true);
     }
+  }
+  browser.addEventListener('storage', (event) => {
+    if (event.key === CONSENT_KEY || event.key === LEGACY_CONSENT_KEY || event.key === null)
+      checkPreference();
   });
-  browser.addEventListener('pageshow', () => {
-    if (allowed && readChoice() !== 'allowed') {
-      closeCard();
-      stopMeasurement();
-    }
-  });
+  browser.addEventListener('pageshow', checkPreference);
   browser.addEventListener('5va:conversion', (event) => {
-    if (!allowed || !loaded) return;
+    const target = browser as TagWindow;
+    if (!loaded || target[`ga-disable-${ANALYTICS_ID}`] || browserOptOut()) return;
     const detail = (event as CustomEvent<unknown>).detail;
     if (!detail || typeof detail !== 'object') return;
     const { event: name, placement } = detail as Record<string, unknown>;
@@ -305,7 +372,6 @@ export function initCallMeasurement({
       placement: safePlacement,
       contact_method: name === 'phone_click' ? 'phone' : 'sms',
     };
-    const target = browser as TagWindow;
     target.gtag?.('event', name, { send_to: ANALYTICS_ID, ...parameters });
     // Preserve the second property's existing event names without its old page-load trigger.
     target.gtag?.('event', name === 'phone_click' ? 'click_phone' : 'text_us', {
@@ -314,8 +380,6 @@ export function initCallMeasurement({
     });
   });
   const choice = readChoice();
-  if (choice === 'allowed') {
-    allowed = true;
-    loadTag();
-  }
+  allowed = choice === 'allowed';
+  if (allowed || choice === 'limited') loadTag();
 }

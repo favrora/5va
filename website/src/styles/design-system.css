@@ -102,17 +102,22 @@ a:where(:not(.button):is(:hover, :focus-visible)) {
   font-weight: 700;
   gap: 10px;
   transition:
-    background var(--link-motion),
+    color var(--link-motion),
+    background-color var(--link-motion),
     border-color var(--link-motion),
     box-shadow var(--link-motion),
     transform var(--link-motion);
 }
 .button:hover {
-  transform: translateY(-2px);
   box-shadow: 0 7px 18px #10274417;
 }
-.button:active {
-  transform: translateY(0);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .button:hover {
+    transform: translateY(-2px);
+  }
+  .button:active {
+    transform: translateY(0);
+  }
 }
 .button-yellow {
   background: var(--yellow);
@@ -144,11 +149,13 @@ a:where(:not(.button):is(:hover, :focus-visible)) {
   gap: 10px;
   transition: color var(--link-motion);
 }
-.text-link svg {
+.text-link svg[data-icon='arrow'] {
   transition: transform var(--link-motion);
 }
-.text-link:hover svg {
-  transform: translateX(4px);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .text-link:hover svg[data-icon='arrow'] {
+    transform: translateX(3px);
+  }
 }
 
 /* Navigation surfaces use an opaque base and enhance to glass where supported. */
@@ -215,12 +222,15 @@ a:where(:not(.button):is(:hover, :focus-visible)) {
   background: #e7edf3;
   border-radius: var(--radius-sm);
   transition:
+    color var(--link-motion),
     border-color var(--link-motion),
-    background var(--link-motion);
+    background-color var(--link-motion);
 }
-.header-call:hover {
-  background: #dce4ed;
-  border-color: #8e9eb5;
+@media (max-width: 950px) {
+  .header-call:is(:hover, :focus-visible) {
+    background: #d5e1ef;
+    border-color: #8e9eb5;
+  }
 }
 .header-call strong {
   font-size: 15px;
@@ -425,6 +435,8 @@ a:where(:not(.button):is(:hover, :focus-visible)) {
   background: var(--surface);
   box-shadow: var(--shadow-card);
   transition:
+    color var(--link-motion),
+    background-color var(--link-motion),
     transform var(--link-motion),
     box-shadow var(--link-motion),
     border-color var(--link-motion);
@@ -432,13 +444,17 @@ a:where(:not(.button):is(:hover, :focus-visible)) {
 .appliance-card {
   padding: 26px 24px 24px;
 }
-.appliance-card:hover,
-.service-card:hover,
-.area-card:hover,
-.story-card:hover {
+.appliance-card:is(:hover, :focus-visible),
+.service-card:is(:hover, :focus-visible),
+.area-card:is(:hover, :focus-visible),
+.story-card:is(:hover, :focus-visible) {
   border-color: #8799b3;
   box-shadow: var(--shadow-raised);
-  transform: translateY(-4px);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.appliance-card, .service-card, .area-card, .story-card):hover {
+    transform: translateY(-4px);
+  }
 }
 .appliance-card-icon,
 .service-icon {
@@ -446,6 +462,12 @@ a:where(:not(.button):is(:hover, :focus-visible)) {
   height: 56px;
   border-radius: 16px;
   background: #e6ecf3;
+}
+.appliance-card-icon {
+  transition: background-color var(--link-motion);
+}
+.appliance-card:is(:hover, :focus-visible) .appliance-card-icon {
+  background: #dae7fa;
 }
 .appliance-card h3 {
   font-size: 21px;
@@ -830,8 +852,10 @@ a:where(:not(.button):is(:hover, :focus-visible)) {
   object-fit: cover;
   transition: transform var(--link-motion);
 }
-.story-card:hover .story-image img {
-  transform: scale(1.035);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .story-card:hover .story-image img {
+    transform: scale(1.035);
+  }
 }
 .story-copy {
   padding: 25px;
@@ -926,12 +950,12 @@ a:where(:not(.button):is(:hover, :focus-visible)) {
 .prose section + section {
   margin-top: 44px;
 }
-.prose a {
+.prose a:where(:not(.button)) {
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
   transition: color var(--link-motion);
 }
-.prose a:is(:hover, :focus-visible) {
+.prose a:where(:not(.button)):is(:hover, :focus-visible) {
   color: var(--accent);
 }
 .guide-body > section > h2 {
@@ -1854,8 +1878,6 @@ a:where(:not(.button):is(:hover, :focus-visible)) {
   }
   .header-call:is(:hover, :focus-visible) {
     color: var(--accent);
-    background: none;
-    border-color: var(--line);
   }
   .header-call > svg {
     color: var(--accent-strong);
@@ -1884,7 +1906,7 @@ a:where(:not(.button):is(:hover, :focus-visible)) {
   color: var(--ink);
   line-height: 1;
   transition:
-    background var(--link-motion),
+    background-color var(--link-motion),
     border-color var(--link-motion),
     transform var(--link-motion);
 }
@@ -1901,14 +1923,16 @@ a:where(:not(.button):is(:hover, :focus-visible)) {
 .drawer-head button {
   display: grid;
 }
-.menu-toggle:hover,
-.drawer-head button:hover {
+.menu-toggle:is(:hover, :focus-visible),
+.drawer-head button:is(:hover, :focus-visible) {
   background: #d8e1eb;
   border-color: #7d92ad;
 }
-.drawer-head button:active,
-.menu-toggle:active {
-  transform: scale(0.95);
+@media (prefers-reduced-motion: no-preference) {
+  .drawer-head button:active,
+  .menu-toggle:active {
+    transform: scale(0.95);
+  }
 }
 :where(.button, .text-link, .header-call, .footer-contact-links a) > svg {
   display: block;
