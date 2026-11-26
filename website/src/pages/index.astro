@@ -1,137 +1,53 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import HomeHero from '../components/HomeHero.astro';
 import Icon from '../components/Icon.astro';
-import CTA from '../components/CTA.astro';
-import FAQ from '../components/FAQ.astro';
-import { business, reviews } from '../data/business';
+import { business } from '../data/business';
 import { services } from '../data/content';
 import '../styles/home.css';
-const serviceDetails: Record<(typeof services)[number]['slug'], [string, string]> = {
-  'refrigerator-repair': ['Refrigerator repair', 'Not cooling, leaking or making noise'],
-  'washer-repair': ['Washer repair', 'Won’t drain or spin, or leaking'],
-  'dryer-repair': ['Dryer repair', 'No heat, long cycles or won’t start'],
-  'oven-stove-repair': ['Oven and stove repair', 'No heat, burner issues or error codes'],
-  'dishwasher-repair': ['Dishwasher repair', 'Standing water, poor cleaning or leaks'],
-  'freezer-repair': ['Freezer repair', 'Warming up, heavy frost or door issues'],
-  'microwave-repair': ['Microwave repair', 'No heat, control issues or door problems'],
-  'ice-maker-repair': ['Ice maker repair', 'No ice, small cubes or water leaks'],
-};
-const photos = [
-  {
-    name: 'technician',
-    large: 'technician-1200.webp',
-    title: 'Refrigerator service',
-    alt: '5VA technician behind a refrigerator beside a kitchen counter, holding service hoses',
-    width: 1200,
-    height: 900,
-    thumbnail: {
-      src: '/images/work/technician-480.webp',
-      srcset: '/images/work/technician-480.webp 480w, /images/work/technician-800.webp 800w',
-      width: 480,
-      height: 360,
-    },
-  },
-  {
-    name: 'dishwasher',
-    large: 'dishwasher-1200.webp',
-    title: 'Dishwasher',
-    alt: 'Stainless steel dishwasher beneath a granite counter, with a towel on its handle',
-    width: 1200,
-    height: 1600,
-  },
-  {
-    name: 'laundry',
-    large: 'laundry-800.webp',
-    title: 'Washer and dryer',
-    alt: 'White front-load dryer and top-load washer side by side in a laundry room',
-    width: 609,
-    height: 812,
-  },
-  {
-    name: 'range',
-    large: 'range-800.webp',
-    title: 'Range',
-    alt: 'Stainless steel double-oven range with a gas cooktop against a tile backsplash',
-    width: 773,
-    height: 580,
-  },
-];
-const symptomGuides = [
-  {
-    icon: 'fridge',
-    title: 'Fridge getting warm?',
-    detail:
-      'Notice whether the freezer is still cold. That distinction helps guide a cooling diagnosis.',
-    label: 'Fridge cooling guide',
-    href: '/blog/refrigerator-not-cooling/',
-  },
-  {
-    icon: 'washer',
-    title: 'Washer leaving a puddle in the drum?',
-    detail: 'Standing water and wet clothes with an empty drum point to different problems.',
-    label: 'Washer drainage guide',
-    href: '/blog/washer-not-draining/',
-  },
-  {
-    icon: 'dryer',
-    title: 'Dryer running without heat?',
-    detail:
-      'Note whether the drum turns and whether clothes come out cold or just take longer to dry.',
-    label: 'Dryer heating guide',
-    href: '/blog/dryer-not-heating-philadelphia/',
-  },
-];
 
-const faqs = [
-  {
-    q: 'What if I can’t find the model number?',
-    a: 'You can still contact us. Tell us the brand if you know it, what the appliance is doing and any error code you can see. A photo of a label you can reach easily is helpful.',
-  },
-  {
-    q: 'Can you assess an appliance in a rental home?',
-    a: 'Call or text with the property location and appliance details. Before the visit, arrange access with the tenant and confirm who can approve the work.',
-  },
-  {
-    q: 'Can you look at a built-in or stacked appliance?',
-    a: 'Tell us how it’s installed when you contact us so we can confirm service and access. Leave heavy or built-in appliances in place.',
-  },
-];
+const applianceLabels: Record<string, string> = {
+  'refrigerator-repair': 'Refrigerator repair',
+  'washer-repair': 'Washer repair',
+  'dishwasher-repair': 'Dishwasher repair',
+  'freezer-repair': 'Freezer repair',
+  'dryer-repair': 'Dryer repair',
+  'oven-stove-repair': 'Oven and stove repair',
+  'microwave-repair': 'Microwave repair',
+  'ice-maker-repair': 'Ice maker repair',
+};
+const directoryOrder = Object.keys(applianceLabels);
+const applianceLinks = services.toSorted(
+  (left, right) => directoryOrder.indexOf(left.slug) - directoryOrder.indexOf(right.slug),
+);
 
 const appointment = [
   {
-    icon: 'calendar',
-    title: 'Confirm the visit',
-    text: 'Tell us the appliance, what’s wrong and your town or ZIP code. We confirm coverage, discuss any visit fee and arrange a time.',
+    icon: 'phone',
+    title: 'Call or text with your appliance, symptom and ZIP',
+    text: 'Tell us which appliance needs service, what’s happening and your ZIP code.',
   },
   {
-    icon: 'diagnosis',
-    title: 'Find out what’s wrong',
-    text: 'We inspect the appliance at home. Show us where it leaks, when it stops or what appears on the display.',
+    icon: 'calendar',
+    title: 'Confirm coverage and visit',
+    text: 'We confirm your service area, discuss any visit fee and arrange a time.',
   },
   {
     icon: 'quotation',
-    title: 'Review the repair price',
-    text: 'If we can repair it, we explain the work and price before you decide whether to go ahead.',
+    title: 'Review the proposed repair and price',
+    text: 'After diagnosis, we explain the proposed work and price before you approve it.',
   },
 ];
 
-const locations = [
-  { href: '/service-areas/philadelphia/', name: 'Philadelphia', detail: 'ZIPs 19115 and 19116' },
-  {
-    href: '/service-areas/montgomery-county/',
-    name: 'Montgomery County',
-    detail: 'All of Montgomery County, PA',
-  },
-  {
-    href: '/service-areas/levittown/',
-    name: 'Levittown',
-    detail: 'ZIPs 19054 and 19056',
-  },
+const symptomGuides = [
+  { title: 'Fridge getting warm?', href: '/blog/refrigerator-not-cooling/' },
+  { title: 'Washer not draining?', href: '/blog/washer-not-draining/' },
+  { title: 'Dryer running without heat?', href: '/blog/dryer-not-heating-philadelphia/' },
 ];
 
 const heroImage = {
   src: '/images/work/refrigerator-repair-hero-1200.webp',
-  alt: 'A technician uses a flashlight to inspect the open service panel on a refrigerator in a home kitchen.',
+  alt: 'Illustration of a technician using a flashlight to inspect the open service panel on a refrigerator in a home kitchen.',
   width: 1200,
   height: 800,
 };
@@ -142,111 +58,49 @@ const heroImage = {
   description="5VA repairs refrigerators, washers, dryers, ovens and more at home. Serving Philadelphia ZIPs 19115 and 19116, Montgomery County and select PA and NJ ZIPs."
   primaryImage={heroImage}
 >
-  <section class="home-intro" aria-labelledby="home-title">
-    <div class="container home-intro-grid">
-      <div class="home-intro-copy">
-        <a class="home-location" href="/service-areas/#coverage">
-          <Icon name="pin" size={17} /> Pennsylvania, USA
-        </a>
-        <h1 id="home-title">
-          Appliance repair <span>in Philadelphia</span>
-        </h1>
-        <p class="home-intro-lead">
-          We come to your home to repair refrigerators, washers, dryers, dishwashers and more. Call
-          or text to check coverage and book a visit.
+  <div class="home-page">
+    <HomeHero />
+
+    <section
+      class="home-block home-appliances"
+      id="services"
+      aria-labelledby="home-appliances-title"
+    >
+      <div class="container">
+        <h2 id="home-appliances-title">What needs repair?</h2>
+        <p class="home-section-intro">
+          Choose your appliance to get the right repair service for your home.
         </p>
-        <div class="home-intro-actions">
-          <a
-            class="button button-dark"
-            href={business.phoneHref}
-            data-placement="home-hero"
-            aria-label={`Call 5VA Appliance Repair at ${business.phone}`}
-          >
-            <Icon name="phone" size={19} /> Call for repair
-          </a>
-          <a class="button button-outline" href={business.smsHref} data-placement="home-hero">
-            <Icon name="chat" size={19} /> Text 5VA
-          </a>
-        </div>
-        <p class="home-intro-terms">Free initial call. Visit and repair fees are separate.</p>
-        <a
-          href={business.mapsUrl}
-          class="home-rating"
-          target="_blank"
-          rel="noopener noreferrer"
-          title={`Rating checked ${business.reviewedOn}`}
-        >
-          <Icon name="star" size={17} />
-          <strong data-google-rating>{business.rating}</strong>
-          <span>
-            from <span data-review-count>{business.reviewCount}</span> Google reviews
-          </span>
-          <Icon name="diagonal" size={14} />
-        </a>
-      </div>
-      <figure class="home-intro-media">
-        <img
-          src={heroImage.src}
-          srcset="/images/work/refrigerator-repair-hero-480.webp 480w, /images/work/refrigerator-repair-hero-768.webp 768w, /images/work/refrigerator-repair-hero-1200.webp 1200w"
-          sizes="(max-width: 760px) min(540px, calc(100vw - 32px)), (max-width: 1280px) calc(52vw - 40px), 630px"
-          alt={heroImage.alt}
-          width={heroImage.width}
-          height={heroImage.height}
-          fetchpriority="high"
-          decoding="async"
-        />
-        <figcaption>Illustration of an in-home refrigerator inspection</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="home-block home-appliances" id="services" aria-labelledby="home-appliances-title">
-    <div class="container">
-      <div class="home-heading">
-        <div>
-          <h2 id="home-appliances-title">Kitchen and laundry appliance repair</h2>
-          <p>Choose your appliance to see common problems and how to arrange service.</p>
-        </div>
-        <a class="text-link" href="/services/">
-          All repair services <Icon name="arrow" size={18} />
-        </a>
-      </div>
-      <ul class="home-appliance-grid">
-        {services.map((service) => (
-          <li>
-            <a class="home-appliance" href={`/services/${service.slug}/`}>
-              <span class="home-icon">
-                <Icon name={service.icon} size={25} />
-              </span>
-              <span class="home-appliance-arrow">
-                <Icon name="arrow" size={17} />
-              </span>
-              <span class="home-appliance-details">
-                <strong>{serviceDetails[service.slug][0]}</strong>
-                <span>{serviceDetails[service.slug][1]}</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="home-scope" id="repair-only">
-        <Icon name="shield" size={19} />
-        <span>
-          Home appliance repair only. No sales, retail parts, commercial repairs or drop-off.
-        </span>
-      </p>
-    </div>
-  </section>
-
-  <section class="home-block home-visit" aria-labelledby="home-visit-title">
-    <div class="container home-visit-grid">
-      <div class="home-steps">
-        <h2 id="home-visit-title">How in-home appliance repair works</h2>
-        <ol>
-          {appointment.map((step) => (
+        <ul class="home-appliance-grid">
+          {applianceLinks.map((service) => (
             <li>
-              <span class="home-visit-icon">
-                <Icon name={step.icon} size={24} />
+              <a class="home-appliance" href={`/services/${service.slug}/`}>
+                <Icon name={service.icon} size={28} />
+                <span class="home-appliance-label">
+                  {applianceLabels[service.slug] ?? service.title}
+                  <Icon name="arrow" size={18} />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="home-block home-visit" aria-labelledby="home-visit-title">
+      <div class="container">
+        <h2 id="home-visit-title">How the repair visit works</h2>
+        <p class="home-section-intro">
+          From your first call or text to an approved repair, here’s what to expect.
+        </p>
+        <ol class="home-steps">
+          {appointment.map((step, index) => (
+            <li>
+              <span class="home-step-number" aria-hidden="true">
+                {index + 1}
+              </span>
+              <span class="home-step-icon">
+                <Icon name={step.icon} size={26} />
               </span>
               <div>
                 <h3>{step.title}</h3>
@@ -255,222 +109,131 @@ const heroImage = {
             </li>
           ))}
         </ol>
-        <a class="text-link" href="/blog/appliance-repair-visit-checklist/">
-          How to prepare for your visit <Icon name="arrow" size={17} />
+        <a class="text-link home-visit-checklist" href="/blog/appliance-repair-visit-checklist/">
+          How to prepare for your visit <Icon name="arrow" size={18} />
+        </a>
+        <a class="home-sms-callout" href={business.smsHref} data-placement="home-visit">
+          <span class="home-sms-icon">
+            <Icon name="chat" size={27} />
+          </span>
+          <span>
+            <strong>
+              Prefer to text? Message <span class="home-sms-number">{business.phone}</span>
+            </strong>
+            <span>Include your appliance, the issue and your ZIP code.</span>
+          </span>
         </a>
       </div>
-      <aside class="home-coverage" aria-labelledby="home-coverage-title">
-        <div class="home-coverage-heading">
-          <span class="home-visit-icon">
-            <Icon name="location-road" size={24} />
-          </span>
-          <h2 id="home-coverage-title">Service areas</h2>
-        </div>
-        <ul>
-          {locations.map((location) => (
+    </section>
+
+    <section class="home-block home-coverage" aria-labelledby="home-coverage-title">
+      <div class="container home-split">
+        <div class="home-split-copy">
+          <h2 id="home-coverage-title">
+            Proudly serving <span>Philadelphia, PA</span> and nearby areas
+          </h2>
+          <p class="home-section-intro">
+            We repair household appliances at service addresses in Philadelphia and selected nearby
+            communities.
+          </p>
+          <ul class="home-coverage-links">
             <li>
-              <a href={location.href}>
-                <Icon name="pin" size={19} />
-                <span>
-                  <strong>{location.name}</strong>
-                  <small>{location.detail}</small>
-                </span>
-                <Icon class="home-arrow" name="arrow" size={17} />
+              <Icon name="pin" size={18} />
+              <a href="/service-areas/philadelphia/">
+                Philadelphia ZIPs <span>19115 and 19116</span>
+              </a>
+            </li>
+            <li>
+              <Icon name="pin" size={18} />
+              <a href="/service-areas/montgomery-county/">All of Montgomery County, PA</a>
+            </li>
+            <li>
+              <Icon name="pin" size={18} />
+              <span>
+                Select ZIPs in <a href="/service-areas/pennsylvania/">Pennsylvania</a> and{' '}
+                <a href="/service-areas/new-jersey/">New Jersey</a>
+              </span>
+            </li>
+          </ul>
+          <a class="text-link" href="/service-areas/#coverage">
+            View covered ZIP codes <Icon name="arrow" size={18} />
+          </a>
+        </div>
+        <img
+          class="home-split-image"
+          src="/images/work/home-philadelphia-960.webp"
+          srcset="/images/work/home-philadelphia-480.webp 480w, /images/work/home-philadelphia-960.webp 960w"
+          sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1280px) calc(52vw - 40px), 630px"
+          alt="An illustration of Philadelphia City Hall and the downtown skyline"
+          width="960"
+          height="640"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </section>
+
+    <section class="home-block home-tools" aria-labelledby="home-tools-title">
+      <div class="container home-split">
+        <div class="home-split-copy">
+          <h2 id="home-tools-title">Professional repair with the right tools</h2>
+          <p class="home-section-intro">
+            We bring diagnostic tools to your home to inspect the appliance and explain what the
+            repair would involve.
+          </p>
+          <a class="text-link" href={business.mapsUrl} target="_blank" rel="noopener noreferrer">
+            Read Google reviews <Icon name="arrow" size={18} />
+          </a>
+        </div>
+        <img
+          class="home-split-image"
+          src="/images/work/home-dishwasher-tools-960.webp"
+          srcset="/images/work/home-dishwasher-tools-480.webp 480w, /images/work/home-dishwasher-tools-960.webp 960w"
+          sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1280px) calc(52vw - 40px), 630px"
+          alt="An illustration of a tool bag beside an installed dishwasher in a home kitchen"
+          width="960"
+          height="640"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </section>
+
+    <section class="home-block home-guides" aria-labelledby="home-guides-title">
+      <div class="container">
+        <h2 id="home-guides-title">Helpful appliance guides</h2>
+        <p class="home-section-intro">
+          Quick, practical guides to common appliance problems and what they might mean.
+        </p>
+        <ul class="home-guide-list">
+          {symptomGuides.map((guide) => (
+            <li>
+              <a class="home-guide" href={guide.href}>
+                <Icon name="book" size={21} />
+                <span>{guide.title}</span>
+                <Icon name="arrow" size={17} />
               </a>
             </li>
           ))}
         </ul>
-        <p>
-          We also serve select areas in <a href="/service-areas/pennsylvania/">Pennsylvania</a> and{' '}
-          <a href="/service-areas/new-jersey/">New Jersey</a>.
-        </p>
-        <a class="text-link" href="/service-areas/#coverage">
-          View all areas and ZIP codes <Icon name="arrow" size={17} />
-        </a>
-      </aside>
-    </div>
-  </section>
-
-  <section class="home-block home-proof" aria-labelledby="home-proof-title">
-    <div class="container home-proof-grid">
-      <div>
-        <h2 id="home-proof-title">Photos from real repair visits</h2>
-        <div class="home-work-gallery">
-          {photos.map((photo, i) => (
-            <a
-              class="home-work-photo"
-              href={`/images/work/${photo.large}`}
-              data-work-photo
-              data-caption={photo.title}
-              data-image-width={photo.width}
-              data-image-height={photo.height}
-            >
-              <img
-                src={photo.thumbnail?.src ?? `/images/work/${photo.name}-card-320.webp`}
-                srcset={
-                  photo.thumbnail?.srcset ??
-                  `/images/work/${photo.name}-card-160.webp 160w, /images/work/${photo.name}-card-320.webp 320w, /images/work/${photo.name}-card-480.webp 480w`
-                }
-                sizes={
-                  i === 0
-                    ? '(max-width: 580px) calc(100vw - 32px), (max-width: 860px) 60vw, (max-width: 1280px) 40vw, 490px'
-                    : '(max-width: 580px) calc(33vw - 14px), (max-width: 860px) 34vw, (max-width: 1280px) 23vw, 270px'
-                }
-                alt={photo.alt}
-                width={photo.thumbnail?.width ?? 480}
-                height={photo.thumbnail?.height ?? 640}
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="home-work-caption">
-                <span>{photo.title}</span>
-                <Icon name="plus" size={17} />
-              </span>
-            </a>
-          ))}
-        </div>
-        <a class="text-link" href={business.mapsUrl} target="_blank" rel="noopener noreferrer">
-          See photos on Google <Icon name="diagonal" size={16} />
-        </a>
       </div>
-      <section class="home-reviews" aria-labelledby="home-reviews-title">
-        <div class="home-reviews-heading">
-          <Icon name="review-quote" size={24} />
-          <h2 id="home-reviews-title">What customers say</h2>
-        </div>
-        {reviews.slice(0, 2).map((review) => (
-          <figure>
-            <blockquote>“{review.text}”</blockquote>
-            <figcaption>
-              <span class="home-review-initials" aria-hidden="true">
-                {review.initials}
-              </span>
-              <span>
-                <strong>{review.author}</strong>
-                <small>{review.service}</small>
-              </span>
-            </figcaption>
-          </figure>
-        ))}
-        <a class="text-link" href="/reviews/">
-          Read customer reviews <Icon name="arrow" size={17} />
-        </a>
-      </section>
-    </div>
-  </section>
+    </section>
 
-  <section class="home-block home-guides" aria-labelledby="home-guides-title">
-    <div class="container">
-      <div class="home-heading">
+    <section class="home-block home-close" aria-labelledby="home-close-title">
+      <div class="container home-close-content">
         <div>
-          <h2 id="home-guides-title">Appliance troubleshooting guides</h2>
-          <p>Make a few safe checks and know what to tell your repair technician.</p>
+          <h2 id="home-close-title">Ready to get your appliance repaired?</h2>
+          <p>Tell us the appliance, the problem and your ZIP code.</p>
         </div>
-        <a class="text-link" href="/blog/">
-          All repair guides <Icon name="arrow" size={17} />
-        </a>
+        <div class="home-close-actions">
+          <a class="button button-dark" href={business.phoneHref} data-placement="page-cta">
+            <Icon name="phone" size={19} /> Call for repair
+          </a>
+          <a class="button button-outline" href={business.smsHref} data-placement="page-cta">
+            <Icon name="chat" size={19} /> Text 5VA
+          </a>
+        </div>
       </div>
-      <ul class="home-guide-grid">
-        {symptomGuides.map((guide) => (
-          <li>
-            <a class="home-guide" href={guide.href}>
-              <span class="home-guide-icon">
-                <Icon name={guide.icon} size={25} />
-              </span>
-              <h3>{guide.title}</h3>
-              <p>{guide.detail}</p>
-              <span class="home-guide-link">
-                {guide.label} <Icon class="home-arrow" name="arrow" size={16} />
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="home-block home-questions" aria-labelledby="home-questions-title">
-    <div class="container home-questions-grid">
-      <div class="home-questions-heading">
-        <span class="home-visit-icon">
-          <Icon name="chat" size={24} />
-        </span>
-        <h2 id="home-questions-title">Before you book</h2>
-      </div>
-      <FAQ items={faqs} />
-    </div>
-  </section>
-
-  <CTA title="Tell us what needs repair" class="home-bottom-cta" />
-  <dialog class="work-dialog" id="work-dialog" aria-labelledby="work-dialog-title">
-    <button id="work-dialog-close" type="button" aria-label="Close photo">
-      <Icon name="close" size={24} />
-    </button>
-    <h2 id="work-dialog-title">5VA Google photo</h2>
-    <img
-      src={`/images/work/${photos[0].large}`}
-      alt={photos[0].alt}
-      width={photos[0].width}
-      height={photos[0].height}
-      loading="lazy"
-      decoding="async"
-    />
-    <a href={business.mapsUrl} target="_blank" rel="noopener noreferrer">
-      View the source on Google <Icon name="diagonal" size={15} />
-    </a>
-  </dialog>
-  <script>
-    const photoDialog = document.querySelector<HTMLDialogElement>('#work-dialog');
-    let photoTrigger: HTMLAnchorElement | null = null;
-    document.querySelectorAll<HTMLAnchorElement>('[data-work-photo]').forEach((link) =>
-      link.addEventListener('click', (event) => {
-        if (!photoDialog || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-          return;
-        event.preventDefault();
-        photoTrigger = link;
-        const image = photoDialog.querySelector<HTMLImageElement>('img');
-        const source = link.querySelector('img');
-        if (image && source) {
-          image.src = link.href;
-          image.alt = source.alt;
-          image.width = Number(link.dataset.imageWidth || source.getAttribute('width'));
-          image.height = Number(link.dataset.imageHeight || source.getAttribute('height'));
-        }
-        const title = photoDialog.querySelector('h2');
-        if (title) title.textContent = link.dataset.caption || '5VA Google photo';
-        photoDialog.showModal();
-      }),
-    );
-    document
-      .querySelector('#work-dialog-close')
-      ?.addEventListener('click', () => photoDialog?.close());
-    photoDialog?.addEventListener('close', () => photoTrigger?.focus());
-    photoDialog?.addEventListener('keydown', (event) => {
-      if (event.key !== 'Tab' || !photoDialog.open) return;
-      const controls = Array.from(
-        photoDialog.querySelectorAll<HTMLAnchorElement | HTMLButtonElement>('a[href],button'),
-      ).filter((control) => control.getClientRects().length > 0);
-      const first = controls[0];
-      const last = controls[controls.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first?.focus();
-      }
-    });
-    photoDialog?.addEventListener('click', (event) => {
-      if (event.target === photoDialog) {
-        const rect = photoDialog.getBoundingClientRect();
-        if (
-          event.clientX < rect.left ||
-          event.clientX > rect.right ||
-          event.clientY < rect.top ||
-          event.clientY > rect.bottom
-        )
-          photoDialog.close();
-      }
-    });
-  </script>
+    </section>
+  </div>
 </Layout>

@@ -278,8 +278,12 @@ for (const file of pages) {
     assert.ok(reviewPage.description.includes(`${business.reviewCount} Google reviews`));
   }
   if (!label.includes('404')) {
+    const reviewCounts = [
+      ...html.matchAll(/<span\b[^>]*\sdata-review-count(?=\s|>)[^>]*>(\d+)<\/span>/g),
+    ];
     assert.ok(
-      html.includes(`data-review-count>${business.reviewCount}</span>`),
+      reviewCounts.length > 0 &&
+        reviewCounts.every(([, count]) => Number(count) === business.reviewCount),
       `${label}: visible review count must match the Google snapshot`,
     );
   }
