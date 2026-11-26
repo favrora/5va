@@ -223,12 +223,14 @@ const otherAppliances = services.filter(
           Call {business.phone}
         </a>
         <small>Free initial call</small>
-        <a class="text-link" href={business.smsHref} data-placement="area-booking">
-          Send an SMS <Icon name="chat" size={17} />
-        </a>
-        <a class="text-link" href={business.mapsUrl} target="_blank" rel="noopener noreferrer">
-          View our Google listing <Icon name="diagonal" size={15} />
-        </a>
+        <div class="area-booking-actions">
+          <a class="text-link" href={business.smsHref} data-placement="area-booking">
+            <Icon name="chat" size={17} /> Send an SMS
+          </a>
+          <a class="text-link" href={business.mapsUrl} target="_blank" rel="noopener noreferrer">
+            View our Google listing <Icon name="diagonal" size={15} />
+          </a>
+        </div>
       </aside>
     </div>
   </section>
@@ -236,6 +238,18 @@ const otherAppliances = services.filter(
 </Layout>
 
 <style>
+  .area-booking-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 18px;
+    margin-top: 6px;
+  }
+
+  .area-booking-actions a {
+    min-height: 44px;
+  }
+
   .local-anchor {
     scroll-margin-block-start: 125px;
   }
