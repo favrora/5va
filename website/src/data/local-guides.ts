@@ -485,7 +485,7 @@ export const localGuides = [
         heading: 'Prepare the appointment around the actual installation',
         paragraphs: [
           'Have the model, program, symptom and ZIP code ready. Add a display photo, whether the dryer is stacked or in a closet, and whether the issue began after a move. For a rental, confirm who can approve the assessment and proposed work. Leave the appliance and its connections in place.',
-          '5VA assesses household dryers at homes in Philadelphia ZIPs 19115 and 19116, throughout Montgomery County, and in other listed Pennsylvania and New Jersey ZIPs. Call or text to confirm coverage and what the diagnostic visit includes. If repair is suitable, review the cost and proposed work after inspection before authorizing anything.',
+          'Discuss what the visit includes before booking. If the dryer recently moved, say whether the first load ever warmed at the new address. That helps separate the installation from the appliance itself.',
         ],
         links: [
           {
@@ -634,7 +634,7 @@ export const localGuides = [
         heading: 'Prepare access and the repair decision',
         paragraphs: [
           'Provide the brand, accessible model, ZIP code and a photo of the installation. Mention wet cabinetry, a tight kitchen or a custom panel. Clear loose items from the route when safe, but leave the dishwasher attached and in place. For rentals, confirm who can approve the visit and work.',
-          'Lead with the sequence: “The cycle said Complete, the floor of the tub was still covered, and the sink drains normally. It started two days ago after a new disposal.” Ask what the assessment found and whether any part of the plumbing needs separate attention. 5VA assesses household dishwashers at homes in Philadelphia ZIPs 19115 and 19116, Montgomery County, and the other listed PA and NJ ZIPs. Call or text to confirm coverage and discuss the proposed work after diagnosis.',
+          'Lead with the sequence: “The cycle said Complete, the floor of the tub was still covered, and the sink drains normally. It started two days ago after a new disposal.” After the assessment, ask which part of the drain path the proposed work covers and what a plumber or installer still needs to check.',
         ],
         links: [
           {
@@ -1037,8 +1037,8 @@ export const localGuides = [
         url: 'https://www.geappliances.com/ge/service-and-support/refrigerators-freezers.htm',
       },
       {
-        title: 'USDA: freezing and food safety',
-        url: 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/freezing-and-food-safety',
+        title: 'USDA: appliance thermometers and freezer temperatures',
+        url: 'https://ask.fsis.usda.gov/article/How-do-you-know-the-temperature-of-your-refrigerator',
       },
     ],
   },

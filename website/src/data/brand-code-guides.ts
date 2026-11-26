@@ -94,7 +94,7 @@ export const brandCodeGuides: Guide[] = [
         heading: 'Know when a repeat UE code needs an assessment',
         paragraphs: [
           'Arrange an assessment if the code returns with ordinary loads already sized and distributed under the manual, or if a model-supported check you already completed showed the same issue. Report grinding, hard thumps, water escaping, or a drum that appeared to stop turning. Leave the appliance out of use if continued operation could damage it or the surrounding floor.',
-          'A short repair request can include the model, display letters, cycle, load contents, whether water remained and whether the cabinet moved. 5VA offers in-home household washer repair in Philadelphia ZIP codes 19115 and 19116, throughout Montgomery County, PA, and in selected Pennsylvania and New Jersey ZIP codes. Call or text to confirm coverage and ask about the diagnostic visit.',
+          'Send the full model and exact display letters to 5VA. Mention whether the drum drained and whether the cabinet moved. If the washer was installed or moved recently, tell us when it last spun normally before or after the move.',
         ],
         links: [
           { label: 'In-home washer repair', href: '/services/washer-repair/' },
@@ -204,7 +204,7 @@ export const brandCodeGuides: Guide[] = [
         heading: 'Know what to send when the SC alert comes back',
         paragraphs: [
           'Keep the display photo, model number, cycle name, an estimate of the retained water, and the timing of any recent installation or sink backup. If you heard a drain sound, say when it started and whether the visible level changed. A quiet machine and a running pump that failed to clear water are different observations, even though both could leave the same alert.',
-          '5VA offers in-home repair for household washers in Philadelphia ZIP codes 19115 and 19116, throughout Montgomery County, PA, and in selected Pennsylvania and New Jersey ZIP codes. Call or text to check coverage and ask about the diagnostic visit. If evidence points to a backed-up household drain, describe it before booking so you can choose the right service.',
+          'Before booking washer repair, mention any sink or standpipe overflow. If water backed up at the sink even when the washer was idle, put that detail first when speaking with a plumber.',
         ],
         links: [
           { label: 'In-home washer repair', href: '/services/washer-repair/' },
@@ -218,8 +218,8 @@ export const brandCodeGuides: Guide[] = [
     ],
     faqs: [
       {
-        q: 'Are SC and 5C both Samsung washer drain alerts?',
-        a: 'Samsung lists both in its U.S. washer code guide. Verify the code against your exact model, especially if the first character is hard to read.',
+        q: 'Should I try to open the washer while SC is displayed?',
+        a: 'Leave the door or lid alone if it is locked or you can still see water in the drum. Use the recovery directions for your exact model, or ask for help if you cannot reach the recommended access safely.',
       },
       {
         q: 'Why are the clothes wet if I no longer see water in the drum?',
@@ -316,8 +316,8 @@ export const brandCodeGuides: Guide[] = [
       {
         heading: 'Send a short description with the model and timing',
         paragraphs: [
-          'A useful service request has the model number, LC or LE as shown, the approximate stage of the cycle, where you first noticed water, and whether the pump kept running. Include recent installation, unusual detergent, and any floor or cabinet damage you can see safely. If you have already used Samsung support or an installer, share the finding rather than repeating the checks.',
-          '5VA provides in-home service for household dishwashers in Philadelphia ZIP codes 19115 and 19116, throughout Montgomery County, PA, and in selected Pennsylvania and New Jersey ZIP codes. Call or text to confirm coverage and ask about the diagnostic visit. For an active household plumbing leak, tell the repair provider when you call so you can get appropriate help promptly.',
+          'A useful service request has the model number, LC or LE as shown, the approximate stage of the cycle, where you first noticed water, and whether the pump kept running. Include recent installation, unusual detergent, and any floor or cabinet damage you can see safely. If you remember which rack held a notably foamy item or what detergent you used, add that short detail.',
+          'If an installer or technician already checked the dishwasher, send that finding with your model and ZIP code. For active water spreading beyond the machine, seek prompt help for the leak itself before arranging a routine appliance visit.',
         ],
         links: [
           { label: 'In-home dishwasher repair', href: '/services/dishwasher-repair/' },
@@ -331,8 +331,8 @@ export const brandCodeGuides: Guide[] = [
     ],
     faqs: [
       {
-        q: 'Can a Samsung dishwasher show LC when the kitchen floor is dry?',
-        a: 'Yes. Samsung describes cases in which moisture is detected without a visible leak. Note the code and any pump sound, even if you cannot see water outside the appliance.',
+        q: 'Can I use the sink while the dishwasher shows LC?',
+        a: 'Avoid using the sink if it also backs up or you saw water near its cabinet. Tell the person handling the leak whether water appeared during sink use, dishwasher use, or both.',
       },
       {
         q: 'Why does the dishwasher keep draining after LC appears?',
@@ -439,7 +439,7 @@ export const brandCodeGuides: Guide[] = [
         heading: 'Arrange the right kind of help for the installation',
         paragraphs: [
           'If the dishwasher is new or was just serviced, share the install date and what work was performed with the installer or Bosch support. If you suspect a separate sink or household water line, mention it when you contact a service provider. For a machine that has been in use for some time, report repeated alerts, sounds, and any floor or cabinet moisture before booking.',
-          '5VA offers in-home household dishwasher repair in Philadelphia ZIP codes 19115 and 19116, throughout Montgomery County, PA, and in selected Pennsylvania and New Jersey ZIP codes. Call or text to confirm the address and discuss the diagnostic visit. Tell us if water is still spreading so we can direct you to appropriate help.',
+          'For a 5VA home visit, give the dishwasher’s E-Nr and your ZIP code. Say if the appliance sits on flooring that looks swollen or if cabinetry shifted, so the technician knows to assess access before moving anything.',
         ],
         links: [
           { label: 'In-home dishwasher repair', href: '/services/dishwasher-repair/' },
@@ -554,7 +554,7 @@ export const brandCodeGuides: Guide[] = [
         heading: 'Book an assessment when E24 keeps returning',
         paragraphs: [
           'Keep the E-Nr, exact code, cycle timing, where you saw water, and any recent sink or installation changes in one note. If you already followed approved filter care and the issue returned, report how long the improvement lasted. If you heard the machine try to drain, record the sound and whether you saw the water level drop without running another load just to find out.',
-          '5VA provides in-home household dishwasher repair in Philadelphia ZIP codes 19115 and 19116, throughout Montgomery County, PA, and in selected Pennsylvania and New Jersey ZIP codes. Call or text to confirm coverage and ask about the diagnostic visit. Share any sink backup or leak when you first call so you can choose the right help.',
+          'When requesting a visit, say if the kitchen sink was used between the cycle and the moment you found the water. That detail helps distinguish water the machine left behind from water that may have returned through the drain.',
         ],
         links: [
           { label: 'In-home dishwasher repair', href: '/services/dishwasher-repair/' },

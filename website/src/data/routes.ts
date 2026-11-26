@@ -1,12 +1,13 @@
 import { services, areas } from './content.ts';
 import { articles } from './journal.ts';
+import { journalArchiveDates } from './journal-archive.ts';
 export const routes = [
   '/',
   '/services/',
   '/service-areas/',
   '/about/',
   '/reviews/',
-  '/blog/',
+  ...journalArchiveDates.keys(),
   '/contact/',
   '/privacy/',
   ...services.map((item) => `/services/${item.slug}/`),

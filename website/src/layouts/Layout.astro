@@ -132,7 +132,9 @@ const schemas: Record<string, unknown>[] = [
   },
   {
     '@context': 'https://schema.org',
-    '@type': webPageTypes[Astro.url.pathname] || 'WebPage',
+    '@type':
+      webPageTypes[Astro.url.pathname] ??
+      (mainEntity?.['@type'] === 'ItemList' ? 'CollectionPage' : 'WebPage'),
     '@id': `${canonical.href}#webpage`,
     url: canonical.href,
     name: title,
@@ -188,7 +190,7 @@ if (
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#193b35" />
+    <meta name="theme-color" content="#f8fafc" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta

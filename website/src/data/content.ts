@@ -640,7 +640,7 @@ export const articles = [
       },
       {
         title: 'USDA: safe refrigerator temperature',
-        url: 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/refrigeration',
+        url: 'https://ask.fsis.usda.gov/article/How-do-I-keep-my-foods-safe-to-eat',
       },
       {
         title: 'FoodSafety.gov: food safety during an emergency',

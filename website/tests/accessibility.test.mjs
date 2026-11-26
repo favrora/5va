@@ -171,6 +171,9 @@ const projectCSS = await Promise.all(
 function commaValues(value) {
   return value.split(/,(?![^()]*\))/).map((item) => item.trim());
 }
+function resolveMotionDuration(value) {
+  return value.replaceAll('var(--motion-duration)', tokens.get('--motion-duration'));
+}
 function seconds(value) {
   const match = value.match(/^(-?[\d.]+)(ms|s)$/);
   assert.ok(match, 'Animation timing must be an explicit duration: ' + value);
@@ -189,7 +192,12 @@ test('automatic CSS animation is finite and finishes within five seconds', () =>
       }
       const animation = declarations.get('animation');
       if (!animation || /^none(?:\s|$)/.test(animation)) continue;
-      for (const [index, part] of commaValues(animation).entries()) {
+      assert.match(
+        animation,
+        /var\(--motion-duration\)/,
+        `${selector}: use shared animation duration`,
+      );
+      for (const [index, part] of commaValues(resolveMotionDuration(animation)).entries()) {
         const timing = [...part.matchAll(/(-?[\d.]+(?:ms|s))\b/g)].map((match) =>
           seconds(match[1]),
         );
@@ -226,8 +234,23 @@ test('automatic CSS animation is finite and finishes within five seconds', () =>
   }
 });
 
+test('site transitions share the normal-motion duration', () => {
+  assert.equal(tokens.get('--motion-duration'), '250ms');
+  for (const { rules } of projectCSS) {
+    for (const { selector, declarations, context } of rules) {
+      const transition = declarations.get('transition');
+      if (!transition || /^none(?:\s|$)/.test(transition)) continue;
+      for (const value of commaValues(transition)) {
+        assert.match(value, /var\(--link-motion\)/, `${selector}: use shared transition duration`);
+      }
+      if (declarations.has('transition-duration')) {
+        assert.ok(context.some((clause) => clause.includes('prefers-reduced-motion')));
+      }
+    }
+  }
+});
+
 const header = await read('src/components/Header.astro');
-const journal = await read('src/pages/blog/index.astro');
 function openingTag(source, id) {
   const tag = [...source.matchAll(/<(?:button|div|nav|fieldset)\b[^>]*>/g)]
     .map((match) => match[0])
@@ -297,8 +320,6 @@ function runClient(source) {
     'load-map',
     'map-container',
     'service-filters',
-    'journal-filters',
-    'guide-count',
   ];
   const elements = new Map(ids.map((id) => ['#' + id, new Element(id)]));
   const dialogControls = [
@@ -320,16 +341,12 @@ function runClient(source) {
   elements.get('#mobile-menu').open = false;
   const serviceButton = new Element();
   serviceButton.dataset.filter = 'all';
-  const journalButton = new Element();
-  journalButton.dataset.guideFilter = 'all';
   const document = {
     get activeElement() {
       return activeElement;
     },
     querySelector: (selector) => elements.get(selector) ?? null,
-    querySelectorAll: (selector) =>
-      ({ '[data-filter]': [serviceButton], '[data-guide-filter]': [journalButton] })[selector] ??
-      [],
+    querySelectorAll: (selector) => (selector === '[data-filter]' ? [serviceButton] : []),
     createElement: () => new Element(),
   };
   const location = { search: '', pathname: '/contact/', origin: 'http://localhost:4321' };
@@ -349,7 +366,6 @@ function runClient(source) {
     elements,
     dialogControls,
     serviceButton,
-    journalButton,
     get activeElement() {
       return activeElement;
     },
@@ -357,10 +373,7 @@ function runClient(source) {
 }
 
 test('JavaScript-only controls are hidden without scripts and usable after their real scripts initialize', () => {
-  const controls = [
-    [header, 'menu-open', 'click'],
-    [journal, 'journal-filters'],
-  ];
+  const controls = [[header, 'menu-open', 'click']];
   for (const [source, id, action] of controls) {
     initiallyHidden(source, id);
     const result = runClient(source);
@@ -368,7 +381,6 @@ test('JavaScript-only controls are hidden without scripts and usable after their
     if (action)
       assert.ok(result.elements.get('#' + id).handlers.has(action), '#' + id + ' has no handler');
     if (id === 'service-filters') assert.ok(result.serviceButton.handlers.has('click'));
-    if (id === 'journal-filters') assert.ok(result.journalButton.handlers.has('click'));
   }
 });
 

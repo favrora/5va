@@ -190,6 +190,7 @@ const newGuides: JournalInput[] = [
     primaryKeyword: 'microwave not heating Philadelphia',
     relatedServices: ['microwave-repair', 'oven-stove-repair'],
     publishedOn: '2026-10-26',
+    updatedOn: '2026-11-26',
     takeaway:
       'A working light, fan or turntable does not establish that a microwave is heating. Check only normal user controls and your model’s instructions. Keep the housing closed, stop using a damaged appliance, and discuss the model and installation before booking a repair.',
     sections: [
@@ -313,8 +314,8 @@ const newGuides: JournalInput[] = [
       {
         heading: 'At-home microwave repair in the confirmed service area',
         paragraphs: [
-          'Call or text 5VA Appliance Repair at +1 (267) 704-8588 every day, 7am–8pm. Philadelphia service covers ZIP codes 19115 and 19116. The territory also includes all of Montgomery County, Pennsylvania, and the specifically listed nearby PA and New Jersey ZIP codes. Check the service-area list and confirm your address and appliance before booking. A nearby town name does not by itself establish coverage.',
-          '5VA visits customers at home for residential appliance repair. There is no shop counter, appliance drop-off, appliance sales or retail spare-parts service. Commercial and restaurant equipment are outside the service. If your household microwave is no longer heating, a clear description and the correct location are the best starting point for discussing an assessment.',
+          '5VA makes at-home visits in Philadelphia ZIP codes 19115 and 19116. Check the service-area list for Montgomery County and the other covered Pennsylvania and New Jersey ZIP codes, then confirm your address and appliance before booking.',
+          'Mention whether the microwave sits on a counter, over the stove or behind trim. A technician can use that information to confirm access and whether the model is suitable for an in-home visit.',
         ],
         links: [
           {
@@ -346,8 +347,8 @@ const newGuides: JournalInput[] = [
         a: 'Call or text with the model, installation photo and ZIP code so 5VA can discuss that specific appliance and access. Do not remove the appliance or trim before the visit.',
       },
       {
-        q: 'Can you quote the repair from a photo?',
-        a: 'A photo helps explain the problem and installation but cannot establish the failed part or final price. Any visit charge is discussed separately, and proposed repair pricing follows an on-site assessment.',
+        q: 'Can I send a photo if I cannot read the model label?',
+        a: 'Yes. A picture of the front and the surrounding installation can be useful from a normal, safe position. If the label is hidden behind the unit, leave the microwave in place and check the manual or receipt.',
       },
     ],
     sources: [
@@ -506,8 +507,8 @@ const newGuides: JournalInput[] = [
       {
         heading: 'Arrange residential washer repair in the covered area',
         paragraphs: [
-          'Call or text +1 (267) 704-8588 every day, 7am–8pm, with the washer details and ZIP code. 5VA Appliance Repair comes to customers’ homes. Philadelphia coverage is 19115 and 19116; service also includes all Montgomery County, PA, and the specifically listed nearby Pennsylvania and New Jersey ZIP codes. Confirm your exact address and appointment before planning around a visit.',
-          'The service is for residential household appliances. Laundromat and other commercial equipment, appliance sales, retail parts sales and customer drop-off are not offered. If your washer repeatedly misses the spin stage, a clear symptom history and model information let you discuss an appropriate assessment without dismantling the machine first.',
+          'For an in-home assessment in Philadelphia, check ZIPs 19115 and 19116 or use the full service-area list. Share the original spin setting and tell 5VA whether the same program works on some loads.',
+          'If there is also a dryer problem, explain which machine showed symptoms first. For example, clothes leaving the washer wetter than usual can make an otherwise normal dryer take longer.',
         ],
         links: [
           {
@@ -545,8 +546,8 @@ const newGuides: JournalInput[] = [
     ],
     sources: [
       {
-        title: 'Whirlpool: front-load washer not spinning',
-        url: 'https://producthelp.whirlpool.com/Laundry/Washers/Front_Load_Washers/Cycle_Concerns/Not_Turning%2C_Tumbling%2C_or_Spinning/Not_Spinning_-_Front_Load_Washer',
+        title: 'Whirlpool: washer not draining or spinning',
+        url: 'https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Product_Assistance/Washer_Not_Draining_or_Spinning%253F_Troubleshooting_Guide',
       },
       {
         title: 'Samsung: washing machine information and error codes',

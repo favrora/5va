@@ -53,14 +53,6 @@ iframe:focus-visible {
 .faq-item > p {
   font-size: 14px;
 }
-.service-card-bottom,
-.journal-card > .text-link,
-.filter-bar button {
-  font-size: 13px;
-}
-.filter-bar button {
-  min-height: 44px;
-}
 .free-call,
 .review-source,
 .review-disclosure,

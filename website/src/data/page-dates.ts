@@ -1,4 +1,5 @@
 import { areas, services } from './content.ts';
+import { journalArchiveDates } from './journal-archive.ts';
 
 const editorialUpdate = '2026-11-11';
 
@@ -11,7 +12,6 @@ export const pageDates = new Map<string, string>(
     ...services.map(({ slug }) => `/services/${slug}/`),
     ...areas.map(({ slug }) => `/service-areas/${slug}/`),
     '/privacy/',
-    '/blog/',
     '/about/',
     '/contact/',
     '/reviews/',
@@ -21,7 +21,6 @@ export const pageDates = new Map<string, string>(
 for (const path of [
   '/',
   '/about/',
-  '/blog/',
   '/reviews/',
   '/service-areas/montgomery-county/',
   '/services/refrigerator-repair/',
@@ -36,7 +35,6 @@ for (const path of [
 
 for (const path of [
   '/',
-  '/blog/',
   '/services/',
   '/service-areas/',
   '/service-areas/philadelphia/',
@@ -51,4 +49,8 @@ for (const path of [
   '/services/ice-maker-repair/',
 ]) {
   pageDates.set(path, '2026-11-26');
+}
+
+for (const [path, date] of journalArchiveDates) {
+  pageDates.set(path, date);
 }

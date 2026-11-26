@@ -5,6 +5,7 @@ import { postalCodes } from '../src/data/territory.ts';
 import { business } from '../src/data/business.ts';
 import { services } from '../src/data/content.ts';
 import { articles } from '../src/data/journal.ts';
+import { journalPages, journalTopics } from '../src/data/journal-archive.ts';
 import { pageDates } from '../src/data/page-dates.ts';
 import { routes } from '../src/data/routes.ts';
 import { join, resolve } from 'node:path';
@@ -28,6 +29,13 @@ const pages = files.filter((file) => file.endsWith('.html'));
 const articlesByPath = new Map(
   articles.map((article) => [`/blog/${article.slug}/index.html`, article]),
 );
+const archivePagesByPath = new Map(
+  [...journalPages, ...journalTopics.flatMap(({ pages }) => pages)].map((page) => [
+    page.path,
+    page,
+  ]),
+);
+const publicRoutes = new Set(routes);
 const titles = new Set();
 const descriptions = new Set();
 const canonicalURLs = [];
@@ -112,6 +120,47 @@ for (const file of pages) {
     assert.equal(data['@context'], 'https://schema.org', `${label}: invalid schema context`);
     pageSchemas.push(data);
     schemas++;
+  }
+  const publicPath = new URL(canonical).pathname;
+  const archivePage = archivePagesByPath.get(publicPath);
+  if (archivePage) {
+    const itemList = pageSchemas.find((data) => data['@type'] === 'ItemList');
+    const guideLinks = [
+      ...html.matchAll(/<a\b[^>]*class="[^"]*\bstory-card\b[^"]*"[^>]*href="([^"]+)"/g),
+    ].map((match) => match[1]);
+    const expectedGuideLinks = archivePage.articles.map(({ slug }) => `/blog/${slug}/`);
+    assert.deepEqual(guideLinks, expectedGuideLinks, `${label}: incorrect guides on this page`);
+    assert.equal(itemList?.['@id'], `${canonical}#guides`);
+    assert.equal(itemList?.numberOfItems, guideLinks.length);
+    assert.deepEqual(
+      itemList?.itemListElement.map(({ position, url }) => [position, url]),
+      guideLinks.map((href, index) => [index + 1, new URL(href, canonical).href]),
+    );
+    const collection = pageSchemas.find((data) => data['@type'] === 'CollectionPage');
+    assert.equal(collection?.mainEntity?.['@id'], itemList['@id']);
+    const breadcrumb = pageSchemas.find((data) => data['@type'] === 'BreadcrumbList');
+    assert.ok(
+      breadcrumb?.itemListElement.every(({ item }) => publicRoutes.has(new URL(item).pathname)),
+      `${label}: breadcrumbs must resolve to real pages`,
+    );
+    assert.equal(breadcrumb.itemListElement.at(-1).item, canonical);
+    const previous = archivePage.pageLinks[archivePage.current - 2];
+    const next = archivePage.pageLinks[archivePage.current];
+    assert.equal(html.match(/href="([^"]+)" rel="prev"/)?.[1], previous, `${label}: previous page`);
+    assert.equal(html.match(/href="([^"]+)" rel="next"/)?.[1], next, `${label}: next page`);
+    if (archivePage.current > 1) {
+      assert.ok(html.includes(`href="${archivePage.pageLinks[0]}"`), `${label}: collection start`);
+    }
+    if (publicPath === '/blog/') {
+      const topicLinks = [...html.matchAll(/<a\b[^>]*class="topic-tile"[^>]*href="([^"]+)"/g)].map(
+        (match) => match[1],
+      );
+      assert.deepEqual(
+        topicLinks,
+        journalTopics.filter(({ slug }) => slug !== 'repair-planning').map(({ path }) => path),
+        'Every appliance tile must link to a real topic or its single guide',
+      );
+    }
   }
   const article = articlesByPath.get(label);
   if (article) {
@@ -285,7 +334,11 @@ for (const file of pages) {
 }
 for (const [file, count] of incoming)
   if (!file.endsWith('/404.html')) assert.ok(count > 0, `Orphan content page: ${file}`);
-const blogFiles = pages.filter((file) => /\/blog\/[^/]+\/index\.html$/.test(file));
+const archiveGuideOrder = journalPages.flatMap(({ articles }) => articles.map(({ slug }) => slug));
+assert.equal(archiveGuideOrder.length, articles.length, 'The archive must show all guides');
+assert.deepEqual(new Set(archiveGuideOrder), new Set(articles.map(({ slug }) => slug)));
+assert.ok(!publicRoutes.has('/blog/page/1/'), 'The first page has only the /blog/ URL');
+const blogFiles = pages.filter((file) => articlesByPath.has(file.slice(dist.length)));
 assert.equal(blogFiles.length, articles.length, 'Every article needs a built page');
 for (const file of blogFiles) {
   const html = await readFile(file, 'utf8');

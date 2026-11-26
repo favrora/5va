@@ -54,7 +54,7 @@ body h4 {
   padding: 36px;
 }
 .phone-contact-panel .eyebrow {
-  color: #c6d8c5;
+  color: #c2cddb;
   margin-bottom: 20px;
 }
 .contact-big-number {
@@ -77,7 +77,7 @@ body h4 {
   margin-top: 20px;
 }
 .phone-contact-panel > p:not(.call-panel-promise) {
-  color: #c6d8c5;
+  color: #c2cddb;
   font-size: 13px;
   margin-top: 9px;
   line-height: 1.85;
@@ -122,7 +122,7 @@ body h4 {
 .call-ready li > span {
   width: 29px;
   height: 29px;
-  border: 1px solid #bcc8b4;
+  border: 1px solid #afbdcd;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -245,7 +245,7 @@ body h4 {
   }
 }
 .workshop-tag {
-  animation: workshop-arrive 0.6s ease-out both;
+  animation: workshop-arrive var(--motion-duration) var(--ease-out) both;
 }
 .workshop-tag-wall {
   animation-delay: 0.1s;
@@ -263,7 +263,7 @@ body h4 {
   align-items: center;
   margin-top: 43px;
   padding: 35px;
-  background: #e9eddf;
+  background: #dee6ee;
   border-radius: 12px;
 }
 .appliance-lane .eyebrow {
@@ -289,13 +289,13 @@ body h4 {
   align-items: center;
   gap: 12px;
   background: var(--paper);
-  border: 1px solid #d0d9c6;
+  border: 1px solid #c3cfdc;
   border-radius: 6px;
   padding: 17px 14px;
   min-height: 75px;
   transition:
-    border-color 0.2s,
-    transform 0.2s;
+    border-color var(--link-motion),
+    transform var(--link-motion);
 }
 .appliance-links > a > span {
   flex: 1;
@@ -304,7 +304,7 @@ body h4 {
   font-weight: 600;
 }
 .appliance-links > a:hover {
-  border-color: #748b76;
+  border-color: #6a7c95;
   transform: translateY(-2px);
 }
 @media (max-width: 850px) {
@@ -335,7 +335,7 @@ body h4 {
   }
 }
 .home-hero {
-  background: #193b35;
+  background: #132139;
   color: var(--paper);
   padding: 58px 0 65px;
   position: relative;
@@ -347,7 +347,7 @@ body h4 {
   inset: 0;
   z-index: -1;
   opacity: 0.16;
-  background: radial-gradient(ellipse at 5% 110%, #9bb58a, transparent 52%);
+  background: radial-gradient(ellipse at 5% 110%, #849dbb, transparent 52%);
 }
 .home-hero-grid {
   display: grid;
@@ -356,7 +356,7 @@ body h4 {
   align-items: center;
 }
 .home-hero .eyebrow {
-  color: #c6d8c5;
+  color: #c2cddb;
   font-size: 10px;
   margin-bottom: 23px;
 }
@@ -372,7 +372,7 @@ body h4 {
   margin-top: 7px;
 }
 .home-hero-description {
-  color: #d4e0d7;
+  color: #d1d9e3;
   max-width: 470px;
   font-size: 16px;
   line-height: 1.85;
@@ -389,24 +389,24 @@ body h4 {
   padding-inline: 20px;
 }
 .button-ghost {
-  border-color: #b1c5b867;
+  border-color: #abb8cb67;
   color: var(--paper);
   background: #ffffff04;
 }
 .button-ghost:hover {
   background: #ffffff10;
-  border-color: #c6d8c5;
+  border-color: #c2cddb;
 }
 .hero-call-note {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #e0e9df;
+  color: #dde3eb;
   font-size: 12px;
   margin-top: 15px;
 }
 .hero-fee-note {
-  color: #b9cbbf;
+  color: #b4c0d0;
   font-size: 12px;
   margin-top: 3px;
   padding-left: 23px;
@@ -430,7 +430,7 @@ body h4 {
   display: flex;
   flex-direction: column;
   font-size: 12px;
-  color: #d4e0d7;
+  color: #d1d9e3;
   line-height: 1.7;
 }
 .home-google-proof .stars {
@@ -446,12 +446,12 @@ body h4 {
   box-shadow: 0 0 0 6px var(--ink);
 }
 .home-workshop {
-  background: #f0efe3;
+  background: #e2eaf1;
   border-radius: 16px;
   color: var(--ink);
   position: relative;
   min-width: 0;
-  box-shadow: 0 24px 50px #071d1a33;
+  box-shadow: 0 24px 50px #070f1d33;
   transform: rotate(1deg);
 }
 .workshop-topline {
@@ -471,13 +471,13 @@ body h4 {
 }
 .workshop-topline > span:last-child {
   white-space: nowrap;
-  color: #536358;
+  color: #47586d;
 }
 .workshop-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #6d8e65;
+  background: #5b7698;
 }
 .workshop-drawing {
   width: 100%;
@@ -490,14 +490,14 @@ body h4 {
   align-items: center;
   gap: 9px;
   background: var(--paper);
-  box-shadow: 0 7px 25px #193b3515;
-  border: 1px solid #d5dbcd;
+  box-shadow: 0 7px 25px #13213915;
+  border: 1px solid #cad3de;
   padding: 10px 12px;
   border-radius: 8px;
   font-size: 11px;
   transition:
-    transform 0.25s,
-    box-shadow 0.25s;
+    transform var(--link-motion),
+    box-shadow var(--link-motion);
   transform: rotate(-1deg);
 }
 .workshop-tag > span {
@@ -513,7 +513,7 @@ body h4 {
 }
 .workshop-tag:hover {
   transform: rotate(-1deg) translateY(-4px);
-  box-shadow: 0 10px 28px #193b3525;
+  box-shadow: 0 10px 28px #13213925;
 }
 .workshop-tag-wall {
   top: 19%;
@@ -532,7 +532,7 @@ body h4 {
   justify-content: space-between;
   align-items: center;
   gap: 15px;
-  border-top: 1px solid #193b3518;
+  border-top: 1px solid #13213918;
   margin-inline: 20px;
   padding-block: 18px;
 }
@@ -554,7 +554,7 @@ body h4 {
 }
 .home-proof-strip {
   border-bottom: 1px solid var(--line);
-  background: #eeeee4;
+  background: #e3e9ef;
 }
 .home-proof-strip > .container {
   display: grid;
@@ -568,7 +568,7 @@ body h4 {
   gap: 14px;
 }
 .proof-item > svg {
-  color: #64826c;
+  color: #5b6f8b;
 }
 .proof-item strong {
   display: block;
@@ -590,12 +590,12 @@ body h4 {
 .service-examples > span {
   padding: 4px 8px;
   border-radius: 4px;
-  background: #e9eddf;
+  background: #dee6ee;
   font-size: 11px;
   line-height: 1.5;
 }
 .home-services .service-card:hover {
-  background: #f1f3e8;
+  background: #e7edf4;
 }
 .home-services .service-card p {
   min-height: 75px;
@@ -643,7 +643,7 @@ body h4 {
   font-weight: 600;
   max-width: 110px;
   text-align: right;
-  color: #c6d8c5;
+  color: #c2cddb;
 }
 .brief-icon {
   width: 63px;
@@ -670,7 +670,7 @@ body h4 {
   display: flex;
   gap: 10px;
   align-items: flex-start;
-  color: #d4e0d7;
+  color: #d1d9e3;
   font-size: 13px;
   line-height: 1.7;
 }
@@ -683,7 +683,7 @@ body h4 {
   font-size: 14px;
 }
 .service-brief > p {
-  color: #c6d8c5;
+  color: #c2cddb;
   font-size: 12px;
   text-align: center;
   margin-top: 10px;
@@ -695,7 +695,7 @@ body h4 {
   margin-top: 22px;
   padding-top: 20px;
   border-top: 1px solid #ffffff24;
-  color: #c6d8c5;
+  color: #c2cddb;
   font-size: 12px;
   line-height: 1.8;
 }
@@ -707,7 +707,7 @@ body h4 {
   box-shadow: 0 0 0 6px var(--ink);
 }
 .project-prep {
-  background: #f2f1e9;
+  background: #edf2f8;
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 27px;

@@ -332,17 +332,12 @@ const schema = [
     padding: 8px 0;
     border-bottom: 1px solid var(--line);
     color: var(--ink);
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    transition:
-      color var(--link-motion),
-      text-decoration-color var(--link-motion);
+    transition: color var(--link-motion);
   }
 
   .service-guide-list a:hover,
   .service-guide-list a:focus-visible {
-    color: var(--ink-hover);
-    text-decoration-color: currentColor;
+    color: var(--accent);
   }
 
   .service-guide-list a > :global(svg) {
@@ -427,17 +422,11 @@ const schema = [
     min-inline-size: 0;
     max-inline-size: 100%;
     padding-inline-end: var(--space-1);
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-underline-offset: 4px;
-    transition:
-      color var(--link-motion),
-      text-decoration-color var(--link-motion);
+    transition: color var(--link-motion);
   }
 
   .service-help .text-link:is(:hover, :focus-visible) {
-    color: var(--ink-hover);
-    text-decoration-color: currentColor;
+    color: var(--accent);
   }
 
   @media (max-width: 800px) {

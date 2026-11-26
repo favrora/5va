@@ -4,16 +4,22 @@ import type { JournalArticle } from '../data/journal';
 interface Props {
   article: JournalArticle;
   heading?: 'h2' | 'h3';
+  compact?: boolean;
 }
-const { article, heading: Heading = 'h2' } = Astro.props;
+const { article, heading: Heading = 'h2', compact = false } = Astro.props;
 ---
 
-<a class="story-card" href={`/blog/${article.slug}/`} data-guide-category={article.group}>
+<a
+  class:list={['story-card', { 'story-card-compact': compact }]}
+  href={`/blog/${article.slug}/`}
+  data-guide-category={article.group}
+  aria-labelledby={`article-title-${article.slug}`}
+>
   <div class="story-image">
     <img
       src={article.image}
       srcset={`/images/blog/${article.slug}-600.webp 600w, ${article.image} 1200w`}
-      sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"
+      sizes={`(max-width: 700px) ${compact ? '28vw' : '100vw'}, (max-width: 1000px) 50vw, 33vw`}
       alt={article.imageAlt}
       width="1200"
       height="800"
@@ -22,10 +28,109 @@ const { article, heading: Heading = 'h2' } = Astro.props;
     />
   </div>
   <div class="story-copy">
-    <Heading>{article.title}</Heading>
-    <p>{article.description}</p>
-    <span class="text-link">
-      Read the guide <Icon name="arrow" size={18} />
-    </span>
+    <Heading id={`article-title-${article.slug}`}>{article.title}</Heading>
+    {!compact && <p>{article.description}</p>}
+    <Icon class="story-arrow" name="arrow" size={18} />
   </div>
 </a>
+
+<style>
+  .story-card {
+    position: relative;
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-decoration: none;
+    transition:
+      border-color var(--link-motion),
+      box-shadow var(--link-motion),
+      transform var(--link-motion);
+  }
+
+  .story-card .story-image img {
+    transition: transform var(--link-motion);
+  }
+
+  .story-card :is(h2, h3),
+  .story-card :global(.story-arrow) {
+    transition:
+      color var(--link-motion),
+      transform var(--link-motion);
+  }
+
+  .story-card:is(:hover, :focus-visible) {
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+
+  .story-card:is(:hover, :focus-visible) :is(h2, h3),
+  .story-card:is(:hover, :focus-visible) :global(.story-arrow) {
+    color: var(--accent);
+  }
+
+  .story-card:is(:hover, :focus-visible) :global(.story-arrow) {
+    transform: translateX(3px);
+  }
+
+  .story-copy {
+    position: relative;
+    padding-right: 2.75rem;
+  }
+
+  .story-card .story-copy {
+    flex: 1;
+  }
+
+  .story-copy p {
+    margin-bottom: 0;
+  }
+
+  .story-copy :global(.story-arrow) {
+    position: absolute;
+    right: 1.125rem;
+    top: 1.5rem;
+    color: var(--muted);
+  }
+
+  .story-card-compact .story-copy {
+    padding: clamp(0.875rem, 2vw, 1.25rem);
+    padding-right: 2.75rem;
+  }
+
+  .story-card-compact .story-copy h3 {
+    margin: 0;
+    font-size: clamp(1rem, 1.9vw, 1.125rem);
+    letter-spacing: -0.025em;
+  }
+
+  @media (max-width: 700px) {
+    .story-card-compact {
+      display: grid;
+      grid-template-columns: 28% minmax(0, 1fr);
+    }
+
+    .story-card-compact .story-image {
+      position: relative;
+      min-height: 5rem;
+      aspect-ratio: auto;
+    }
+
+    .story-card-compact .story-image img {
+      position: absolute;
+      inset: 0;
+    }
+
+    .story-card-compact .story-copy {
+      justify-content: center;
+    }
+
+    .story-card-compact :global(.story-arrow) {
+      top: calc(50% - 9px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .story-card:is(:hover, :focus-visible) :global(.story-arrow) {
+      transform: none;
+    }
+  }
+</style>

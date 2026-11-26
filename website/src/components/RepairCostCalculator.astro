@@ -301,6 +301,10 @@ const groups = [
       }
     });
     printButton.addEventListener('click', () => {
+      const active = inputs.filter((input) => !input.disabled);
+      const hasAmounts = active.some((input) => input.value || input.validity.badInput);
+      if (hasAmounts && !compareCosts()) return;
+
       for (const input of inputs) {
         const row = calculator.querySelector<HTMLElement>(
           `[data-cost-print-line="${input.dataset.cost}"]`,
@@ -313,7 +317,6 @@ const groups = [
             ? currency.format(input.valueAsNumber)
             : '';
       }
-      if (inputs.every((input) => input.validity.valid)) compareCosts();
       document.documentElement.setAttribute('data-print-repair-cost', '');
       window.print();
     });
@@ -449,9 +452,14 @@ const groups = [
     background: var(--paper);
   }
 
-  .cost-input:focus-within {
-    outline: 2px solid var(--ink);
+  .cost-input {
+    outline: 2px solid transparent;
     outline-offset: 2px;
+    transition: outline-color var(--link-motion);
+  }
+
+  .cost-input:focus-within {
+    outline-color: var(--accent-strong);
   }
 
   .cost-input input {

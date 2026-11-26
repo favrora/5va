@@ -1,0 +1,158 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CTA from './CTA.astro';
+import Icon from './Icon.astro';
+import JournalCard from './JournalCard.astro';
+import JournalPagination from './JournalPagination.astro';
+import JournalTopics from './JournalTopics.astro';
+import { journalRoot, type JournalPage, type JournalTopic } from '../data/journal-archive';
+import { services } from '../data/content';
+
+interface Props {
+  page: JournalPage;
+  topic?: JournalTopic;
+}
+const { page, topic } = Astro.props;
+const isHome = page.path === journalRoot;
+const isFirstPage = page.current === 1;
+const title = topic?.title ?? 'Appliance troubleshooting and repair guides';
+const pageLabel = `Page ${page.current}`;
+const heading = isFirstPage ? title : `${title}, page ${page.current}`;
+const last = page.first + page.articles.length - 1;
+const introduction =
+  topic?.lead ??
+  'Find the guide for your symptom or error code. Learn what to check safely and when to arrange an in-home repair.';
+const description = isFirstPage
+  ? introduction
+  : `Browse guides ${page.first}–${last} in the 5VA library of ${title.toLowerCase()}.`;
+const service = services.find(({ slug }) => slug === topic?.service);
+const site = Astro.site;
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Blog', path: journalRoot },
+  ...(topic ? [{ name: topic.label, path: topic.path }] : []),
+  ...(!isFirstPage ? [{ name: pageLabel, path: page.path }] : []),
+];
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': new URL(`${page.path}#guides`, site).href,
+    name: heading,
+    numberOfItems: page.articles.length,
+    itemListElement: page.articles.map((article, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: article.title,
+      url: new URL(`/blog/${article.slug}/`, site).href,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map(({ name, path }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name,
+      item: new URL(path, site).href,
+    })),
+  },
+];
+---
+
+<Layout title={`${heading} | 5VA`} description={description} schema={schema}>
+  <section class="page-hero journal-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        {breadcrumbs.map(({ name, path }, index) => (
+          <>
+            {index > 0 && <span aria-hidden="true">/</span>}
+            {index === breadcrumbs.length - 1 ? (
+              <span aria-current="page">{name}</span>
+            ) : (
+              <a href={path}>{name}</a>
+            )}
+          </>
+        ))}
+      </nav>
+      <h1>{heading}</h1>
+      {isFirstPage && <p class="lead">{introduction}</p>}
+      {service && (
+        <a class="text-link journal-service" href={`/services/${service.slug}/`}>
+          {service.title} <Icon name="arrow" size={17} />
+        </a>
+      )}
+    </div>
+  </section>
+  {isHome && <JournalTopics />}
+  <section
+    class="section journal-archive"
+    id="guides"
+    aria-labelledby={isHome ? 'archive-title' : undefined}
+  >
+    <div class="container">
+      <div class="archive-heading">
+        {isHome && <h2 id="archive-title">Latest repair guides</h2>}
+        <p>
+          Showing {page.first}–{last} of {page.collectionSize} guides
+        </p>
+      </div>
+      <div class="journal-grid story-grid" id="journal-grid">
+        {page.articles.map((article) => (
+          <JournalCard article={article} heading={isHome ? 'h3' : 'h2'} />
+        ))}
+      </div>
+      <JournalPagination {page} />
+    </div>
+  </section>
+  <CTA />
+</Layout>
+
+<style>
+  .journal-hero {
+    padding-block-end: clamp(1.75rem, 4vw, 3.5rem);
+  }
+
+  .journal-hero h1 {
+    max-width: 18ch;
+    margin-block-end: 0;
+  }
+
+  .journal-hero .lead {
+    margin-block-start: 1rem;
+    max-width: 58ch;
+  }
+
+  .journal-service {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block-start: 1rem;
+    min-height: 2.75rem;
+  }
+
+  .journal-archive {
+    padding-block-start: clamp(1.75rem, 4vw, 3.5rem);
+  }
+
+  .archive-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
+    margin-block-end: 1.25rem;
+  }
+
+  .archive-heading h2 {
+    margin: 0;
+    font-size: clamp(1.625rem, 3vw, 2.375rem);
+  }
+
+  .archive-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

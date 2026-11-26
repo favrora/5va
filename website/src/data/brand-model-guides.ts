@@ -102,7 +102,7 @@ export const brandModelGuides = [
         heading: 'What to tell a residential dryer repair provider',
         paragraphs: [
           'A useful text gives the model number, fuel or dryer type if known, the cycle settings, and the exact display code. Add one sentence about the outcome. For example, “The dryer has worked for two years. On the same heated cycle, the drum turns but the towels are still cool at the end.” If the appliance is new, report the install date and first successful load, if there was one. Have the purchase information available if manufacturer warranty coverage may apply.',
-          '5VA Appliance Repair serves homes in Philadelphia ZIPs 19115 and 19116, throughout Montgomery County, PA, and in other listed PA and NJ ZIP codes. Call or text the model and ZIP to confirm the appliance and location. If the dryer is stacked or inside a closet, mention that access before arranging a visit.',
+          'For an in-home assessment, add your ZIP code. Note whether the dryer is stacked, under a counter, or in a tight closet, and leave it in place for the visit.',
         ],
         links: [
           { label: 'In-home dryer repair', href: '/services/dryer-repair/' },
@@ -112,8 +112,8 @@ export const brandModelGuides = [
     ],
     faqs: [
       {
-        q: 'Why is my Samsung dryer cold for the first part of a cycle?',
-        a: 'On some models, Eco Dry delays heat early in the cycle. Check whether the option is active and whether the load warms later on an appropriate heated cycle.',
+        q: 'Should I include a dryer error code if the display is clear now?',
+        a: 'Yes. Keep a photo or write down the exact characters and whether they appeared before or after the heat stopped. The code history is still useful even when the current display looks normal.',
       },
       {
         q: 'Can the Samsung dryer spin normally and still have no heat?',
@@ -220,7 +220,7 @@ export const brandModelGuides = [
         heading: 'Get help with a Whirlpool ice maker',
         paragraphs: [
           'When you call or text, give the model, whether ice production or delivery stopped, the last known fresh batch, the current freezer temperature if available, and any filter or installation changes. A report such as “The door still dispenses water, but the bin has stayed empty since the freezer reached temperature” gives a technician a starting point. It also identifies which parts of the refrigerator have been observed working.',
-          '5VA Appliance Repair assesses residential refrigerator ice makers at homes in Philadelphia ZIPs 19115 and 19116, throughout Montgomery County, PA, and in the other listed PA and NJ ZIP codes. Call or text the model to confirm whether 5VA can assess it and whether your address is covered.',
+          'For an in-home assessment, specify which ice compartment stopped working if your model has more than one. An accessible photo of the bin can help when it contains some ice but its level has stopped rising.',
         ],
         links: [
           { label: 'In-home ice maker repair', href: '/services/ice-maker-repair/' },
@@ -230,8 +230,8 @@ export const brandModelGuides = [
     ],
     faqs: [
       {
-        q: 'Why is my Whirlpool ice maker not working when water still dispenses?',
-        a: 'The door and ice maker perform different functions. First check whether the ice maker is on, the freezer is maintaining temperature, and fresh ice is still appearing in the bin.',
+        q: 'Should I empty the ice bin to see if production returns?',
+        a: 'You can note the current ice level and when you last saw fresh cubes. If your model’s instructions permit normal bin removal, note what was in the bin before emptying it. Leave a stuck bin in place.',
       },
       {
         q: 'How long should a new Whirlpool refrigerator take to make ice?',
@@ -342,7 +342,7 @@ export const brandModelGuides = [
         heading: 'Describe the problem when you arrange service',
         paragraphs: [
           'Give the model number, first time you noticed the change, each compartment reading with its time, and the exact display text. For example, “The freezer measures 2°F and the fresh-food shelf measures 49°F. The screen showed 22C before I adjusted anything.” A description of that kind is easier to act on than “The panel says it is cold but food is warm.”',
-          '5VA Appliance Repair assesses residential refrigerators at homes in Philadelphia ZIPs 19115 and 19116, throughout Montgomery County, PA, and in other listed PA and NJ ZIP codes. Call or text your model and ZIP to confirm coverage and suitability. Mention a built-in installation or a cooling unit that is difficult to reach.',
+          'For an in-home assessment, include your ZIP code and say whether the refrigerator is built in. Keep the time of the first warm reading separate from the time you discovered the issue. That gives the technician a clearer history.',
         ],
         links: [
           { label: 'In-home refrigerator repair', href: '/services/refrigerator-repair/' },
@@ -356,8 +356,8 @@ export const brandModelGuides = [
     ],
     faqs: [
       {
-        q: 'What does OF OF mean on my Samsung refrigerator?',
-        a: 'Samsung documents certain OF displays as Cooling Off mode. Check the manual for your exact model and use its panel instructions if it confirms that mode.',
+        q: 'Can I rely on the panel temperature after a power interruption?',
+        a: 'Use a separate appliance thermometer and note the time. The display may show a set temperature or a power recovery message while the two compartments are still warming or cooling.',
       },
       {
         q: 'What if the Samsung freezer is cold and only the fridge is warm?',
@@ -476,7 +476,7 @@ export const brandModelGuides = [
         heading: 'Bring the temperature map to a repair visit',
         paragraphs: [
           'Give the model number, locations of affected food, temperature readings, and last setting change. For example, “The milk froze at the back, but the middle shelf stayed at 37°F. It happened again after I moved another carton away from the vent.” If a drawer is the only section involved, include its selected mode. The location history helps decide what to inspect and whether the symptom spans more than one compartment.',
-          '5VA Appliance Repair assesses residential refrigerators in Philadelphia ZIPs 19115 and 19116, throughout Montgomery County, PA, and in other listed PA and NJ ZIP codes. Call or text your model and ZIP code to confirm coverage and appliance suitability for an in-home visit.',
+          'Keep your readings next to the selected setting. An unchanged setting followed by new freezing across several shelves is useful history, especially if the door, shelves and usual groceries have stayed the same.',
         ],
         links: [
           {
@@ -606,7 +606,7 @@ export const brandModelGuides = [
         heading: 'Send the model and one useful timeline',
         paragraphs: [
           'Before calling, capture the exact model, cycle name, the first status light or code, and the last recognizable part of startup. Report recent plumbing work and whether water showed up under the machine. For example, “Normal accepted Start and drained briefly. It then went quiet and displayed an error. The kitchen supply was shut off earlier this week.” That helps separate a setup issue, a start problem, and an appliance fault.',
-          '5VA Appliance Repair provides residential in-home service in Philadelphia ZIPs 19115 and 19116, throughout Montgomery County, PA, and in the other listed PA and NJ ZIP codes. Call or text to confirm your model and address, and mention if the unit is newly installed or hard to access.',
+          'For a repair visit, mention when your dishwasher last completed a load. If it has never filled since installation, have the installer’s paperwork handy. The first visit may need to address the supply or installation.',
         ],
         links: [
           { label: 'In-home dishwasher repair', href: '/services/dishwasher-repair/' },

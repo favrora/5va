@@ -1,0 +1,18 @@
+---
+import JournalArchive from '../../../components/JournalArchive.astro';
+import { journalPages, type JournalPage } from '../../../data/journal-archive';
+
+export function getStaticPaths() {
+  return journalPages.slice(1).map((page) => ({
+    params: { page: String(page.current) },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: JournalPage;
+}
+const { page } = Astro.props;
+---
+
+<JournalArchive {page} />

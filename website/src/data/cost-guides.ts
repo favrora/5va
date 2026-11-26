@@ -107,15 +107,14 @@ export const costGuides: Guide[] = [
       {
         heading: 'Protect food while you decide',
         paragraphs: [
-          'The FDA recommends keeping a refrigerator at 40°F or below and a freezer at 0°F. Use an appliance thermometer when available; the light coming on is not evidence that food is being kept cold. Minimize unnecessary door opening and move perishables to reliable cold storage when cooling has failed.',
+          'The FDA recommends keeping a refrigerator at 40°F or below and a freezer at 0°F or below. Use an appliance thermometer when available; the light coming on is not evidence that food is being kept cold. Minimize unnecessary door opening and move perishables to reliable cold storage when cooling has failed.',
           'Food safety depends on the food, temperature and time involved. Consult the FDA’s specific guidance rather than tasting food or waiting for a repair appointment to decide whether it is safe. Tell the service provider when cooling changed, but treat immediate food-storage decisions separately from the repair estimate.',
         ],
       },
       {
         heading: 'Arrange a refrigerator assessment in the Philadelphia area',
         paragraphs: [
-          'Call or text +1 (267) 704-8588 every day, 7am–8pm, with the symptom, accessible model information and ZIP code. 5VA provides at-home residential appliance repair in Philadelphia ZIPs 19115 and 19116, all Montgomery County, PA, and the other specifically listed Pennsylvania and New Jersey ZIPs. Confirm your address and appointment before planning around a visit.',
-          'We repair household appliances; we do not sell refrigerators or retail parts, repair commercial equipment or accept customer drop-offs. The initial call is free with no obligation to book. The repair price is determined after an on-site inspection, so the conversation can start with your actual refrigerator rather than a promise based on a national average.',
+          'Tell 5VA the model, ZIP code and which compartment warmed first. If you have an earlier estimate, include the proposed work and ask whether a fresh assessment is needed before comparing prices.',
         ],
         links: [
           { label: 'See residential refrigerator repair', href: '/services/refrigerator-repair/' },
@@ -135,10 +134,6 @@ export const costGuides: Guide[] = [
       {
         q: 'Can I compare a part price with the whole repair bill?',
         a: 'A part-only price excludes some or all of diagnosis, supply, fitting and checks. Compare the complete approved work with another complete option.',
-      },
-      {
-        q: 'Can you give a fixed refrigerator repair price before visiting?',
-        a: '5VA determines the repair price after an on-site inspection. Share the model, symptom and ZIP code to discuss an appropriate visit.',
       },
     ],
     sources: [
@@ -315,8 +310,7 @@ export const costGuides: Guide[] = [
       {
         heading: 'Request an at-home washer assessment',
         paragraphs: [
-          'Contact 5VA at +1 (267) 704-8588 by call or SMS every day, 7am–8pm. Share the model, symptom, installation and ZIP code. Home visits cover Philadelphia 19115 and 19116, all Montgomery County, PA, and the listed nearby Pennsylvania and New Jersey ZIPs. Confirm coverage and the appointment before making arrangements.',
-          'The initial conversation is free with no obligation to book; visit and repair charges are separate, and the repair price follows an on-site inspection. Residential household machines only: no commercial laundry equipment, appliance sales, retail parts sales or drop-off service.',
+          'Tell 5VA the ZIP code, washer model and whether the installation is stacked or in a tight closet. If you have a proposal already, compare its diagnosis, access costs and test after repair with what the next provider is offering.',
         ],
         links: [
           { label: 'See household washing machine repair', href: '/services/washer-repair/' },
@@ -337,10 +331,6 @@ export const costGuides: Guide[] = [
         q: 'Why is a stacked washer repair different?',
         a: 'Access and safe handling need planning. Share the model and installation; do not unstack the appliances before the visit.',
       },
-      {
-        q: 'Are these published prices what 5VA charges?',
-        a: 'No. They are attributed national planning figures. 5VA determines the repair price after an on-site inspection, with the initial call free.',
-      },
     ],
     sources: [
       {
@@ -352,8 +342,8 @@ export const costGuides: Guide[] = [
         url: 'https://www.angi.com/articles/how-much-washing-machine-repair-costs.htm',
       },
       {
-        title: 'Whirlpool: front-load washer spin concerns',
-        url: 'https://producthelp.whirlpool.com/Laundry/Washers/Front_Load_Washers/Cycle_Concerns/Not_Turning%2C_Tumbling%2C_or_Spinning/Not_Spinning_-_Front_Load_Washer',
+        title: 'Whirlpool: washer not draining or spinning',
+        url: 'https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Product_Assistance/Washer_Not_Draining_or_Spinning%253F_Troubleshooting_Guide',
       },
     ],
   },
@@ -508,9 +498,7 @@ export const costGuides: Guide[] = [
       {
         heading: 'Prepare a useful residential dryer service request',
         paragraphs: [
-          'Keep the model number, symptom, last normal use, error message and installation details together. If the dryer stops at a particular stage, describe the stage rather than running another cycle to time it. Photograph accessible controls only from a safe position. This helps the conversation focus on the actual complaint.',
-          'Call or SMS +1 (267) 704-8588 every day, 7am–8pm. 5VA makes home visits in Philadelphia ZIPs 19115 and 19116, all Montgomery County, PA, and the other listed PA and NJ ZIPs. Confirm your address, appliance and appointment before making plans. The initial call is free with no obligation; the inspection and repair are charged separately, and price follows the on-site assessment.',
-          'Service is for household residential appliances only. We do not repair commercial laundry equipment, sell appliances or retail parts, or accept customer drop-offs. If your issue concerns a laundromat or another commercial installation, this is not the appropriate service request.',
+          'Send the model, dryer type, symptom and ZIP code. If the drum stops at a particular stage, describe what already happened instead of running another load to time it. Mention any earlier quote for the belt, heat or vent separately.',
         ],
         links: [
           { label: 'See at-home dryer repair', href: '/services/dryer-repair/' },
@@ -530,10 +518,6 @@ export const costGuides: Guide[] = [
       {
         q: 'Should I replace both my washer and dryer?',
         a: 'One failed appliance does not automatically require replacing both. Check the condition of each and any stacking or installation compatibility requirements.',
-      },
-      {
-        q: 'Can 5VA give the repair price from the symptom alone?',
-        a: 'The repair price is determined after an on-site inspection. Call or text the model, symptom and ZIP code to discuss service.',
       },
     ],
     sources: [
@@ -676,8 +660,7 @@ export const costGuides: Guide[] = [
       {
         heading: 'Arrange household dishwasher repair near Philadelphia',
         paragraphs: [
-          'Call or text +1 (267) 704-8588 every day, 7am–8pm, with the model, symptom and ZIP code. Include whether it is a built-in unit and any known access issue. The initial conversation is free with no obligation to book. Visit, diagnosis and repair charges are separate; the repair price follows an on-site inspection.',
-          '5VA visits homes in Philadelphia ZIPs 19115 and 19116, all Montgomery County, PA, and the other specifically listed Pennsylvania and New Jersey ZIPs. Check the exact coverage and appointment before making arrangements. There is no customer drop-off address. Commercial kitchen equipment, appliance sales and retail parts sales are outside this service.',
+          'Tell 5VA the model, symptom and ZIP code. If the dishwasher has a custom cabinet panel or sits behind a new floor edge, mention it. Confirm what the proposed price includes before securing an appointment or approving any work.',
         ],
         links: [
           { label: 'See residential dishwasher repair', href: '/services/dishwasher-repair/' },
@@ -697,10 +680,6 @@ export const costGuides: Guide[] = [
       {
         q: 'Is dishwasher replacement cheaper than repair?',
         a: 'Compare the assessed repair with a suitable replacement including installation, delivery and removal, then consider the existing dishwasher’s condition and history.',
-      },
-      {
-        q: 'Do national cost ranges include my exact model?',
-        a: 'They are broad estimates, not confirmation of your model, fault or local scope. 5VA’s repair price is established after an on-site inspection.',
       },
       {
         q: 'Should I pull the dishwasher out before the visit?',
@@ -727,7 +706,7 @@ export const costGuides: Guide[] = [
     primaryKeyword: 'refrigerator compressor replacement cost',
     relatedServices: ['refrigerator-repair', 'freezer-repair'],
     publishedOn: '2026-10-31',
-    updatedOn: '2026-11-11',
+    updatedOn: '2026-11-26',
     takeaway:
       'A warm refrigerator or a clicking sound does not prove the compressor has failed. Confirm the diagnosis before comparing a complete sealed-system repair with replacement. A compressor part price alone is not the installed repair cost.',
     sections: [
@@ -840,8 +819,7 @@ export const costGuides: Guide[] = [
       {
         heading: 'Discuss the refrigerator and service location with 5VA',
         paragraphs: [
-          'Call or text +1 (267) 704-8588 every day, 7am–8pm. Share the symptom, model, any existing diagnosis and ZIP code. The initial conversation is free with no obligation. Confirm appliance and job suitability before booking; 5VA’s repair price follows an on-site inspection, with visit and repair charges separate from the free call.',
-          'Home visits cover Philadelphia 19115 and 19116, all Montgomery County, PA, and the other listed Pennsylvania and New Jersey ZIPs. There is no customer drop-off location. We service residential household appliances, not commercial equipment, and do not sell refrigerators, compressors or other retail parts.',
+          'Send the model, ZIP code and any written diagnosis. Ask whether the proposed work includes the checks needed to verify that the refrigerator is cooling again. If you have an active manufacturer claim, confirm its next step before authorizing paid work.',
         ],
         links: [
           {
@@ -864,10 +842,6 @@ export const costGuides: Guide[] = [
       {
         q: 'Does a compressor warranty cover labor?',
         a: 'Read the exact model’s coverage and ask the issuer. Component, labor and diagnostic coverage can differ, and authorization requirements may apply.',
-      },
-      {
-        q: 'Can 5VA accept every compressor replacement?',
-        a: 'Discuss the exact model, installation and existing diagnosis before booking. This guide does not guarantee suitability or a fixed repair price for every sealed-system job.',
       },
     ],
     sources: [
