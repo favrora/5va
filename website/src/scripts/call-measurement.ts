@@ -15,6 +15,7 @@ const deniedConsent = {
   ad_personalization: 'denied',
   analytics_storage: 'denied',
 };
+const analyticsServiceRegions = ['US-PA', 'US-NJ'];
 
 type Choice = 'allowed' | 'denied';
 type Preference = Choice | 'limited' | 'blocked';
@@ -223,6 +224,14 @@ export function initCallMeasurement({
       };
     target.gtag = gtag;
     gtag('consent', 'default', deniedConsent);
+    if (!allowed) {
+      // Google resolves the region. Advertising storage still requires a separate opt-in.
+      gtag('consent', 'default', {
+        ...deniedConsent,
+        analytics_storage: 'granted',
+        region: analyticsServiceRegions,
+      });
+    }
     gtag('set', 'allow_ad_personalization_signals', false);
     gtag('set', 'allow_google_signals', false);
     const pageContext = {
@@ -262,7 +271,7 @@ export function initCallMeasurement({
         'Website measurement is turned off in this browser. Calls and texts still work.';
     } else {
       message!.textContent = allowed
-        ? 'Google Analytics and ad-call measurement are enabled for this browser. You can turn them off; calls and texts will keep working.'
+        ? 'Analytics cookies and optional ad-call measurement are enabled for this browser. You can turn measurement off. Calls and texts will keep working.'
         : initialMessage;
     }
     allow!.disabled = browserBlocked;

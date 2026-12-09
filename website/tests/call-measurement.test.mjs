@@ -19,6 +19,14 @@ const DENIED_CONSENT = {
   ad_personalization: 'denied',
   analytics_storage: 'denied',
 };
+const ANALYTICS_DEFAULTS = [
+  ['consent', 'default', DENIED_CONSENT],
+  [
+    'consent',
+    'default',
+    { ...DENIED_CONSENT, analytics_storage: 'granted', region: ['US-PA', 'US-NJ'] },
+  ],
+];
 const saved = (choice, savedAt = NOW, version = 2, scope = CONSENT_SCOPE) =>
   JSON.stringify({ version, scope, choice, savedAt });
 
@@ -240,7 +248,7 @@ function fixture({
   };
 }
 
-test('new visits load limited Analytics once on both properties without a prompt or Ads', () => {
+test('new visits load both Analytics destinations without a prompt or Ads', () => {
   for (const search of [
     '',
     '?utm_source=google',
@@ -257,7 +265,12 @@ test('new visits load limited Analytics once on both properties without a prompt
       f.scripts.map(({ src, async }) => [src, async]),
       [[`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}`, true]],
     );
-    assert.deepEqual(f.googleConsent(), [['consent', 'default', DENIED_CONSENT]]);
+    assert.deepEqual(f.googleConsent(), ANALYTICS_DEFAULTS);
+    assert.ok(
+      f.commands().findIndex(([kind]) => kind === 'config') >
+        f.commands().findLastIndex(([kind]) => kind === 'consent'),
+      'both regional and global defaults must precede Analytics configuration',
+    );
     assert.deepEqual(f.analyticsDestinations(), [ANALYTICS_ID, ADDITIONAL_ANALYTICS_ID]);
     assert.equal(f.analyticsConfig().send_page_view, true);
     assert.equal(f.analyticsConfig(ADDITIONAL_ANALYTICS_ID).send_page_view, true);
@@ -302,7 +315,7 @@ test('manual opt-in adds Ads and grants storage without reconfiguring Analytics 
   });
   assert.doesNotMatch(JSON.stringify([...f.storage]), /never-store-this-click-id|gclid/);
   assert.deepEqual(f.googleConsent(), [
-    ['consent', 'default', DENIED_CONSENT],
+    ...ANALYTICS_DEFAULTS,
     [
       'consent',
       'update',
@@ -327,9 +340,9 @@ test('manual opt-in adds Ads and grants storage without reconfiguring Analytics 
   assert.equal(f.adsDestinations().length, 2);
 });
 
-test('a legacy call-only opt-in cannot grant storage or Ads, and a legacy refusal stays off', () => {
+test('a legacy call-only opt-in cannot extend regional defaults or enable Ads, and a legacy refusal stays off', () => {
   const accepted = fixture({ legacyStored: saved('allowed', NOW, 1) });
-  assert.deepEqual(accepted.googleConsent(), [['consent', 'default', DENIED_CONSENT]]);
+  assert.deepEqual(accepted.googleConsent(), ANALYTICS_DEFAULTS);
   assert.deepEqual(accepted.adsDestinations(), []);
   assert.equal(accepted.storage.has(CONSENT_KEY), false);
   const declined = fixture({ legacyStored: saved('denied', NOW, 1) });
@@ -549,7 +562,7 @@ test('denied, ambiguous or inaccessible preferences fail closed', () => {
   assert.equal(accepted.card.hidden, true);
   const expired = fixture({ stored: saved('allowed', NOW - CONSENT_MAX_AGE) });
   assert.equal(expired.scripts.length, 1, 'expired acceptance downgrades to limited Analytics');
-  assert.deepEqual(expired.googleConsent(), [['consent', 'default', DENIED_CONSENT]]);
+  assert.deepEqual(expired.googleConsent(), ANALYTICS_DEFAULTS);
   assert.deepEqual(expired.adsDestinations(), []);
 
   const blocked = fixture({ search: '?gclid=example', blockedStorage: true });
@@ -679,7 +692,7 @@ test('withdrawal or invalidation in another tab stops measurement; a storage eve
   organic.storage.set(CONSENT_KEY, saved('allowed'));
   organic.browser.fire('storage', { key: CONSENT_KEY });
   assert.equal(organic.scripts.length, 1);
-  assert.deepEqual(organic.googleConsent(), [['consent', 'default', DENIED_CONSENT]]);
+  assert.deepEqual(organic.googleConsent(), ANALYTICS_DEFAULTS);
   assert.deepEqual(organic.adsDestinations(), []);
   const optedOut = fixture({ stored: saved('denied') });
   optedOut.storage.set(CONSENT_KEY, saved('allowed'));
