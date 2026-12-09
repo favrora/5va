@@ -1,14 +1,15 @@
 const TAG_ID = 'AW-18107060066';
 const CONVERSION = `${TAG_ID}/gh8dCJiDvKgdEOKej7pD`;
-export const ANALYTICS_ID = 'G-Y98Z0R2BVN';
-export const ADDITIONAL_ANALYTICS_ID = 'G-0XMKHF6CBH';
+export const ANALYTICS_CONTAINER_ID = 'GTM-PRJL6C36';
+export const PRIMARY_ANALYTICS_ID = 'G-0XMKHF6CBH';
+export const SECONDARY_ANALYTICS_ID = 'G-Y98Z0R2BVN';
 const NUMBER = '+1 (267) 704-8588';
 const PHONE_HREF = 'tel:+12677048588';
 export const CONSENT_KEY = '5va-measurement-v2';
 export const CONSENT_SCOPE = 'analytics-and-ad-calls';
 export const CONSENT_MAX_AGE = 180 * 24 * 60 * 60 * 1000;
 const LEGACY_CONSENT_KEY = '5va-call-measurement-v1';
-const destinations = [ANALYTICS_ID, ADDITIONAL_ANALYTICS_ID] as const;
+const destinations = [PRIMARY_ANALYTICS_ID, SECONDARY_ANALYTICS_ID] as const;
 const deniedConsent = {
   ad_storage: 'denied',
   ad_user_data: 'denied',
@@ -16,6 +17,22 @@ const deniedConsent = {
   analytics_storage: 'denied',
 };
 const analyticsServiceRegions = ['US-PA', 'US-NJ'];
+// This container has legacy contact tags and automatic user data collection. Keep
+// contact events under the site's control and restrict it to Google measurement.
+const disallowedTags = [
+  'gaawe',
+  'ogt_1p_data_v2',
+  'ccd_add_1p_data',
+  'ogt_event_create',
+  'ccd_em_site_search',
+  'ccd_em_form',
+  'customScripts',
+  'customPixels',
+  'nonGoogleScripts',
+  'nonGooglePixels',
+  'nonGoogleIframes',
+  'sandboxedScripts',
+];
 
 type Choice = 'allowed' | 'denied';
 type Preference = Choice | 'limited' | 'blocked';
@@ -217,6 +234,7 @@ export function initCallMeasurement({
     const target = browser as TagWindow;
     for (const destination of destinations) target[`ga-disable-${destination}`] = false;
     const layer = (target.dataLayer = target.dataLayer || []);
+    layer.push({ 'gtm.blocklist': disallowedTags });
     const gtag =
       target.gtag ||
       function (..._parameters: unknown[]) {
@@ -240,19 +258,23 @@ export function initCallMeasurement({
       page_referrer: referrerOrigin(),
     };
     gtag('set', pageContext);
-    gtag('js', new Date(now()));
     if (allowed) enableAdCalls();
-    for (const destination of destinations) {
-      gtag('config', destination, {
-        send_page_view: true,
-        ...pageContext,
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false,
-      });
-    }
+    gtag('config', SECONDARY_ANALYTICS_ID, {
+      send_page_view: true,
+      ...pageContext,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+    // The container registers the primary destination at Initialization. Its
+    // repeat registration on Page View would send a second page_view.
+    layer.push({
+      'gtm.start': now(),
+      event: 'gtm.js',
+      'gtm.blocklist': [...disallowedTags, 'dest_ga'],
+    });
     tag = page.createElement('script');
     tag.async = true;
-    tag.src = `https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}`;
+    tag.src = `https://www.googletagmanager.com/gtm.js?id=${ANALYTICS_CONTAINER_ID}`;
     tag.onerror = restoreNumber;
     page.head.appendChild(tag);
   }
@@ -325,7 +347,7 @@ export function initCallMeasurement({
     closeCard();
     if (loaded) {
       const target = browser as TagWindow;
-      if (target[`ga-disable-${ANALYTICS_ID}`]) {
+      if (target[`ga-disable-${PRIMARY_ANALYTICS_ID}`]) {
         if (readChoice() === 'allowed') browser.location.reload();
         else allowed = false;
       } else {
@@ -346,7 +368,7 @@ export function initCallMeasurement({
     opener.addEventListener('click', () => showCard(opener));
   }
   function checkPreference() {
-    if (!loaded || (browser as TagWindow)[`ga-disable-${ANALYTICS_ID}`]) return;
+    if (!loaded || (browser as TagWindow)[`ga-disable-${PRIMARY_ANALYTICS_ID}`]) return;
     const preference = readChoice();
     if (
       preference === 'denied' ||
@@ -364,7 +386,7 @@ export function initCallMeasurement({
   browser.addEventListener('pageshow', checkPreference);
   browser.addEventListener('5va:conversion', (event) => {
     const target = browser as TagWindow;
-    if (!loaded || target[`ga-disable-${ANALYTICS_ID}`] || browserOptOut()) return;
+    if (!loaded || target[`ga-disable-${PRIMARY_ANALYTICS_ID}`] || browserOptOut()) return;
     const detail = (event as CustomEvent<unknown>).detail;
     if (!detail || typeof detail !== 'object') return;
     const { event: name, placement } = detail as Record<string, unknown>;
@@ -381,12 +403,12 @@ export function initCallMeasurement({
       placement: safePlacement,
       contact_method: name === 'phone_click' ? 'phone' : 'sms',
     };
-    target.gtag?.('event', name, { send_to: ANALYTICS_ID, ...parameters });
-    // Preserve the second property's existing event names without its old page-load trigger.
+    // Preserve the primary property's established conversion names.
     target.gtag?.('event', name === 'phone_click' ? 'click_phone' : 'text_us', {
-      send_to: ADDITIONAL_ANALYTICS_ID,
+      send_to: PRIMARY_ANALYTICS_ID,
       ...parameters,
     });
+    target.gtag?.('event', name, { send_to: SECONDARY_ANALYTICS_ID, ...parameters });
   });
   const choice = readChoice();
   allowed = choice === 'allowed';

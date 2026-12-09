@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
   initCallMeasurement,
-  ANALYTICS_ID,
-  ADDITIONAL_ANALYTICS_ID,
+  ANALYTICS_CONTAINER_ID,
+  PRIMARY_ANALYTICS_ID,
+  SECONDARY_ANALYTICS_ID,
   CONSENT_KEY,
   CONSENT_SCOPE,
   CONSENT_MAX_AGE,
@@ -222,14 +223,15 @@ function fixture({
       commands()
         .filter(
           ([kind, destination]) =>
-            kind === 'config' && [ANALYTICS_ID, ADDITIONAL_ANALYTICS_ID].includes(destination),
+            kind === 'config' &&
+            [PRIMARY_ANALYTICS_ID, SECONDARY_ANALYTICS_ID].includes(destination),
         )
         .map(([, destination]) => destination),
     adsDestinations: () =>
       commands()
         .filter(([kind, destination]) => kind === 'config' && destination.startsWith('AW-'))
         .map(([, destination]) => destination),
-    analyticsConfig: (id = ANALYTICS_ID) =>
+    analyticsConfig: (id = SECONDARY_ANALYTICS_ID) =>
       commands().find(([kind, destination]) => kind === 'config' && destination === id)?.[2],
     contact(detail) {
       browser.fire('5va:conversion', { detail });
@@ -263,7 +265,7 @@ test('new visits load both Analytics destinations without a prompt or Ads', () =
     assert.equal(f.activeElement, undefined, 'a new visitor retains focus');
     assert.deepEqual(
       f.scripts.map(({ src, async }) => [src, async]),
-      [[`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}`, true]],
+      [[`https://www.googletagmanager.com/gtm.js?id=${ANALYTICS_CONTAINER_ID}`, true]],
     );
     assert.deepEqual(f.googleConsent(), ANALYTICS_DEFAULTS);
     assert.ok(
@@ -271,9 +273,21 @@ test('new visits load both Analytics destinations without a prompt or Ads', () =
         f.commands().findLastIndex(([kind]) => kind === 'consent'),
       'both regional and global defaults must precede Analytics configuration',
     );
-    assert.deepEqual(f.analyticsDestinations(), [ANALYTICS_ID, ADDITIONAL_ANALYTICS_ID]);
+    assert.deepEqual(f.analyticsDestinations(), [SECONDARY_ANALYTICS_ID]);
     assert.equal(f.analyticsConfig().send_page_view, true);
-    assert.equal(f.analyticsConfig(ADDITIONAL_ANALYTICS_ID).send_page_view, true);
+    assert.equal(
+      f.analyticsConfig(PRIMARY_ANALYTICS_ID),
+      undefined,
+      'the container configures the primary property',
+    );
+    const [initial, ...queue] = f.browser.dataLayer;
+    assert.ok(initial['gtm.blocklist'].includes('gaawe'));
+    assert.ok(!initial['gtm.blocklist'].includes('dest_ga'));
+    assert.deepEqual(queue.at(-1), {
+      'gtm.start': NOW,
+      event: 'gtm.js',
+      'gtm.blocklist': [...initial['gtm.blocklist'], 'dest_ga'],
+    });
     assert.deepEqual(f.adsDestinations(), []);
     assert.equal(f.storage.size, 0, 'do not save permission or ad click parameters');
     f.contact({ event: 'phone_click', placement: 'home-hero' });
@@ -301,9 +315,9 @@ test('manual opt-in adds Ads and grants storage without reconfiguring Analytics 
   f.allow.fire('click');
   assert.deepEqual(
     f.scripts.map(({ src, async }) => [src, async]),
-    [[`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}`, true]],
+    [[`https://www.googletagmanager.com/gtm.js?id=${ANALYTICS_CONTAINER_ID}`, true]],
   );
-  assert.deepEqual(f.analyticsConfig(ADDITIONAL_ANALYTICS_ID), f.analyticsConfig());
+
   assert.equal(f.analyticsConfig().send_page_view, true);
   assert.equal(f.card.hidden, true);
   assert.equal(f.activeElement, f.opener);
@@ -336,7 +350,7 @@ test('manual opt-in adds Ads and grants storage without reconfiguring Analytics 
   f.allow.fire('click');
   f.init();
   assert.equal(f.scripts.length, 1, 'duplicate interaction or initialization must not add scripts');
-  assert.deepEqual(f.analyticsDestinations(), [ANALYTICS_ID, ADDITIONAL_ANALYTICS_ID]);
+  assert.deepEqual(f.analyticsDestinations(), [SECONDARY_ANALYTICS_ID]);
   assert.equal(f.adsDestinations().length, 2);
 });
 
@@ -383,12 +397,12 @@ test('page measurement strips queries, fragments and referrer paths before confi
         'https://5varepair.com/services/washer-repair/',
       );
       assert.equal(f.analyticsConfig().page_referrer, expected);
-      assert.deepEqual(f.analyticsConfig(ADDITIONAL_ANALYTICS_ID), f.analyticsConfig());
+
       assert.doesNotMatch(JSON.stringify(f.browser.dataLayer), /private|password|customer|19115/);
       assert.deepEqual(
         f.analyticsDestinations(),
-        [ANALYTICS_ID, ADDITIONAL_ANALYTICS_ID],
-        'one page view configuration per Analytics property',
+        [SECONDARY_ANALYTICS_ID],
+        'only the secondary property is configured by the site',
       );
     }
   }
@@ -430,9 +444,14 @@ test('only optional Ads receives an eligible Google click identifier', () => {
     'https://5varepair.com/services/washer-repair/?gclid=QA-Click_123',
   );
   assert.equal(f.analyticsConfig().page_location, 'https://5varepair.com/services/washer-repair/');
-  assert.equal(
-    f.analyticsConfig(ADDITIONAL_ANALYTICS_ID).page_location,
-    'https://5varepair.com/services/washer-repair/',
+  assert.ok(
+    f
+      .commands()
+      .some(
+        ([command, context]) =>
+          command === 'set' &&
+          context?.page_location === 'https://5varepair.com/services/washer-repair/',
+      ),
   );
 });
 
@@ -471,12 +490,12 @@ test('call and SMS intent events reach both Analytics properties once per intera
         contact_method: event === 'phone_click' ? 'phone' : 'sms',
       };
       assert.deepEqual(f.events().slice(-2), [
-        ['event', event, { send_to: ANALYTICS_ID, ...parameters }],
         [
           'event',
           event === 'phone_click' ? 'click_phone' : 'text_us',
-          { send_to: ADDITIONAL_ANALYTICS_ID, ...parameters },
+          { send_to: PRIMARY_ANALYTICS_ID, ...parameters },
         ],
+        ['event', event, { send_to: SECONDARY_ANALYTICS_ID, ...parameters }],
       ]);
     }
   }
@@ -556,7 +575,7 @@ test('denied, ambiguous or inaccessible preferences fail closed', () => {
   }
   const accepted = fixture({ stored: saved('allowed', NOW - 1000) });
   assert.equal(accepted.scripts.length, 1, 'valid acceptance applies to subsequent pages');
-  assert.equal(accepted.analyticsDestinations().length, 2);
+  assert.deepEqual(accepted.analyticsDestinations(), [SECONDARY_ANALYTICS_ID]);
   assert.equal(accepted.adsDestinations().length, 2);
   assert.equal(accepted.googleConsent().at(-1)[2].analytics_storage, 'granted');
   assert.equal(accepted.card.hidden, true);
@@ -643,7 +662,7 @@ test('withdrawal restores direct calls, preserves SMS, clears only known first-p
   f.decline.fire('click');
   assert.equal(f.reloads, 1);
   assert.ok(f.scripts.every((script) => script.removed));
-  for (const id of [ANALYTICS_ID, ADDITIONAL_ANALYTICS_ID]) {
+  for (const id of [PRIMARY_ANALYTICS_ID, SECONDARY_ANALYTICS_ID]) {
     assert.equal(f.browser[`ga-disable-${id}`], true);
   }
   assert.equal(JSON.parse(f.storage.get(CONSENT_KEY)).choice, 'denied');
