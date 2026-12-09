@@ -56,3 +56,5 @@ for (const path of [
 for (const [path, date] of journalArchiveDates) {
   pageDates.set(path, date);
 }
+
+pageDates.set('/privacy/', '2026-12-09');
