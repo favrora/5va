@@ -382,109 +382,36 @@ interface Area {
   intro: string;
   localNote: string;
   zips: readonly string[];
-  includesMontgomeryCounty?: boolean;
 }
 
 export const areas: Area[] = [
   {
-    slug: 'philadelphia',
-    name: 'Philadelphia',
-    kind: 'City',
-    title: 'In-Home Appliance Repair in Philadelphia, PA',
-    description:
-      'Book an in-home appliance repair visit in Philadelphia ZIPs 19115 and 19116. 5VA repairs refrigerators, washers, dryers and other household appliances.',
-    coverage: 'Home visits in 19115 and 19116',
-    intro:
-      'Need a household appliance repaired at home in Philadelphia? 5VA serves ZIP codes 19115 and 19116. Choose your appliance below or call with the symptom to arrange a visit.',
-    localNote:
-      'When you call or text, tell us what stopped working and share the model if you can see it without moving the appliance. We confirm the appointment and discuss any visit fee before you book. After inspection you can review the proposed repair and price before deciding.',
-    zips: ['19115', '19116'],
-  },
-  {
-    slug: 'northeast-philadelphia',
-    name: 'Northeast Philadelphia',
-    kind: 'City',
-    title: 'Prepare for an Appliance Repair Visit in Northeast Philadelphia',
-    description:
-      'Plan appliance repair access in Northeast Philadelphia ZIPs 19115 and 19116. See what to tell 5VA about rentals, stairs, shared entrances or stacked laundry.',
-    coverage: 'Visit and building access in 19115 and 19116',
-    intro:
-      'A shared entrance, a rental approval or a tight laundry closet can affect an in-home repair visit. Use this guide to prepare access in Northeast Philadelphia ZIP codes 19115 and 19116.',
-    localNote:
-      'Tell us which entrance to use and who will be there to let us in. Leave the appliance installed and clear the route from the entrance to the appliance.',
-    zips: ['19115', '19116'],
-  },
-  {
     slug: 'montgomery-county',
-    name: 'Montgomery County',
+    name: 'Montgomery County, PA',
     kind: 'AdministrativeArea',
-    title: 'In-Home Appliance Repair in Montgomery County, PA',
+    title: 'Appliance Repair in Montgomery County, PA',
     description:
-      'In-home appliance repair throughout Montgomery County, PA, including Abington, Willow Grove addresses in the county and Bryn Athyn. Call or text 5VA.',
-    coverage: 'All addresses in Montgomery County, PA',
+      'Check ZIP coverage for in-home appliance repair in Montgomery County, PA. See visit details for Abington, Willow Grove and Huntingdon Valley.',
+    coverage: 'Selected ZIP codes only, including Abington and Willow Grove',
     intro:
-      'We come to homes throughout Montgomery County, Pennsylvania, for residential kitchen and laundry appliance repair. County addresses are covered even when their ZIP is not in our separate ZIP list.',
+      'Need a refrigerator, washer or dishwasher repaired at home? We serve selected ZIP codes in Montgomery County. Match the ZIP of the home to the list before you book.',
     localNote:
-      'If you know your town but not your ZIP, start there. Share the appliance and symptom, then confirm the service address and any access details when arranging the visit. For a stacked washer or a built-in dishwasher, mention the installation so we can discuss access before booking.',
-    includesMontgomeryCounty: true,
-    zips: [],
-  },
-  {
-    slug: 'levittown',
-    name: 'Levittown',
-    kind: 'City',
-    title: 'In-Home Appliance Repair in Levittown, PA',
-    description:
-      'Need appliance repair in Levittown, PA? 5VA visits homes in ZIPs 19054 and 19056 for refrigerator, washer, dryer, dishwasher and other household repairs.',
-    coverage: 'Home visits in 19054 and 19056',
-    intro:
-      '5VA provides appliance repair at home in Levittown, Pennsylvania, for service addresses in ZIP codes 19054 and 19056. Tell us which household appliance needs attention and what it is doing.',
-    localNote:
-      'Use the ZIP where the appliance is installed. If laundry is downstairs or the refrigerator sits in a tight cabinet opening, describe the access when you book. Leave the unit in place and share the model from a label you can reach.',
-    zips: ['19054', '19056'],
-  },
-  {
-    slug: 'feasterville-trevose',
-    name: 'Feasterville-Trevose',
-    kind: 'City',
-    title: 'In-Home Appliance Repair in Feasterville-Trevose, PA',
-    description:
-      'In-home appliance repair in Feasterville-Trevose ZIP 19053. Call or text 5VA for refrigerator, washer, dryer and kitchen appliance service.',
-    coverage: 'Home visits in 19053',
-    intro:
-      '5VA visits homes in Feasterville-Trevose ZIP code 19053 for household kitchen and laundry appliance repairs.',
-    localNote:
-      'Leave the appliance installed and share the model and symptom before booking. For a built-in dishwasher or a refrigerator with a water line, let us know about any tight clearances or access limitations.',
-    zips: ['19053'],
+      'A township can span several ZIP codes. If the town on your mail differs from the township where you live, give us the service ZIP and the appliance location when you call.',
+    zips: postalCodes,
   },
   {
     slug: 'pennsylvania',
-    name: 'Pennsylvania',
+    name: 'Pennsylvania home visits',
     kind: 'State',
-    title: 'Appliance Repair Coverage in Southeastern Pennsylvania',
+    title: 'Booking Appliance Repair in Southeastern PA',
     description:
-      'Check where 5VA offers in-home appliance repair in southeastern PA. Coverage includes all of Montgomery County and 24 listed Pennsylvania ZIP codes.',
-    coverage: 'Montgomery County and 24 listed Pennsylvania ZIPs',
+      'Plan an appliance repair visit in one of 5VA’s covered Pennsylvania ZIP codes. Check the address, building access and what to ask about diagnostic fees.',
+    coverage: 'Check the service address and prepare for an appointment',
     intro:
-      'We visit homes throughout Montgomery County and in 24 listed Pennsylvania ZIP codes, including 19115 and 19116 in Philadelphia.',
+      'We visit homes only in the listed Pennsylvania ZIP codes. For a rental or a second home, use the address where the appliance is installed, even if the billing address is different.',
     localNote:
-      'If the address is outside Montgomery County, check the service ZIP against the list below. Include the appliance model and symptom when calling or texting so we can confirm coverage, the appointment and any visit fee.',
-    includesMontgomeryCounty: true,
-    zips: postalCodes.PA,
-  },
-  {
-    slug: 'new-jersey',
-    name: 'New Jersey',
-    kind: 'State',
-    title: 'Appliance Repair in 11 New Jersey ZIP Codes',
-    description:
-      'Check the 11 New Jersey ZIP codes where 5VA offers in-home household appliance repair. Call or text with your ZIP and appliance problem to confirm a visit.',
-    coverage: '11 listed New Jersey ZIP codes',
-    intro:
-      'We provide residential kitchen and laundry appliance repair at home in the 11 New Jersey ZIP codes below.',
-    localNote:
-      'Check the ZIP on the service address, including the leading zero. Tell us the appliance model, symptom and any building-access restrictions so we can confirm a home visit.',
-    zips: postalCodes.NJ,
+      'Confirm who can approve the repair and meet the technician. Ask about any visit or diagnostic charge before booking. After inspection, review the proposed work and price before deciding.',
+    zips: postalCodes,
   },
 ];
 
@@ -496,7 +423,7 @@ export const articles = [
     description:
       'Refrigerator not cooling but the light works? Check safe food temperatures, compare both compartments, and see when to arrange home repair.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-11-22',
+    updatedOn: '2026-12-23',
     sections: [
       {
         heading: 'Protect the food before trying to diagnose the appliance',
@@ -584,7 +511,7 @@ export const articles = [
         heading: 'Plan an assessment and an informed repair decision',
         paragraphs: [
           'Have the accessible model, symptom timeline, ZIP code and installation overview ready. Mention built-in cabinetry, stairs or tight access. If the model label cannot be reached safely, say so. Confirm who can approve the visit and proposed work for a rental.',
-          'A useful first message is “Fresh-food section warm since last night, freezer items still firm, light on, no error, ZIP 19115.” If you have a thermometer reading, include it and the time you took it. 5VA comes to homes in covered Philadelphia ZIPs, throughout Montgomery County and in selected areas of Pennsylvania and New Jersey.',
+          'A useful first message is “Fresh-food section warm since last night, freezer items still firm, light on, no error, ZIP 19001.” If you have a thermometer reading, include it and the time you took it. 5VA comes to homes in the Pennsylvania ZIP codes listed in our service directory.',
           'Ask what the visit includes and which charges apply before booking. After inspection, compare the proposed repair with the cost of replacing and installing an appliance that fits. 5VA repairs household refrigerators at home. Use the coverage page to confirm your address before arranging a visit.',
         ],
         links: [
@@ -655,7 +582,7 @@ export const articles = [
     description:
       'Washer not draining? Find out what standing water, a drain error, wet clothes or a backed-up standpipe can tell you before arranging repair.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-11-26',
+    updatedOn: '2026-12-23',
     sections: [
       {
         heading: 'When a washing machine won’t drain or spin',
@@ -745,7 +672,7 @@ export const articles = [
         heading: 'Prepare for a household washer repair visit',
         paragraphs: [
           'Provide the model if safely accessible, symptom timeline, display photo and ZIP code. Mention stacked laundry, an upper floor, tight closet or retained water. For a rental, establish who can approve assessment and work. Leave the machine installed and clear loose belongings from the dry access route.',
-          'A useful description is “Front load, water still visible after rinse, OE on the display, humming for a short time, no water on the floor.” If the same thing happens intermittently, report which cycles or loads were affected. For a home visit in a covered Philadelphia ZIP, Montgomery County or another listed area, call or text 5VA with those details and confirm the visit terms before booking.',
+          'A useful description is “Front load, water still visible after rinse, OE on the display, humming for a short time, no water on the floor.” If the same thing happens intermittently, report which cycles or loads were affected. For a home visit in a listed Pennsylvania ZIP code, call or text 5VA with those details and confirm the visit terms before booking.',
           'After inspection, ask what part of the drain path the repair would address and what is included in the quote. If a building drain needs separate work, clarify that before comparing appliance repair estimates.',
         ],
         links: [

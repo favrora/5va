@@ -1,18 +1,23 @@
+import snapshot from './google-rating.json' with { type: 'json' };
+import { timeZone } from './calendar.ts';
+
 export const business = {
   name: '5VA Appliance Repair',
   phone: '+1 (267) 704-8588',
   phoneHref: 'tel:+12677048588',
   smsHref: 'sms:+12677048588',
   hours: '7 AM–8 PM every day',
-  timeZone: 'America/New_York',
-  region: 'Philadelphia · Pennsylvania & New Jersey',
+  timeZone,
+  region: 'Selected Pennsylvania ZIP codes near Philadelphia',
   mapsUrl: 'https://www.google.com/maps?cid=12282828888363558368',
-  // Source: Google Maps profile checked November 22, 2026; phone confirmed by owner.
+  // The public Google Maps profile is the source of the dated rating snapshot.
   mapsPlaceUrl:
     'https://www.google.com/maps/place/5VA+Appliance+Repair/data=!4m2!3m1!1s0x8d92ca89afeb83b5:0xaa755fcbf7d0e5e0',
-  rating: '5.0',
-  reviewCount: 48,
-  reviewedOn: 'November 22, 2026',
+  rating: snapshot.rating,
+  reviewCount: snapshot.reviewCount,
+  reviewedOn: new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(
+    new Date(snapshot.checkedOn),
+  ),
   // Service-area business: no public street address or home coordinates.
 };
 

@@ -2,7 +2,8 @@ import { readdir, readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { getReleaseSettings } from '../release-config.mjs';
 import { postalCodes } from '../src/data/territory.ts';
-import { business } from '../src/data/business.ts';
+import { copyrightYear } from '../src/data/calendar.ts';
+import { business, googleReviewSummary } from '../src/data/business.ts';
 import { services } from '../src/data/content.ts';
 import { articles } from '../src/data/journal.ts';
 import { journalPages, journalTopics } from '../src/data/journal-archive.ts';
@@ -14,7 +15,7 @@ import sharp from 'sharp';
 import { shareImages } from '../src/data/share-images.ts';
 if (existsSync('.env')) process.loadEnvFile('.env');
 const release = getReleaseSettings();
-const expectedPostalCodes = Object.values(postalCodes).flat().sort();
+const expectedPostalCodes = [...postalCodes].sort();
 const dist = resolve('dist');
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -209,10 +210,10 @@ for (const file of pages) {
       );
     }
   }
+  const webPage = pageSchemas.find((data) => data['@id'] === `${canonical}#webpage`);
   const article = articlesByPath.get(label);
   if (article) {
     const structured = pageSchemas.find((data) => data['@type'] === 'Article');
-    const webPage = pageSchemas.find((data) => data['@id'] === `${canonical}#webpage`);
     assert.ok(structured, `${label}: missing Article structured data`);
     assert.equal(structured['@id'], `${canonical}#article`);
     assert.equal(structured.mainEntityOfPage['@id'], webPage['@id']);
@@ -278,6 +279,11 @@ for (const file of pages) {
     assert.ok(reviewPage.description.includes(`${business.reviewCount} Google reviews`));
   }
   if (!label.includes('404')) {
+    const ratings = [...html.matchAll(/\sdata-google-rating\b[^>]*>([\d.]+)</g)];
+    assert.ok(
+      ratings.length && ratings.every(([, rating]) => rating === business.rating),
+      label + ' rating snapshot mismatch',
+    );
     const reviewCounts = [
       ...html.matchAll(/<span\b[^>]*\sdata-review-count(?=\s|>)[^>]*>(\d+)<\/span>/g),
     ];
@@ -287,15 +293,53 @@ for (const file of pages) {
       `${label}: visible review count must match the Google snapshot`,
     );
   }
-  assert.equal(company.areaServed.length, 36, `${label}: exact territory required`);
-  assert.equal(company.areaServed[0].name, 'Montgomery County, Pennsylvania, US');
-  assert.deepEqual(
-    company.areaServed
-      .slice(1)
-      .map((area) => area.address.postalCode)
-      .sort(),
-    expectedPostalCodes,
+  assert.equal(company.subjectOf.description, googleReviewSummary);
+  for (const data of [webPage, pageSchemas.find((s) => s['@type'] === 'WebSite')]) {
+    assert.equal(data.copyrightYear, copyrightYear());
+    assert.equal(data.copyrightHolder['@id'], company['@id']);
+  }
+  assert.ok(
+    html.includes('data-copyright-year') && html.includes('>' + copyrightYear() + '</span>'),
   );
+  for (const data of pageSchemas.filter(
+    (s) => s['@type'] === 'LocalBusiness' || s['@type'] === 'Service',
+  )) {
+    assert.deepEqual(
+      data.areaServed.map((a) => a.address.postalCode).sort(),
+      expectedPostalCodes,
+      label,
+    );
+    assert.ok(
+      data.areaServed.every(
+        (a) => a.address.addressRegion === 'PA' && a.address.addressCountry === 'US',
+      ),
+    );
+  }
+  const copy = html
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ');
+  for (const zip of copy.match(/\b(?:08|18|19)\d{3}\b/g) ?? []) {
+    assert.ok(expectedPostalCodes.includes(zip), label + ' unexpected ZIP ' + zip);
+  }
+  assert.doesNotMatch(
+    copy,
+    /(?:throughout|across|all (?:of )?)\s*Montgomery County|Levittown|Feasterville|Northeast Philadelphia|Philadelphia ZIP|PA\/NJ/i,
+  );
+  if (['/service-areas/index.html', '/contact/index.html'].includes(label)) {
+    assert.deepEqual(
+      [...html.matchAll(/id="zip-(\d{5})"/g)].map((m) => m[1]),
+      expectedPostalCodes,
+    );
+  }
+  if (label === '/service-areas/index.html') {
+    const directory = pageSchemas.find((s) => s['@type'] === 'ItemList');
+    assert.equal(directory.numberOfItems, expectedPostalCodes.length);
+    assert.deepEqual(
+      directory.itemListElement.map((item) => item.url),
+      expectedPostalCodes.map((zip) => canonical + '#zip-' + zip),
+    );
+  }
   const hours = company.openingHoursSpecification;
   assert.equal(hours.length, 1);
   assert.deepEqual(hours[0].dayOfWeek, [

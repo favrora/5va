@@ -1,0 +1,23 @@
+---
+import { business } from '../data/business';
+---
+
+<span class="stars" data-google-stars role="img" aria-label={`${business.rating} out of 5 stars`}>
+  <span aria-hidden="true" style={`clip-path: inset(0 ${100 - Number(business.rating) * 20}% 0 0)`}>
+    ★★★★★
+  </span>
+</span>
+<style>
+  [data-google-stars] {
+    display: inline-grid;
+    white-space: nowrap;
+  }
+  [data-google-stars]::before {
+    content: '★★★★★';
+    opacity: 0.25;
+  }
+  [data-google-stars]::before,
+  [data-google-stars] > span {
+    grid-area: 1 / 1;
+  }
+</style>

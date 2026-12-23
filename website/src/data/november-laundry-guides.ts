@@ -7,6 +7,7 @@ type Guide = Pick<
   | 'category'
   | 'description'
   | 'publishedOn'
+  | 'updatedOn'
   | 'primaryKeyword'
   | 'relatedServices'
   | 'takeaway'
@@ -23,6 +24,7 @@ export const novemberLaundryGuides: Guide[] = [
     description:
       'A powered dryer can hum, count down, or heat while the drum stays still. Identify what happened, what to leave alone, and when to arrange dryer repair.',
     publishedOn: '2026-11-22',
+    updatedOn: '2026-12-23',
     primaryKeyword: 'dryer not spinning',
     relatedServices: ['dryer-repair'],
     takeaway:
@@ -95,7 +97,7 @@ export const novemberLaundryGuides: Guide[] = [
         heading: 'Prepare a clear report for your repair visit',
         paragraphs: [
           'A useful call might start with “the dryer ran for ten minutes, then the drum stopped, the timer kept going, and I turned it off.” Add the model number if the label is accessible without moving the unit. Mention a smell, a new noise, a blocked door, or a problem that happened immediately after installation. If the appliance is still covered by a manufacturer plan, check its process before authorizing independent work.',
-          '5VA assesses residential dryers in Philadelphia ZIPs 19115 and 19116, across Montgomery County, and in other listed PA and NJ ZIP codes. An initial call is free. Confirm coverage and the diagnostic visit before booking. You can review the work and price after inspection before approving a repair.',
+          '5VA assesses residential dryers in the Pennsylvania ZIP codes listed in our service directory. An initial call is free. Confirm coverage and the diagnostic visit before booking. You can review the work and price after inspection before approving a repair.',
         ],
         links: [
           { label: 'Arrange an in-home dryer assessment', href: '/services/dryer-repair/' },
@@ -136,6 +138,7 @@ export const novemberLaundryGuides: Guide[] = [
     description:
       'Respond safely to a burning dryer smell. Separate smoke or suspected gas from an odor that stopped, and gather useful details before a repair visit.',
     publishedOn: '2026-11-22',
+    updatedOn: '2026-12-23',
     primaryKeyword: 'dryer smells like burning',
     relatedServices: ['dryer-repair'],
     takeaway:
@@ -202,7 +205,7 @@ export const novemberLaundryGuides: Guide[] = [
         heading: 'When an in-home dryer assessment makes sense',
         paragraphs: [
           'After a smoke or possible gas event, follow the responder’s clearance instructions before considering appliance service. If the odor was confined to the dryer and there is no active emergency, explain that the machine has been turned off. Give the model if you can obtain it without moving the dryer, mention whether the unit is electric or gas if known, and tell the service team when the odor appeared.',
-          '5VA assesses residential dryers at customers’ homes in Philadelphia ZIPs 19115 and 19116, across Montgomery County, and in other listed Pennsylvania and New Jersey ZIP codes. Confirm coverage and the diagnostic visit before booking. 5VA is an appliance repair service. Emergencies go to the fire department or appropriate utility.',
+          '5VA assesses residential dryers at customers’ homes in the Pennsylvania ZIP codes listed in our service directory. Confirm coverage and the diagnostic visit before booking. 5VA is an appliance repair service. Emergencies go to the fire department or appropriate utility.',
         ],
         links: [
           { label: 'Discuss a residential dryer assessment', href: '/services/dryer-repair/' },
@@ -250,6 +253,7 @@ export const novemberLaundryGuides: Guide[] = [
     description:
       'Find the clue that separates a washer that will not fill from a slow fill, a temperature-specific problem, or the normal low water level of an efficient washer.',
     publishedOn: '2026-11-22',
+    updatedOn: '2026-12-23',
     primaryKeyword: 'washing machine not filling with water',
     relatedServices: ['washer-repair'],
     takeaway:
@@ -328,7 +332,7 @@ export const novemberLaundryGuides: Guide[] = [
         heading: 'Prepare for an in-home washer assessment',
         paragraphs: [
           'A helpful description is “cold wash completes, but the warm program stops during fill with this code, and the issue started after a move.” Add whether you saw water entering or draining away, where the unit is installed, and whether access is restricted. These details help separate a washer problem from a supply or drainage setup issue.',
-          '5VA assesses household washers in Philadelphia ZIPs 19115 and 19116, across Montgomery County, and in other listed PA and NJ ZIP codes. Call or text to confirm coverage and ask what the diagnostic visit includes. The initial call is free, and you can review the proposed work and price after inspection.',
+          '5VA assesses household washers in the Pennsylvania ZIP codes listed in our service directory. Call or text to confirm coverage and ask what the diagnostic visit includes. The initial call is free, and you can review the proposed work and price after inspection.',
         ],
         links: [
           { label: 'Ask about in-home washing machine repair', href: '/services/washer-repair/' },

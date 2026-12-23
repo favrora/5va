@@ -1,6 +1,6 @@
 # 5VA Appliance Repair
 
-> In-home residential appliance repair in Philadelphia ZIPs 19115 and 19116, all of Montgomery County, PA, and selected PA/NJ ZIP codes. Daily 7 AM–8 PM Eastern.
+> In-home residential appliance repair in selected Pennsylvania ZIP codes near Philadelphia. Daily 7 AM–8 PM Eastern.
 
 ## Business information
 
@@ -9,7 +9,7 @@
 - Phone and SMS: +1 (267) 704-8588
 - Mobile service only: visits at customers' homes; no shop, street address or customer drop-off
 - Hours: 7 AM–8 PM every day, America/New_York
-- Territory: Philadelphia 19115 and 19116, all Montgomery County PA, plus the exact PA/NJ ZIPs listed on /service-areas/
+- Territory: Only the residential ZIP codes at https://5varepair.com/service-areas/#coverage are served. Town and county names alone do not establish eligibility.
 - Services: household refrigerators, washers, dryers, ovens/stoves/cooktops, dishwashers, freezers, microwaves, and ice makers, subject to model assessment
 - No appliance sales, no retail parts sales, no commercial equipment repair, and no general home repair services
 - [Original Google Business Profile](https://www.google.com/maps?cid=12282828888363558368)
@@ -18,15 +18,15 @@
 
 ## Website navigation
 
-- [Home](https://5varepair.com/): Appliance repair scope, phone/SMS, actual Google photos, and next steps
+- [Home](https://5varepair.com/): Appliance repair scope, phone/SMS, service ZIPs, and next steps
 - [Services](https://5varepair.com/services/): Eight appliance categories
-- [Service areas](https://5varepair.com/service-areas/): Covered locations and ZIP codes for Pennsylvania and New Jersey
+- [Service areas](https://5varepair.com/service-areas/): Sort the covered Pennsylvania locations by ZIP or town
 - [About](https://5varepair.com/about/): Business approach
 - [Blog](https://5varepair.com/blog/): Appliance symptoms, repair costs, and visit planning
 - [Customer reviews](https://5varepair.com/reviews/): Dated Google rating and review count, excerpts, and the original listing
 - [Contact](https://5varepair.com/contact/): Direct call or SMS; no inquiry form
 - [Visit checklist](https://5varepair.com/blog/appliance-repair-visit-checklist/)
-- [Philadelphia booking guide](https://5varepair.com/blog/appliance-repair-philadelphia/)
+- [Philadelphia suburbs booking guide](https://5varepair.com/blog/appliance-repair-philadelphia/)
 - [Washer leaking water](https://5varepair.com/blog/washer-leaking-water-philadelphia/): Safe observations and a residential washer repair request
 - [Refrigerator making noise](https://5varepair.com/blog/refrigerator-making-noise-philadelphia/): Normal sounds, changed symptoms, and booking an assessment
 

@@ -1,4 +1,5 @@
 ---
+import GoogleStars from './GoogleStars.astro';
 import { business, reviews } from '../data/business';
 import Icon from './Icon.astro';
 ---
@@ -15,9 +16,7 @@ import Icon from './Icon.astro';
             G
           </span>
           <strong data-google-rating>{business.rating}</strong>
-          <span class="stars" data-google-stars role="img" aria-label="5 out of 5 stars">
-            ★★★★★
-          </span>
+          <GoogleStars />
         </div>
         <a
           class="review-google-link"

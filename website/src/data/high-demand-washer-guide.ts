@@ -7,6 +7,7 @@ type Guide = Pick<
   | 'category'
   | 'description'
   | 'publishedOn'
+  | 'updatedOn'
   | 'primaryKeyword'
   | 'relatedServices'
   | 'takeaway'
@@ -23,6 +24,7 @@ export const washerOdorGuide = {
   description:
     'A musty washer, a sewer smell near the drain and a burning odor each call for a different response. Find safe checks and when to book washer repair.',
   publishedOn: '2026-11-22',
+  updatedOn: '2026-12-23',
   relatedServices: ['washer-repair'],
   takeaway:
     'A musty smell from an empty washer can come from trapped moisture or residue. Water left in the drum points to a drainage problem. A sewer smell strongest near the wall drain may come from the plumbing. Stop using the washer if you smell burning or see smoke.',
@@ -109,7 +111,7 @@ export const washerOdorGuide = {
       heading: 'What to share before booking a washer visit',
       paragraphs: [
         'Have the model number, type of odor and the last cycle ready. A useful description is “Front-load washer, the empty drum smells musty after every cycle, and a pool of water stays under the laundry after the display says Done.” Mention which care steps you already tried, along with any visible leak, error message or access issue.',
-        '5VA assesses household washers at homes in Philadelphia ZIPs 19115 and 19116, throughout Montgomery County, and in other listed Pennsylvania and New Jersey ZIPs. Call or text to confirm coverage and discuss the diagnostic visit. If the issue is with the washer and repair is suitable, you can review the proposed work and price after inspection.',
+        '5VA assesses household washers at homes in the Pennsylvania ZIP codes listed in our service directory. Call or text to confirm coverage and discuss the diagnostic visit. If the issue is with the washer and repair is suitable, you can review the proposed work and price after inspection.',
       ],
       links: [
         { label: 'In-home washing machine repair', href: '/services/washer-repair/' },

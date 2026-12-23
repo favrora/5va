@@ -96,12 +96,11 @@ const titles: Record<string, string> = {
   'dryer-repair-cost': 'Dryer Repair Cost: Parts, Labor & Decisions | 5VA',
   'dishwasher-repair-cost': 'Dishwasher Repair Cost: Repair or Replace? | 5VA',
   'refrigerator-compressor-replacement-cost': 'Refrigerator Compressor Replacement Cost | 5VA',
-  'washer-not-spinning-philadelphia': 'Washer Not Spinning? Philadelphia Repair Guide | 5VA',
-  'microwave-not-heating-philadelphia': 'Microwave Not Heating? Philadelphia Repair Guide | 5VA',
-  'washer-leaking-water-philadelphia': 'Washer Leaking Water? Philadelphia Repair Guide | 5VA',
-  'refrigerator-making-noise-philadelphia':
-    'Refrigerator Making Noise? Philadelphia Repair Guide | 5VA',
-  'appliance-repair-philadelphia': 'Booking Appliance Repair in Philadelphia | 5VA',
+  'washer-not-spinning-philadelphia': 'Washer Not Spinning? Home Repair Guide | 5VA',
+  'microwave-not-heating-philadelphia': 'Microwave Not Heating? Home Repair Guide | 5VA',
+  'washer-leaking-water-philadelphia': 'Washer Leaking Water? Home Repair Guide | 5VA',
+  'refrigerator-making-noise-philadelphia': 'Refrigerator Making Noise? Home Repair Guide | 5VA',
+  'appliance-repair-philadelphia': 'Booking Appliance Repair Near Philadelphia | 5VA',
   'dryer-not-heating-philadelphia': 'Dryer Not Heating? Gas and Electric Dryer Checks | 5VA',
   'dishwasher-not-draining': 'Dishwasher Not Draining? Standing Water and Backflow | 5VA',
   'oven-not-heating': 'Oven Not Heating? Prepare for Repair | 5VA',
@@ -203,14 +202,14 @@ type JournalInput = Omit<
 const newGuides: JournalInput[] = [
   {
     slug: 'microwave-not-heating-philadelphia',
-    title: 'Microwave Not Heating? A Philadelphia Repair Guide',
+    title: 'Microwave Not Heating? A Home Repair Guide',
     category: 'Kitchen care',
     description:
-      'Microwave runs but food stays cold? Compare safe observations, countertop and built-in repair decisions, and at-home service in 5VA’s confirmed PA and NJ areas.',
-    primaryKeyword: 'microwave not heating Philadelphia',
+      'Microwave runs but food stays cold? Compare safe observations, countertop and built-in repair decisions, and at-home service in select Pennsylvania ZIP codes.',
+    primaryKeyword: 'microwave not heating near Philadelphia',
     relatedServices: ['microwave-repair', 'oven-stove-repair'],
     publishedOn: '2026-10-26',
-    updatedOn: '2026-11-26',
+    updatedOn: '2026-12-23',
     takeaway:
       'A working light, fan or turntable does not establish that a microwave is heating. Check only normal user controls and your model’s instructions. Keep the housing closed, stop using a damaged appliance, and discuss the model and installation before booking a repair.',
     sections: [
@@ -322,7 +321,7 @@ const newGuides: JournalInput[] = [
         heading: 'Prepare a useful call or text',
         paragraphs: [
           'Have four details ready: the appliance model if safely accessible, what it does, when the problem started and your ZIP code. Add the installation style and any display message. If the model label is not accessible without moving the appliance, say so; do not dismantle anything to find it. A photograph of the exterior and a photograph of an accessible label are usually easier to understand than a long list of possible failed parts.',
-          'For example, a concise request could be: “Household over-the-range microwave in 19116. It starts and counts down but did not heat during the last normal use. No cover has been removed. Here is the model label and installation photo.” Keep personal documents, payment details and unrelated household information out of the message. The conversation helps confirm service suitability and access; it is not a remote diagnosis or a promise that a part will be available immediately.',
+          'For example, a concise request could be: “Household over-the-range microwave in 19090. It starts and counts down but did not heat during the last normal use. No cover has been removed. Here is the model label and installation photo.” Keep personal documents, payment details and unrelated household information out of the message. The conversation helps confirm service suitability and access; it is not a remote diagnosis or a promise that a part will be available immediately.',
         ],
         links: [
           {
@@ -334,7 +333,7 @@ const newGuides: JournalInput[] = [
       {
         heading: 'At-home microwave repair in the confirmed service area',
         paragraphs: [
-          '5VA makes at-home visits in Philadelphia ZIP codes 19115 and 19116. Check the service-area list for Montgomery County and the other covered Pennsylvania and New Jersey ZIP codes, then confirm your address and appliance before booking.',
+          'Check the Pennsylvania service ZIP list, then confirm your address and microwave type before booking an in-home visit.',
           'Mention whether the microwave sits on a counter, over the stove or behind trim. A technician can use that information to confirm access and whether the model is suitable for an in-home visit.',
         ],
         links: [
@@ -343,8 +342,8 @@ const newGuides: JournalInput[] = [
             href: '/service-areas/',
           },
           {
-            label: 'Philadelphia appliance repair coverage',
-            href: '/service-areas/philadelphia/',
+            label: 'Plan a Pennsylvania home visit',
+            href: '/service-areas/pennsylvania/',
           },
           {
             label: 'Montgomery County at-home appliance repair',
@@ -388,14 +387,14 @@ const newGuides: JournalInput[] = [
   },
   {
     slug: 'washer-not-spinning-philadelphia',
-    title: 'Washer Not Spinning? A Philadelphia Repair Guide',
+    title: 'Washer Not Spinning? A Home Repair Guide',
     category: 'Laundry care',
     description:
       'Washer leaves clothes soaking wet or stops before spinning? Separate spin and drainage symptoms, record safe observations, and plan residential washer repair with 5VA.',
-    primaryKeyword: 'washer not spinning Philadelphia',
+    primaryKeyword: 'washer not spinning near Philadelphia',
     relatedServices: ['washer-repair', 'dryer-repair'],
     publishedOn: '2026-10-26',
-    updatedOn: '2026-11-26',
+    updatedOn: '2026-12-23',
     takeaway:
       'Wet clothes do not identify a failed part. Note whether water remains in the drum, which cycle and spin setting were selected, and whether the machine shook or showed a message. Stop a leaking or violently moving washer and keep doors, panels and connections intact.',
     sections: [
@@ -484,7 +483,7 @@ const newGuides: JournalInput[] = [
         heading: 'Send a short record that makes the appointment easier to plan',
         paragraphs: [
           'Gather the brand and model if the label is accessible without moving the washer, the last selected program and what happened before the missed spin. Include whether water remained, an error appeared, unusual movement occurred or the issue affected several ordinary loads. If a short video already captures an intermittent sound, it can help describe the complaint. Do not run a risky cycle just to make a recording.',
-          'A practical text could say: “Residential front-load washer in 19115. The final spin has not completed on two ordinary loads. Clothes are wet, there is no visible water in the drum, and the display showed this message. Here is the accessible model label.” If you cannot see the model, say that. Avoid sending payment details, personal documents or guesses about the replacement part.',
+          'A practical text could say: “Residential front-load washer in 19001. The final spin has not completed on two ordinary loads. Clothes are wet, there is no visible water in the drum, and the display showed this message. Here is the accessible model label.” If you cannot see the model, say that. Avoid sending payment details, personal documents or guesses about the replacement part.',
           'For a rental or shared household, confirm who can authorize the visit and approve work. Mention an upper-floor laundry, stairs, stacked dryer, narrow doorway or cabinet surround. You do not have to move the appliance or disconnect it in advance. Discuss access with the business so the visit can be planned around the actual installation.',
         ],
         links: [
@@ -527,17 +526,17 @@ const newGuides: JournalInput[] = [
       {
         heading: 'Arrange residential washer repair in the covered area',
         paragraphs: [
-          'For an in-home assessment in Philadelphia, check ZIPs 19115 and 19116 or use the full service-area list. Share the original spin setting and tell 5VA whether the same program works on some loads.',
+          'For an in-home assessment, check the service ZIP for the home where the washer is installed. Share the original spin setting and tell 5VA whether the same program works on some loads.',
           'If there is also a dryer problem, explain which machine showed symptoms first. For example, clothes leaving the washer wetter than usual can make an otherwise normal dryer take longer.',
         ],
         links: [
           {
-            label: 'Check the complete PA and NJ service territory',
+            label: 'Check the complete Pennsylvania ZIP list',
             href: '/service-areas/',
           },
           {
-            label: 'See Northeast Philadelphia coverage',
-            href: '/service-areas/northeast-philadelphia/',
+            label: 'Plan access for a washer visit',
+            href: '/service-areas/pennsylvania/#access',
           },
           {
             label: 'See Montgomery County coverage',

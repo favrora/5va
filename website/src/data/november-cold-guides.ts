@@ -24,7 +24,7 @@ export const novemberColdGuides = [
     description:
       'Match a fridge water filter to your refrigerator model, follow the correct flush procedure, and troubleshoot weak flow, drips, or errors after replacement.',
     publishedOn: '2026-11-22',
-    updatedOn: '2026-11-26',
+    updatedOn: '2026-12-23',
     primaryKeyword: 'fridge water filter replacement',
     relatedServices: ['refrigerator-repair'],
     takeaway:
@@ -101,7 +101,7 @@ export const novemberColdGuides = [
       {
         heading: 'Prepare for a refrigerator repair visit',
         paragraphs: [
-          'A useful repair request includes the refrigerator model, the filter number, when it went in, whether the flush completed, and whether ice production changed. Mention any display error or leak. 5VA assesses residential refrigerators at customers’ homes in Philadelphia ZIPs 19115 and 19116, throughout Montgomery County and in other listed PA and NJ ZIP codes. Call or text to confirm model, coverage, and the visit. 5VA repairs appliances and does not sell retail cartridges.',
+          'A useful repair request includes the refrigerator model, the filter number, when it went in, whether the flush completed, and whether ice production changed. Mention any display error or leak. 5VA assesses residential refrigerators at customers’ homes in the Pennsylvania ZIP codes listed in our service directory. Call or text to confirm model, coverage, and the visit. 5VA repairs appliances and does not sell retail cartridges.',
         ],
         links: [
           { label: 'In-home refrigerator repair', href: '/services/refrigerator-repair/' },
@@ -145,7 +145,7 @@ export const novemberColdGuides = [
     description:
       'Compare Samsung Ice Off settings, one-sided Ice Bites failures, frozen buckets, and ice maker error codes to find the right next step for your model.',
     publishedOn: '2026-11-22',
-    updatedOn: '2026-11-26',
+    updatedOn: '2026-12-23',
     primaryKeyword: 'samsung ice maker not working',
     relatedServices: ['ice-maker-repair', 'refrigerator-repair'],
     takeaway:
@@ -227,7 +227,7 @@ export const novemberColdGuides = [
       {
         heading: 'What to send before an in-home ice maker assessment',
         paragraphs: [
-          'Share the model, affected ice type, indicator or error code, and whether the bucket moves freely. Mention a new filter, a change to the plumbing, or frost that returned after an earlier visit. 5VA assesses household refrigerator ice makers at customer homes in Philadelphia ZIPs 19115 and 19116, throughout Montgomery County and in other listed PA and NJ ZIP codes. Call or text to confirm the model and address. For a unit under warranty, start with the manufacturer’s service terms.',
+          'Share the model, affected ice type, indicator or error code, and whether the bucket moves freely. Mention a new filter, a change to the plumbing, or frost that returned after an earlier visit. 5VA assesses household refrigerator ice makers at customer homes in the Pennsylvania ZIP codes listed in our service directory. Call or text to confirm the model and address. For a unit under warranty, start with the manufacturer’s service terms.',
         ],
         links: [
           { label: 'In-home refrigerator ice maker repair', href: '/services/ice-maker-repair/' },
@@ -271,7 +271,7 @@ export const novemberColdGuides = [
     description:
       'Identify a manual-defrost freezer, protect frozen food, contain meltwater, and decide when recurring frost points to a door or cooling problem.',
     publishedOn: '2026-11-22',
-    updatedOn: '2026-11-26',
+    updatedOn: '2026-12-23',
     primaryKeyword: 'how to defrost a freezer',
     relatedServices: ['freezer-repair', 'refrigerator-repair'],
     takeaway:
@@ -348,7 +348,7 @@ export const novemberColdGuides = [
       {
         heading: 'Decide when recurring frost needs service',
         paragraphs: [
-          'A package holding the door open can let humid air in. Clear the obstruction and see whether the door meets the gasket all around. For frost that soon returns in a frost-free unit, a door that will not close correctly, an alarm, or water collecting outside the appliance, preserve your notes and arrange diagnostics. 5VA assesses residential freezers at customer homes in Philadelphia ZIPs 19115 and 19116, throughout Montgomery County, and in other listed PA and NJ ZIP codes. Call or text to confirm model and coverage.',
+          'A package holding the door open can let humid air in. Clear the obstruction and see whether the door meets the gasket all around. For frost that soon returns in a frost-free unit, a door that will not close correctly, an alarm, or water collecting outside the appliance, preserve your notes and arrange diagnostics. 5VA assesses residential freezers at customer homes in the Pennsylvania ZIP codes listed in our service directory. Call or text to confirm model and coverage.',
         ],
         links: [
           { label: 'In-home freezer repair', href: '/services/freezer-repair/' },

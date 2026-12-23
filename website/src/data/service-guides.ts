@@ -113,64 +113,64 @@ type LocalVisitLink = {
 export const serviceLocalLinks: Partial<Record<string, LocalVisitLink[]>> = {
   'refrigerator-repair': [
     {
-      label: 'Abington refrigerator visits',
+      label: 'Abington refrigerator visits · 19001',
       href: '/service-areas/montgomery-county/#abington',
-      detail: 'See which township addresses we serve and what to share for a built-in unit.',
+      detail: 'See what to share before a visit for a built-in refrigerator.',
     },
     {
-      label: 'Refrigerator repair in Levittown',
-      href: '/service-areas/levittown/',
-      detail: 'Confirm ZIP 19054 or 19056 and read what to have ready before the visit.',
+      label: 'King of Prussia · 19406',
+      href: '/service-areas/#zip-19406',
+      detail: 'Check your service ZIP and tell us which compartment is warming up.',
     },
   ],
   'washer-repair': [
     {
-      label: 'Willow Grove and Upper Moreland',
+      label: 'Willow Grove · 19090',
       href: '/service-areas/montgomery-county/#willow-grove',
       detail: 'Check coverage and what to tell us about a stacked washer in a closet.',
     },
     {
-      label: 'Northeast Philadelphia visit access',
-      href: '/service-areas/northeast-philadelphia/',
+      label: 'Access for a washer visit',
+      href: '/service-areas/pennsylvania/#access',
       detail: 'Prepare access and approval for a washer in a shared building or rental.',
     },
   ],
   'dryer-repair': [
     {
-      label: 'Dryer repair in Levittown',
-      href: '/service-areas/levittown/',
+      label: 'Dryer repair in King of Prussia · 19406',
+      href: '/service-areas/#zip-19406',
       detail: 'Check the service ZIP and share any basement stairs or narrow access.',
     },
     {
-      label: 'Willow Grove and Upper Moreland laundry visits',
+      label: 'Willow Grove · 19090 laundry visits',
       href: '/service-areas/montgomery-county/#willow-grove',
       detail: 'Confirm the service address and describe where the dryer is installed.',
     },
   ],
   'dishwasher-repair': [
     {
-      label: 'Bryn Athyn and Huntingdon Valley',
-      href: '/service-areas/montgomery-county/#bryn-athyn',
+      label: 'Huntingdon Valley · 19006',
+      href: '/service-areas/montgomery-county/#huntingdon-valley',
       detail: 'Check coverage and see what to share about a built-in dishwasher.',
     },
     {
-      label: 'Preparing for a Northeast Philadelphia visit',
-      href: '/service-areas/northeast-philadelphia/',
+      label: 'Preparing for a kitchen visit',
+      href: '/service-areas/pennsylvania/#access',
       detail: 'Plan access to the kitchen and confirm who can approve the work.',
     },
   ],
   'freezer-repair': [
     {
-      label: 'In-home appliance repair in Levittown',
-      href: '/service-areas/levittown/',
+      label: 'Freezer visits in King of Prussia · 19406',
+      href: '/service-areas/#zip-19406',
       detail: 'Confirm your ZIP and tell us where the freezer is installed.',
     },
   ],
   'ice-maker-repair': [
     {
-      label: 'Feasterville-Trevose appliance visits',
-      href: '/service-areas/feasterville-trevose/',
-      detail: 'Check ZIP 19053 and share any access restrictions around the refrigerator.',
+      label: 'Blue Bell appliance visits',
+      href: '/service-areas/#zip-19422',
+      detail: 'Check ZIP 19422 or 19424 and share any access restrictions around the refrigerator.',
     },
   ],
 };

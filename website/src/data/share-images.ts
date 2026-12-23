@@ -14,8 +14,8 @@ interface BrandCard {
 const info: BrandCard[] = [
   {
     path: '/',
-    heading: 'Appliance repair in Philadelphia',
-    context: 'In-home service in Philadelphia and covered PA and NJ ZIP codes',
+    heading: 'Appliance repair near Philadelphia',
+    context: 'In-home service in select Pennsylvania ZIP codes',
   },
   {
     path: '/about/',
@@ -45,7 +45,7 @@ const info: BrandCard[] = [
   {
     path: '/service-areas/',
     heading: 'Appliance repair service areas',
-    context: 'Philadelphia, Montgomery County, and listed PA and NJ ZIP codes',
+    context: 'Find your town and service ZIP in the Philadelphia suburbs',
   },
   {
     path: '/404.html',

@@ -7,6 +7,7 @@ type Guide = Pick<
   | 'category'
   | 'description'
   | 'publishedOn'
+  | 'updatedOn'
   | 'primaryKeyword'
   | 'relatedServices'
   | 'takeaway'
@@ -23,6 +24,7 @@ export const dryerAndDishwasherGuides: Guide[] = [
     description:
       'Dryer heats but clothes stay damp? Use load patterns, cycle timing, and airflow clues to decide whether you need dryer repair or an exhaust inspection.',
     publishedOn: '2026-11-22',
+    updatedOn: '2026-12-23',
     primaryKeyword: 'dryer not drying',
     relatedServices: ['dryer-repair'],
     takeaway:
@@ -114,7 +116,7 @@ export const dryerAndDishwasherGuides: Guide[] = [
         heading: 'What to tell a dryer repair technician',
         paragraphs: [
           'Give the model if the label is accessible, the gas, electric, or ventless setup if known, and one specific example. “A normal towel load remained warm and damp after a full cycle, the lint screen was clear, and the vent warning came on” gives a technician more to work with than a part name. Mention whether the dryer is stacked or installed in a tight closet and whether a building manager controls exhaust access.',
-          '5VA provides in-home household dryer assessments in Philadelphia ZIPs 19115 and 19116, Montgomery County, and other listed Pennsylvania and New Jersey ZIP codes. Call or text to confirm coverage and explain the symptom. The initial call is free. Ask about the visit and diagnostic terms before booking, then review the proposed price after inspection before you approve repair.',
+          '5VA provides in-home household dryer assessments in the Pennsylvania ZIP codes listed in our service directory. Call or text to confirm coverage and explain the symptom. The initial call is free. Ask about the visit and diagnostic terms before booking, then review the proposed price after inspection before you approve repair.',
         ],
         links: [
           { label: 'Book an in-home dryer assessment', href: '/services/dryer-repair/' },
@@ -158,6 +160,7 @@ export const dryerAndDishwasherGuides: Guide[] = [
     description:
       'Dishwasher leaking from the door, underneath, or by the sink? Stop the leak safely and use where and when water appears to get the right help.',
     publishedOn: '2026-11-22',
+    updatedOn: '2026-12-23',
     primaryKeyword: 'dishwasher leaking',
     relatedServices: ['dishwasher-repair'],
     takeaway:
@@ -245,7 +248,7 @@ export const dryerAndDishwasherGuides: Guide[] = [
         heading: 'Arrange an in-home dishwasher repair assessment',
         paragraphs: [
           'Tell the provider your ZIP code, the model if known, where water first appeared, which part of the cycle was underway, and whether the leak continued after shutdown. For example, “water appeared below the left door corner halfway through a normal wash, inside the sink cabinet was dry, and there was no foam” is enough to start the conversation.',
-          '5VA assesses household dishwashers in Philadelphia ZIPs 19115 and 19116, Montgomery County, and other listed Pennsylvania and New Jersey ZIP codes. Call or text to confirm coverage and ask about the diagnostic visit. The initial call is free. If a repair is suitable, the proposed work and price are provided after inspection for you to review before approving it.',
+          '5VA assesses household dishwashers in the Pennsylvania ZIP codes listed in our service directory. Call or text to confirm coverage and ask about the diagnostic visit. The initial call is free. If a repair is suitable, the proposed work and price are provided after inspection for you to review before approving it.',
         ],
         links: [
           { label: 'Schedule household dishwasher repair', href: '/services/dishwasher-repair/' },

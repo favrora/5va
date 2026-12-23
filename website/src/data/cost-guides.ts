@@ -11,11 +11,11 @@ export const costGuides: Guide[] = [
     title: 'Refrigerator Repair Cost: What Are You Actually Paying For?',
     category: 'Kitchen care',
     description:
-      'Compare published US refrigerator repair costs, understand a complete estimate, and decide when to arrange an at-home assessment in the Philadelphia area.',
+      'Compare published US refrigerator repair costs, understand a complete estimate, and decide when to arrange an at-home assessment in the Philadelphia suburbs.',
     primaryKeyword: 'refrigerator repair cost',
     relatedServices: ['refrigerator-repair', 'freezer-repair'],
     publishedOn: '2026-10-31',
-    updatedOn: '2026-11-26',
+    updatedOn: '2026-12-23',
     takeaway:
       'Published US guides put many refrigerator repairs in the low hundreds of dollars, but the fault and model determine the work. A useful quote separates diagnosis, parts, labor and any remaining charges. 5VA gives the repair price after an on-site inspection; national figures below are context, not our rates.',
     sections: [
@@ -112,7 +112,7 @@ export const costGuides: Guide[] = [
         ],
       },
       {
-        heading: 'Arrange a refrigerator assessment in the Philadelphia area',
+        heading: 'Arrange a refrigerator assessment in the Philadelphia suburbs',
         paragraphs: [
           'Tell 5VA the model, ZIP code and which compartment warmed first. If you have an earlier estimate, include the proposed work and ask whether a fresh assessment is needed before comparing prices.',
         ],

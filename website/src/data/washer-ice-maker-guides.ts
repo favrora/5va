@@ -7,6 +7,7 @@ type Guide = Pick<
   | 'category'
   | 'description'
   | 'publishedOn'
+  | 'updatedOn'
   | 'primaryKeyword'
   | 'relatedServices'
   | 'takeaway'
@@ -23,6 +24,7 @@ export const washerAndIceMakerGuides: Guide[] = [
     description:
       'A washer that bangs on spin, rattles during wash, or grinds while draining needs different checks. Learn what to record before calling for repair.',
     publishedOn: '2026-11-22',
+    updatedOn: '2026-12-23',
     primaryKeyword: 'washer making loud noise',
     relatedServices: ['washer-repair'],
     takeaway:
@@ -114,7 +116,7 @@ export const washerAndIceMakerGuides: Guide[] = [
         heading: 'Send a symptom description that helps the technician prepare',
         paragraphs: [
           'A useful description might be “front-load washer, sharp scrape on the last high-speed spin, normal drain, started last week, happened with two normal loads.” Include the model if the label is accessible, any saved code, and whether the stack or closet limits access. If it only thumped with one comforter and washed other items quietly, mention that too.',
-          '5VA Appliance Repair makes home visits for residential washers. Call or text +1 (267) 704-8588 daily from 7 AM to 8 PM. We serve Philadelphia ZIPs 19115 and 19116, all of Montgomery County, PA, and the other listed ZIPs in Pennsylvania and New Jersey. Share your ZIP and washer model to confirm fit and availability. The initial call is free, with no obligation to book. Diagnostic visits and repair work are charged separately.',
+          '5VA Appliance Repair makes home visits for residential washers. Call or text +1 (267) 704-8588 daily from 7 AM to 8 PM. We serve the Pennsylvania ZIP codes listed in our service directory. Share your ZIP and washer model to confirm fit and availability. The initial call is free, with no obligation to book. Diagnostic visits and repair work are charged separately.',
         ],
         links: [
           {
@@ -161,6 +163,7 @@ export const washerAndIceMakerGuides: Guide[] = [
     description:
       'When the fridge dispenses water but the ice bin stays empty, check the controls, cooling, and recent changes before booking an ice maker repair.',
     publishedOn: '2026-11-22',
+    updatedOn: '2026-12-23',
     primaryKeyword: 'refrigerator not making ice but water works',
     relatedServices: ['ice-maker-repair', 'refrigerator-repair'],
     takeaway:
@@ -258,7 +261,7 @@ export const washerAndIceMakerGuides: Guide[] = [
         heading: 'Book an assessment for a refrigerator ice maker at home',
         paragraphs: [
           'The details to send are the model, your ZIP code, which ice bin is affected, the usual dispenser flow, and when the last batch appeared. For example, “refrigerator freezer, no cubes since the filter was changed, normal water flow, frozen food still solid.” Include a photo of the control screen if it shows a warning. Keep the bin installed if it is stuck.',
-          '5VA Appliance Repair assesses built-in refrigerator ice makers on residential home visits. Call or text +1 (267) 704-8588 daily from 7 AM to 8 PM. Coverage includes Philadelphia ZIPs 19115 and 19116, all Montgomery County, PA, and the other listed PA and NJ ZIPs. Confirm the appliance and your address before booking. The initial call is free, with no obligation. Diagnostic visits and repair work are separate charges.',
+          '5VA Appliance Repair assesses built-in refrigerator ice makers on residential home visits. Call or text +1 (267) 704-8588 daily from 7 AM to 8 PM. Coverage includes the Pennsylvania ZIP codes listed in our service directory. Confirm the appliance and your address before booking. The initial call is free, with no obligation. Diagnostic visits and repair work are separate charges.',
         ],
         links: [
           {

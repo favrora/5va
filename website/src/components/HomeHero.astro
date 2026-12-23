@@ -7,10 +7,13 @@ import { business } from '../data/business';
   <div class="container home-feature-inner">
     <div class="home-feature-copy">
       <h1 id="home-title">
-        Appliance Repair <span>in Philadelphia, PA</span>
+        Appliance Repair <span>near Philadelphia, PA</span>
       </h1>
       <p class="home-feature-lead">
-        We come to your home to repair refrigerators, washers, dryers, dishwashers and more.
+        We fix refrigerators, washers, dryers and other household appliances at home.
+        <a class="home-zip" href="/service-areas/#coverage">
+          <Icon name="pin" size={17} /> Find your service ZIP <Icon name="arrow" size={16} />
+        </a>
       </p>
       <div class="home-feature-actions">
         <a
@@ -99,6 +102,23 @@ import { business } from '../data/business';
     line-height: 1.6;
   }
 
+  .home-feature-lead .home-zip {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 44px;
+    gap: 7px;
+    color: var(--accent-strong);
+    font-size: 16px;
+    font-weight: 700;
+    transition: color var(--link-motion);
+  }
+  .home-feature-lead .home-zip:is(:hover, :focus-visible) {
+    color: var(--ink);
+  }
+  .home-feature-copy .home-feature-lead {
+    margin-block-end: 10px;
+  }
   .home-feature-actions {
     display: flex;
     flex-wrap: wrap;

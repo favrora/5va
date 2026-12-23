@@ -30,21 +30,21 @@ const relatedServiceSlugs: Record<string, string[]> = {
 };
 const searchDescriptions: Record<string, string> = {
   'refrigerator-repair':
-    'Fridge not cooling or leaking? In-home refrigerator repair in Philadelphia 19115/19116, Montgomery County and selected PA/NJ ZIPs. Call or text 5VA.',
+    'Fridge not cooling or leaking? In-home refrigerator repair in select ZIP codes near Philadelphia, PA. Call or text 5VA.',
   'washer-repair':
-    'Washer not draining or spinning? In-home washing machine repair in Philadelphia 19115/19116 and selected PA/NJ areas. Call or text 5VA with your model.',
+    'Washer not draining or spinning? In-home washing machine repair in select ZIP codes near Philadelphia, PA. Call or text 5VA with your model.',
   'dryer-repair':
-    'Dryer not heating or starting? Residential dryer repair in Philadelphia 19115/19116, Montgomery County and selected PA/NJ ZIPs. Call or text 5VA.',
+    'Dryer not heating or starting? Residential dryer repair in select ZIP codes near Philadelphia, PA. Call or text 5VA.',
   'oven-stove-repair':
-    'Oven not heating or cooktop burner trouble? In-home oven and stove repair in Philadelphia 19115/19116 and selected PA/NJ areas. Call or text 5VA.',
+    'Oven not heating or cooktop burner trouble? In-home oven and stove repair in select ZIP codes near Philadelphia, PA. Call or text 5VA.',
   'dishwasher-repair':
-    'Dishwasher not draining, leaking or cleaning well? In-home repair in Philadelphia 19115/19116, Montgomery County and selected PA/NJ ZIPs. Contact 5VA.',
+    'Dishwasher not draining, leaking or cleaning well? In-home repair in select ZIP codes near Philadelphia, PA. Contact 5VA.',
   'freezer-repair':
-    'Freezer warming up or icing over? Household freezer repair in Philadelphia 19115/19116 and selected PA/NJ ZIPs. Call or text 5VA with the model.',
+    'Freezer warming up or icing over? Household freezer repair in select ZIP codes near Philadelphia, PA. Call or text 5VA with the model.',
   'microwave-repair':
-    'Microwave not heating or controls not working? Household microwave repair in Philadelphia 19115/19116 and selected PA/NJ areas. Discuss your model with 5VA.',
+    'Microwave not heating or controls not working? Household microwave repair in select ZIP codes near Philadelphia, PA. Discuss your model with 5VA.',
   'ice-maker-repair':
-    'Fridge not making ice? In-home refrigerator ice maker repair in Philadelphia 19115/19116, Montgomery County and selected PA/NJ ZIPs. Call or text 5VA.',
+    'Fridge not making ice? In-home refrigerator ice maker repair in select ZIP codes near Philadelphia, PA. Call or text 5VA.',
 };
 const base = new URL('/', Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -83,7 +83,7 @@ const schema = [
 ---
 
 <Layout
-  title={`${service.title} in Philadelphia | 5VA`}
+  title={`${service.title} near Philadelphia, PA | 5VA`}
   description={searchDescriptions[service.slug]}
   schema={schema}
 >
@@ -98,15 +98,14 @@ const schema = [
       </div>
       <div class="service-hero-grid">
         <div>
-          <h1>{service.title} in Philadelphia</h1>
+          <h1>{service.title} near Philadelphia, PA</h1>
           <p class="lead">{service.description}</p>
           <div class="service-coverage">
             <Icon name="pin" size={20} />
             <p>
-              In-home visits in{' '}
-              <a href="/service-areas/philadelphia/">Philadelphia 19115 and 19116</a>,{' '}
-              <a href="/service-areas/montgomery-county/">Montgomery County</a>, and selected PA and
-              NJ ZIP codes.{' '}
+              We visit homes in select Pennsylvania ZIP codes, including{' '}
+              <a href="/service-areas/montgomery-county/#abington">Abington 19001</a> and{' '}
+              <a href="/service-areas/#zip-19446">Lansdale 19446</a>.{' '}
               <a class="service-zip-link" href="/service-areas/#coverage">
                 See all covered ZIP codes
               </a>

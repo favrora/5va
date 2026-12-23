@@ -3,6 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CallMeasurement from '../components/CallMeasurement.astro';
 import { serviceAreaSchema } from '../data/territory';
+import { copyrightYear } from '../data/calendar';
 import { business, googleReviewSummary } from '../data/business';
 import { services } from '../data/content';
 import { pageDates } from '../data/page-dates';
@@ -67,7 +68,7 @@ const organization = {
     availableLanguage: ['English', 'Russian'],
   },
   description:
-    'Mobile residential appliance repair in Philadelphia 19115 and 19116, Montgomery County PA and selected PA/NJ ZIP codes. Open daily 7 AM–8 PM Eastern. No appliance sales, retail parts sales, or commercial repairs.',
+    'Mobile residential appliance repair in selected Pennsylvania ZIP codes near Philadelphia. Open daily 7 AM–8 PM Eastern. No appliance sales, retail parts sales, or commercial repairs.',
   areaServed: serviceAreaSchema,
   openingHoursSpecification: [
     {
@@ -83,7 +84,7 @@ const organization = {
     '@type': 'CollectionPage',
     '@id': `${base}reviews/#webpage`,
     url: `${base}reviews/`,
-    ...(isHome ? { description: googleReviewSummary } : {}),
+    description: googleReviewSummary,
   },
   ...(showServiceCatalog ? { hasOfferCatalog: catalog } : {}),
   logo: new URL('/brand-mark.svg', Astro.site).href,
@@ -114,6 +115,7 @@ const webPageTypes: Record<string, string> = {
   '/services/': 'CollectionPage',
   '/service-areas/': 'CollectionPage',
 };
+const copyright = { copyrightYear: copyrightYear(), copyrightHolder: { '@id': businessId } };
 const schemas: Record<string, unknown>[] = [
   organization,
   {
@@ -123,6 +125,7 @@ const schemas: Record<string, unknown>[] = [
     url: base,
     name: business.name,
     inLanguage: 'en-US',
+    ...copyright,
     publisher: { '@id': `${base}#business` },
   },
   {
@@ -135,6 +138,7 @@ const schemas: Record<string, unknown>[] = [
     name: title,
     description,
     inLanguage: 'en-US',
+    ...copyright,
     isPartOf: { '@id': `${base}#website` },
     about: { '@id': `${base}#business` },
     primaryImageOfPage: {

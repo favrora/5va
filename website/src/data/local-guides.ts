@@ -1,14 +1,14 @@
 export const localGuides = [
   {
     slug: 'washer-leaking-water-philadelphia',
-    title: 'Washer Leaking Water in Philadelphia? What to Do Next',
+    title: 'Washer Leaking Water? What to Do Next',
     category: 'Laundry care',
-    primaryKeyword: 'washer leaking water Philadelphia',
+    primaryKeyword: 'washer leaking water near Philadelphia',
     relatedServices: ['washer-repair'],
     description:
       'Washer leaking from the door, dispenser or underneath? Use the timing of the leak to plan the right next step and a residential repair visit.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-10-26',
+    updatedOn: '2026-12-23',
     takeaway:
       'Stop the cycle if you can reach the controls safely. Stay out of water near electricity, leave the washer in place, and record when the leak started. A puddle alone does not identify the failed part.',
     sections: [
@@ -117,14 +117,14 @@ export const localGuides = [
   },
   {
     slug: 'refrigerator-making-noise-philadelphia',
-    title: 'Refrigerator Making Noise in Philadelphia? When to Call',
+    title: 'Refrigerator Making Noise? When to Call',
     category: 'Kitchen care',
-    primaryKeyword: 'refrigerator making noise Philadelphia',
+    primaryKeyword: 'refrigerator making noise near Philadelphia',
     relatedServices: ['refrigerator-repair', 'freezer-repair'],
     description:
       'New refrigerator buzz, click, rattle or grinding sound? Compare the timing, cooling and ice-maker behavior before arranging a repair assessment.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-11-26',
+    updatedOn: '2026-12-23',
     takeaway:
       'A new noise matters most in context: when it happens, how it changed and whether cooling changed too. Record from outside the refrigerator; do not remove panels or move it to locate the sound.',
     sections: [
@@ -256,14 +256,14 @@ export const localGuides = [
   },
   {
     slug: 'appliance-repair-philadelphia',
-    title: 'Booking Appliance Repair in Philadelphia: What to Ask',
+    title: 'Booking Appliance Repair Near Philadelphia: What to Ask',
     category: 'Repair planning',
-    primaryKeyword: 'book appliance repair visit Philadelphia',
+    primaryKeyword: 'book appliance repair visit near Philadelphia',
     relatedServices: ['refrigerator-repair', 'washer-repair', 'dishwasher-repair'],
     description:
-      'Need appliance repair in Philadelphia? Confirm the appliance, service ZIP, access and diagnostic charges before booking an at-home visit.',
+      'Need appliance repair near Philadelphia? Confirm the appliance, service ZIP, access and diagnostic charges before booking an at-home visit.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-10-26',
+    updatedOn: '2026-12-23',
     takeaway:
       'Start with the appliance and symptom, then confirm your ZIP code and who can approve the work. Ask about the visit charge before booking; a free first call is separate from an on-site assessment.',
     sections: [
@@ -303,7 +303,7 @@ export const localGuides = [
       {
         heading: 'Confirm the service ZIP before planning your day',
         paragraphs: [
-          'Philadelphia coverage is specifically ZIP codes 19115 and 19116. 5VA also serves all of Montgomery County, Pennsylvania, and the listed nearby Pennsylvania and New Jersey ZIP codes. The complete service-area list is more useful than assuming that every address with a nearby town name is included.',
+          '5VA serves the Pennsylvania ZIP codes in the service directory. Look up the location of the appliance, not your billing address. For example, if you live in Abington but manage a rental in Lansdale, give the rental ZIP, 19446. A town or county name alone can cover more than one ZIP.',
           'Give your ZIP during the first conversation and confirm the appointment for the actual address. There is no customer shop or appliance drop-off location. Service is arranged as a visit to the home, so access and the appliance’s suitability still need to be discussed.',
         ],
         links: [
@@ -312,8 +312,8 @@ export const localGuides = [
             href: '/service-areas/',
           },
           {
-            label: 'See Philadelphia coverage',
-            href: '/service-areas/philadelphia/',
+            label: 'Visit planning for Pennsylvania homes',
+            href: '/service-areas/pennsylvania/',
           },
         ],
       },

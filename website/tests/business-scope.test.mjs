@@ -29,14 +29,12 @@ test('published catalog cannot reintroduce unrelated home repairs', () => {
     assert.ok(service.faqs.length >= 3);
   }
 });
-test('Philadelphia remains primary and PA/NJ pages require location confirmation', () => {
-  assert.equal(areas[0].slug, 'philadelphia');
-  for (const slug of ['pennsylvania', 'new-jersey']) {
-    const area = areas.find((a) => a.slug === slug);
-    assert.equal(area?.kind, 'State');
-    assert.match(area.intro, /ZIP code/);
-    assert.match(area.localNote, /not|confirm/);
-  }
+test('the service directory covers selected Pennsylvania ZIPs only', () => {
+  assert.deepEqual(
+    areas.map((area) => area.slug),
+    ['montgomery-county', 'pennsylvania'],
+  );
+  for (const area of areas) assert.match(area.intro, /ZIP codes/);
   assert.equal(business.phoneHref, 'tel:+12677048588');
   assert.equal(business.smsHref, 'sms:+12677048588');
   assert.equal(new URL(business.mapsUrl).searchParams.get('cid'), '12282828888363558368');

@@ -24,6 +24,7 @@ export const novemberDishwasherGuides: Guide[] = [
     description:
       'Trace dishwasher odors to the filter, lingering water, or the sink cabinet. Learn what you can check safely and when cleaning alone is unlikely to help.',
     publishedOn: '2026-11-22',
+    updatedOn: '2026-12-23',
     primaryKeyword: 'dishwasher smells',
     relatedServices: ['dishwasher-repair'],
     takeaway:
@@ -87,7 +88,7 @@ export const novemberDishwasherGuides: Guide[] = [
         heading: 'Know when to arrange a dishwasher assessment',
         paragraphs: [
           'An odor that persists after approved cleaning, especially with grit, poor drainage, leaks, or repeat errors, is worth describing to a technician. Tell us the model if the label is easy to reach, the cycle you ran, where the odor is strongest, and whether it happens with the dishwasher off. Mention a recent dishwasher, disposal, or sink installation without moving anything under the counter.',
-          '5VA assesses household dishwashers in Philadelphia ZIP codes 19115 and 19116, throughout Montgomery County, PA, and in selected Pennsylvania and New Jersey ZIP codes. We repair appliances at your home. Sink and household drain repairs fall outside that service, as do commercial machines and retail parts sales. Call or text to confirm coverage and any diagnostic charge before booking.',
+          '5VA assesses household dishwashers in the Pennsylvania ZIP codes listed in our service directory. We repair appliances at your home. Sink and household drain repairs fall outside that service, as do commercial machines and retail parts sales. Call or text to confirm coverage and any diagnostic charge before booking.',
         ],
         links: [
           { label: 'In-home dishwasher repair', href: '/services/dishwasher-repair/' },
@@ -135,6 +136,7 @@ export const novemberDishwasherGuides: Guide[] = [
     description:
       'Learn what damp plastic, water on glassware, and a wet tub can each tell you. Compare your model’s drying options before arranging dishwasher repair.',
     publishedOn: '2026-11-22',
+    updatedOn: '2026-12-23',
     primaryKeyword: 'dishwasher not drying',
     relatedServices: ['dishwasher-repair'],
     takeaway:
@@ -191,7 +193,7 @@ export const novemberDishwasherGuides: Guide[] = [
         heading: 'Report other symptoms with the drying problem',
         paragraphs: [
           'A large pool above the filter after the cycle, detergent left in the dispenser, or plates that are still dirty tells a different story from clean plates that dry poorly. Note those symptoms together. If a fault code or an unexpected shutdown is involved, photograph the display if safe. Stop using the dishwasher if it leaks, trips power, or smells strongly of burning.',
-          '5VA assesses residential dishwashers at homes in Philadelphia ZIP codes 19115 and 19116, across Montgomery County, PA, and in selected Pennsylvania and New Jersey ZIP codes. Share the model, cycle name, and which dishes stay wet. Ask about coverage and visit charges before booking. Household plumbing work, commercial machines, and parts-only purchases are outside our repair service.',
+          '5VA assesses residential dishwashers at homes in the Pennsylvania ZIP codes listed in our service directory. Share the model, cycle name, and which dishes stay wet. Ask about coverage and visit charges before booking. Household plumbing work, commercial machines, and parts-only purchases are outside our repair service.',
         ],
         links: [
           {
@@ -246,7 +248,7 @@ export const novemberDishwasherGuides: Guide[] = [
     description:
       'Distinguish a blank dishwasher panel from a locked, delayed, or unlatched machine. Learn what to record for safe diagnosis before arranging repair.',
     publishedOn: '2026-11-22',
-    updatedOn: '2026-11-26',
+    updatedOn: '2026-12-23',
     primaryKeyword: 'dishwasher wont turn on',
     relatedServices: ['dishwasher-repair'],
     takeaway:
@@ -320,7 +322,7 @@ export const novemberDishwasherGuides: Guide[] = [
         heading: 'Prepare a short description for a repair visit',
         paragraphs: [
           'State whether the machine is fully dark or responds but will not start. Include the last cycle that completed, any symbol or beep, and whether the work follows a move, outage, or cabinet change. Bring along a photo of the model label only if accessible without moving the dishwasher.',
-          '5VA visits homes in Philadelphia ZIP codes 19115 and 19116, all of Montgomery County, PA, and selected Pennsylvania and New Jersey ZIP codes. We assess residential dishwashers and explain the proposed repair and price after inspection. Call or text to confirm coverage and any diagnostic charge. Household wiring, plumbing, commercial equipment, and retail parts purchases are outside the service.',
+          '5VA visits homes in the Pennsylvania ZIP codes listed in our service directory. We assess residential dishwashers and explain the proposed repair and price after inspection. Call or text to confirm coverage and any diagnostic charge. Household wiring, plumbing, commercial equipment, and retail parts purchases are outside the service.',
         ],
         links: [
           {

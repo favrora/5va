@@ -24,7 +24,7 @@ export const symptomGuides: Guide[] = [
     description:
       'Dishwasher leaving grit, white film or detergent behind? Find what to check on one rack or both, and when to call for dishwasher repair.',
     publishedOn: '2026-11-11',
-    updatedOn: '2026-11-26',
+    updatedOn: '2026-12-23',
     primaryKeyword: 'dishwasher not cleaning dishes',
     relatedServices: ['dishwasher-repair'],
     takeaway:
@@ -103,7 +103,7 @@ export const symptomGuides: Guide[] = [
         heading: 'Prepare for a dishwasher repair visit',
         paragraphs: [
           'Share your ZIP code, the accessible model number, and a short description such as “the top rack has grit after a normal cycle, the lower rack is clean, and the dispenser opened.” Mention a recent installation, disposal replacement, or repeated error. Include one photo of the rack pattern if it helps. Leave the machine installed.',
-          '5VA assesses household dishwashers at customers’ homes in its listed Philadelphia-area ZIP codes and surrounding service area. Confirm coverage and what the diagnostic visit includes before booking. If an appliance fault is found, review the proposed work and price before authorizing repair.',
+          '5VA assesses household dishwashers at customers’ homes in the listed Pennsylvania ZIP codes. Confirm coverage and what the diagnostic visit includes before booking. If an appliance fault is found, review the proposed work and price before authorizing repair.',
         ],
         links: [
           { label: 'Household dishwasher repair', href: '/services/dishwasher-repair/' },
@@ -144,7 +144,7 @@ export const symptomGuides: Guide[] = [
     description:
       'Find safe next steps for a dryer that will not start, from a blank control panel to a dryer that clicks, hums, or stops as the cycle begins.',
     publishedOn: '2026-11-11',
-    updatedOn: '2026-11-26',
+    updatedOn: '2026-12-23',
     primaryKeyword: 'dryer won’t start',
     relatedServices: ['dryer-repair'],
     takeaway:
@@ -218,7 +218,7 @@ export const symptomGuides: Guide[] = [
         heading: 'Arrange a residential dryer repair assessment',
         paragraphs: [
           'Gather the accessible model label, ZIP code, dryer type if known, and a short timeline. Say if the unit is stacked, in a closet, or difficult to access. For example, “the display lights, the dryer clicks when I press Start, and the drum never moves” is enough to start a useful conversation.',
-          '5VA visits homes in covered Philadelphia-area communities. Confirm your ZIP and appliance type, ask what a diagnostic visit includes, and review the proposed repair after inspection. Where the unit is older or has multiple issues, compare the diagnosed repair with the full cost of a replacement, including installation and removal.',
+          '5VA visits homes in covered ZIP codes near Philadelphia. Confirm your ZIP and appliance type, ask what a diagnostic visit includes, and review the proposed repair after inspection. Where the unit is older or has multiple issues, compare the diagnosed repair with the full cost of a replacement, including installation and removal.',
         ],
         links: [
           { label: 'Household dryer repair', href: '/services/dryer-repair/' },

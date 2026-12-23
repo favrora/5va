@@ -7,6 +7,7 @@ type Guide = Pick<
   | 'category'
   | 'description'
   | 'publishedOn'
+  | 'updatedOn'
   | 'primaryKeyword'
   | 'relatedServices'
   | 'takeaway'
@@ -22,6 +23,7 @@ export const dryerSqueakingGuide: Guide = {
   description:
     'Compare a brief startup squeak with a repeated chirp, scrape, or squeal after warm-up. Learn safe checks and when to call for dryer repair.',
   publishedOn: '2026-11-22',
+  updatedOn: '2026-12-23',
   primaryKeyword: 'dryer squeaking',
   relatedServices: ['dryer-repair'],
   takeaway:
@@ -102,7 +104,7 @@ export const dryerSqueakingGuide: Guide = {
       heading: 'Prepare for a dryer repair visit',
       paragraphs: [
         'A useful description is “electric dryer, a chirp every few seconds after about ten minutes, a regular towel load, heat seemed normal.” Add the model if the label is accessible and mention a stacked installation, a tight closet, or limited access to the front of the dryer. Give your ZIP code or town so the service team can confirm the address.',
-        '5VA assesses residential dryers at customers’ homes in Philadelphia ZIPs 19115 and 19116, throughout Montgomery County, and in other listed PA and NJ ZIP codes. Call or text to confirm your model, coverage, and the diagnostic visit. The initial call is free. Review the proposed work and price after inspection before authorizing a repair.',
+        '5VA assesses residential dryers at customers’ homes in the Pennsylvania ZIP codes listed in our service directory. Call or text to confirm your model, coverage, and the diagnostic visit. The initial call is free. Review the proposed work and price after inspection before authorizing a repair.',
       ],
       links: [
         { label: 'Arrange an in-home dryer assessment', href: '/services/dryer-repair/' },

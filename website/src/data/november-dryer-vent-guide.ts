@@ -23,7 +23,7 @@ export const novemberDryerVentGuide: Guide = {
   description:
     'Learn what you can safely clear at the lint screen and a ground-level vent hood, when the duct needs professional cleaning, and when to seek dryer repair.',
   publishedOn: '2026-11-22',
-  updatedOn: '2026-11-26',
+  updatedOn: '2026-12-23',
   primaryKeyword: 'how to clean dryer vent',
   relatedServices: ['dryer-repair'],
   takeaway:
@@ -87,7 +87,7 @@ export const novemberDryerVentGuide: Guide = {
       heading: 'When the dryer itself needs an assessment',
       paragraphs: [
         'If the exhaust path checks out and towels are still damp, record whether the drum tumbles, whether the heat changed, and what the controls display. A sensor cycle that ends early, a drum that stalls, and a cycle with no heat each give an appliance technician a different starting point. Report what happened on the last ordinary load and mention any duct work already completed.',
-        '5VA assesses and repairs household dryers at customers’ homes. For building duct cleaning or vent installation, contact a vent specialist. For an appliance assessment, call or text to confirm coverage in Philadelphia ZIPs 19115 and 19116, across Montgomery County, or in the other listed PA and NJ ZIP codes.',
+        '5VA assesses and repairs household dryers at customers’ homes. For building duct cleaning or vent installation, contact a vent specialist. For an appliance assessment, call or text to confirm coverage in the Pennsylvania ZIP codes listed in our service directory.',
       ],
       links: [
         { label: 'What to record when clothes stay damp', href: '/blog/dryer-not-drying/' },
