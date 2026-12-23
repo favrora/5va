@@ -5,7 +5,6 @@ import {
   initCallMeasurement,
   ANALYTICS_CONTAINER_ID,
   PRIMARY_ANALYTICS_ID,
-  SECONDARY_ANALYTICS_ID,
   CONSENT_KEY,
   CONSENT_SCOPE,
   CONSENT_MAX_AGE,
@@ -219,20 +218,14 @@ function fixture({
     commands,
     phoneConfig,
     googleConsent: () => commands().filter(([kind]) => kind === 'consent'),
-    analyticsDestinations: () =>
-      commands()
-        .filter(
-          ([kind, destination]) =>
-            kind === 'config' &&
-            [PRIMARY_ANALYTICS_ID, SECONDARY_ANALYTICS_ID].includes(destination),
-        )
-        .map(([, destination]) => destination),
+    directAnalyticsConfigs: () =>
+      commands().filter(([kind, destination]) => kind === 'config' && destination.startsWith('G-')),
     adsDestinations: () =>
       commands()
         .filter(([kind, destination]) => kind === 'config' && destination.startsWith('AW-'))
         .map(([, destination]) => destination),
-    analyticsConfig: (id = SECONDARY_ANALYTICS_ID) =>
-      commands().find(([kind, destination]) => kind === 'config' && destination === id)?.[2],
+    pageContext: () =>
+      commands().find(([kind, value]) => kind === 'set' && value?.page_location)?.[1],
     contact(detail) {
       browser.fire('5va:conversion', { detail });
     },
@@ -250,7 +243,7 @@ function fixture({
   };
 }
 
-test('new visits load both Analytics destinations without a prompt or Ads', () => {
+test('new visits load only the designated GTM container without a separate GA4 config', () => {
   for (const search of [
     '',
     '?utm_source=google',
@@ -268,17 +261,13 @@ test('new visits load both Analytics destinations without a prompt or Ads', () =
       [[`https://www.googletagmanager.com/gtm.js?id=${ANALYTICS_CONTAINER_ID}`, true]],
     );
     assert.deepEqual(f.googleConsent(), ANALYTICS_DEFAULTS);
+    assert.equal(ANALYTICS_CONTAINER_ID, 'GTM-PRJL6C36');
+    assert.equal(PRIMARY_ANALYTICS_ID, 'G-0XMKHF6CBH');
+    assert.deepEqual(f.directAnalyticsConfigs(), []);
     assert.ok(
-      f.commands().findIndex(([kind]) => kind === 'config') >
-        f.commands().findLastIndex(([kind]) => kind === 'consent'),
-      'both regional and global defaults must precede Analytics configuration',
-    );
-    assert.deepEqual(f.analyticsDestinations(), [SECONDARY_ANALYTICS_ID]);
-    assert.equal(f.analyticsConfig().send_page_view, true);
-    assert.equal(
-      f.analyticsConfig(PRIMARY_ANALYTICS_ID),
-      undefined,
-      'the container configures the primary property',
+      f.browser.dataLayer.findIndex((entry) => entry.event === 'gtm.js') >
+        f.browser.dataLayer.findLastIndex((entry) => entry[0] === 'consent'),
+      'both regional and global defaults must precede the container startup',
     );
     const [initial, ...queue] = f.browser.dataLayer;
     assert.ok(initial['gtm.blocklist'].includes('gaawe'));
@@ -292,7 +281,7 @@ test('new visits load both Analytics destinations without a prompt or Ads', () =
     assert.equal(f.storage.size, 0, 'do not save permission or ad click parameters');
     f.contact({ event: 'phone_click', placement: 'home-hero' });
     f.contact({ event: 'sms_click', placement: 'footer' });
-    assert.equal(f.events().length, 4);
+    assert.equal(f.events().length, 2);
     f.opener.fire('click');
     assert.equal(f.card.hidden, false);
     assert.equal(f.opener.getAttribute('aria-expanded'), 'true');
@@ -300,7 +289,7 @@ test('new visits load both Analytics destinations without a prompt or Ads', () =
     assert.equal(f.opener.getAttribute('aria-expanded'), 'false');
     assert.equal(JSON.parse(f.storage.get(CONSENT_KEY)).choice, 'denied');
     f.contact({ event: 'phone_click', placement: 'home-hero' });
-    assert.equal(f.events().length, 4, 'an explicit refusal stops measurement immediately');
+    assert.equal(f.events().length, 2, 'an explicit refusal stops measurement immediately');
     assert.ok(f.scripts[0].removed);
     assert.equal(f.numberLink.getAttribute('href'), HREF);
   }
@@ -318,7 +307,7 @@ test('manual opt-in adds Ads and grants storage without reconfiguring Analytics 
     [[`https://www.googletagmanager.com/gtm.js?id=${ANALYTICS_CONTAINER_ID}`, true]],
   );
 
-  assert.equal(f.analyticsConfig().send_page_view, true);
+  assert.deepEqual(f.directAnalyticsConfigs(), []);
   assert.equal(f.card.hidden, true);
   assert.equal(f.activeElement, f.opener);
   assert.deepEqual(JSON.parse(f.storage.get(CONSENT_KEY)), {
@@ -341,8 +330,8 @@ test('manual opt-in adds Ads and grants storage without reconfiguring Analytics 
       },
     ],
   ]);
-  assert.equal(f.analyticsConfig().page_location, 'https://5varepair.com/');
-  assert.equal(f.analyticsConfig().page_referrer, '');
+  assert.equal(f.pageContext().page_location, 'https://5varepair.com/');
+  assert.equal(f.pageContext().page_referrer, '');
   assert.deepEqual(f.adsDestinations(), ['AW-18107060066', 'AW-18107060066/gh8dCJiDvKgdEOKej7pD']);
   assert.equal(f.phoneConfig().phone_conversion_number, PHONE);
   assert.deepEqual(f.phoneConfig().phone_conversion_options, { timeout: 5000, cache: false });
@@ -350,7 +339,7 @@ test('manual opt-in adds Ads and grants storage without reconfiguring Analytics 
   f.allow.fire('click');
   f.init();
   assert.equal(f.scripts.length, 1, 'duplicate interaction or initialization must not add scripts');
-  assert.deepEqual(f.analyticsDestinations(), [SECONDARY_ANALYTICS_ID]);
+  assert.deepEqual(f.directAnalyticsConfigs(), []);
   assert.equal(f.adsDestinations().length, 2);
 });
 
@@ -392,17 +381,14 @@ test('page measurement strips queries, fragments and referrer paths before confi
         search: '?email=private@example.com&zip=19115#gclid=private',
         referrer,
       });
-      assert.equal(
-        f.analyticsConfig().page_location,
-        'https://5varepair.com/services/washer-repair/',
-      );
-      assert.equal(f.analyticsConfig().page_referrer, expected);
+      assert.equal(f.pageContext().page_location, 'https://5varepair.com/services/washer-repair/');
+      assert.equal(f.pageContext().page_referrer, expected);
 
       assert.doesNotMatch(JSON.stringify(f.browser.dataLayer), /private|password|customer|19115/);
       assert.deepEqual(
-        f.analyticsDestinations(),
-        [SECONDARY_ANALYTICS_ID],
-        'only the secondary property is configured by the site',
+        f.directAnalyticsConfigs(),
+        [],
+        'the GTM container owns the only GA4 configuration',
       );
     }
   }
@@ -414,11 +400,11 @@ test('limited Analytics classifies only the public Google Business Profile campa
   assert.deepEqual(f.adsDestinations(), []);
   assert.deepEqual(
     Object.fromEntries(
-      Object.entries(f.analyticsConfig()).filter(([key]) => key.startsWith('campaign_')),
+      Object.entries(f.pageContext()).filter(([key]) => key.startsWith('campaign_')),
     ),
     { campaign_source: 'google', campaign_medium: 'organic', campaign_name: 'business-profile' },
   );
-  assert.equal(f.analyticsConfig().page_location, 'https://5varepair.com/');
+  assert.equal(f.pageContext().page_location, 'https://5varepair.com/');
   assert.doesNotMatch(JSON.stringify(f.commands()), /private@example|19115/);
   for (const [search, referrer] of [
     [campaign.replace('business-profile', 'private'), ''],
@@ -427,7 +413,7 @@ test('limited Analytics classifies only the public Google Business Profile campa
     [campaign, 'https://5varepair.com/services/'],
   ]) {
     const other = fixture({ search, referrer });
-    assert.equal(other.analyticsConfig().campaign_source, undefined);
+    assert.equal(other.pageContext().campaign_source, undefined);
   }
 });
 
@@ -443,7 +429,7 @@ test('only optional Ads receives an eligible Google click identifier', () => {
     adConfig[2].page_location,
     'https://5varepair.com/services/washer-repair/?gclid=QA-Click_123',
   );
-  assert.equal(f.analyticsConfig().page_location, 'https://5varepair.com/services/washer-repair/');
+  assert.equal(f.pageContext().page_location, 'https://5varepair.com/services/washer-repair/');
   assert.ok(
     f
       .commands()
@@ -455,15 +441,15 @@ test('only optional Ads receives an eligible Google click identifier', () => {
   );
 });
 
-test('call and SMS intent events reach both Analytics properties once per interaction', () => {
+test('call and SMS intent events target only the GTM property once per interaction', () => {
   const f = fixture({
     pathname: '/blog/washer-not-draining/',
     search: '?email=do-not-send@example.com',
   });
   f.contact({ event: 'phone_click', placement: 'header' });
-  assert.equal(f.events().length, 2, 'limited measurement sends contact intent without Ads');
+  assert.equal(f.events().length, 1, 'limited measurement sends contact intent without Ads');
   f.allow.fire('click');
-  assert.equal(f.events().length, 2, 'never replay an interaction when upgrading consent');
+  assert.equal(f.events().length, 1, 'never replay an interaction when upgrading consent');
   f.init();
   for (const placement of [
     'header',
@@ -482,20 +468,17 @@ test('call and SMS intent events reach both Analytics properties once per intera
         message: 'Never send appliance or customer details',
         phone: '+18005550123',
       });
-      assert.equal(f.events().length, before + 2);
+      assert.equal(f.events().length, before + 1);
       const parameters = {
         page_location: 'https://5varepair.com/blog/washer-not-draining/',
         page_referrer: '',
         placement,
         contact_method: event === 'phone_click' ? 'phone' : 'sms',
       };
-      assert.deepEqual(f.events().slice(-2), [
-        [
-          'event',
-          event === 'phone_click' ? 'click_phone' : 'text_us',
-          { send_to: PRIMARY_ANALYTICS_ID, ...parameters },
-        ],
-        ['event', event, { send_to: SECONDARY_ANALYTICS_ID, ...parameters }],
+      assert.deepEqual(f.events().at(-1), [
+        'event',
+        event === 'phone_click' ? 'click_phone' : 'text_us',
+        { send_to: PRIMARY_ANALYTICS_ID, ...parameters },
       ]);
     }
   }
@@ -530,7 +513,6 @@ test('unrecognized events are ignored and arbitrary placement text cannot leak i
   ]) {
     f.contact({ event: 'sms_click', placement });
     assert.equal(f.events().at(-1)[2].placement, 'site');
-    assert.equal(f.events().at(-2)[2].placement, 'site');
   }
   assert.doesNotMatch(JSON.stringify(f.events()), /private|555|xxxx/);
 });
@@ -575,7 +557,7 @@ test('denied, ambiguous or inaccessible preferences fail closed', () => {
   }
   const accepted = fixture({ stored: saved('allowed', NOW - 1000) });
   assert.equal(accepted.scripts.length, 1, 'valid acceptance applies to subsequent pages');
-  assert.deepEqual(accepted.analyticsDestinations(), [SECONDARY_ANALYTICS_ID]);
+  assert.deepEqual(accepted.directAnalyticsConfigs(), []);
   assert.equal(accepted.adsDestinations().length, 2);
   assert.equal(accepted.googleConsent().at(-1)[2].analytics_storage, 'granted');
   assert.equal(accepted.card.hidden, true);
@@ -662,9 +644,7 @@ test('withdrawal restores direct calls, preserves SMS, clears only known first-p
   f.decline.fire('click');
   assert.equal(f.reloads, 1);
   assert.ok(f.scripts.every((script) => script.removed));
-  for (const id of [PRIMARY_ANALYTICS_ID, SECONDARY_ANALYTICS_ID]) {
-    assert.equal(f.browser[`ga-disable-${id}`], true);
-  }
+  assert.equal(f.browser[`ga-disable-${PRIMARY_ANALYTICS_ID}`], true);
   assert.equal(JSON.parse(f.storage.get(CONSENT_KEY)).choice, 'denied');
   for (const link of f.callLinks) assert.equal(link.getAttribute('href'), HREF);
   assert.equal(f.numberText.nodeValue, PHONE);
@@ -722,11 +702,11 @@ test('withdrawal or invalidation in another tab stops measurement; a storage eve
 test('a new denial stops an already active limited Analytics page immediately', () => {
   const f = fixture();
   f.contact({ event: 'sms_click', placement: 'footer' });
-  assert.equal(f.events().length, 2);
+  assert.equal(f.events().length, 1);
   f.storage.set(CONSENT_KEY, saved('denied'));
   f.browser.fire('storage', { key: CONSENT_KEY });
   f.contact({ event: 'sms_click', placement: 'footer' });
-  assert.equal(f.events().length, 2);
+  assert.equal(f.events().length, 1);
   assert.equal(f.numberLink.getAttribute('href'), HREF);
   assert.equal(f.reloads, 1);
 });

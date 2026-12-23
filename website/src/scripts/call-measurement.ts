@@ -2,14 +2,12 @@ const TAG_ID = 'AW-18107060066';
 const CONVERSION = `${TAG_ID}/gh8dCJiDvKgdEOKej7pD`;
 export const ANALYTICS_CONTAINER_ID = 'GTM-PRJL6C36';
 export const PRIMARY_ANALYTICS_ID = 'G-0XMKHF6CBH';
-export const SECONDARY_ANALYTICS_ID = 'G-Y98Z0R2BVN';
 const NUMBER = '+1 (267) 704-8588';
 const PHONE_HREF = 'tel:+12677048588';
 export const CONSENT_KEY = '5va-measurement-v2';
 export const CONSENT_SCOPE = 'analytics-and-ad-calls';
 export const CONSENT_MAX_AGE = 180 * 24 * 60 * 60 * 1000;
 const LEGACY_CONSENT_KEY = '5va-call-measurement-v1';
-const destinations = [PRIMARY_ANALYTICS_ID, SECONDARY_ANALYTICS_ID] as const;
 const deniedConsent = {
   ad_storage: 'denied',
   ad_user_data: 'denied',
@@ -39,7 +37,7 @@ type Preference = Choice | 'limited' | 'blocked';
 type TagWindow = Window & {
   dataLayer?: unknown[];
   gtag?: (...parameters: unknown[]) => void;
-} & Partial<Record<`ga-disable-${(typeof destinations)[number]}`, boolean>>;
+} & Partial<Record<`ga-disable-${typeof PRIMARY_ANALYTICS_ID}`, boolean>>;
 
 export function initCallMeasurement({
   window: browser = window,
@@ -232,7 +230,7 @@ export function initCallMeasurement({
     if (loaded) return;
     loaded = true;
     const target = browser as TagWindow;
-    for (const destination of destinations) target[`ga-disable-${destination}`] = false;
+    target[`ga-disable-${PRIMARY_ANALYTICS_ID}`] = false;
     const layer = (target.dataLayer = target.dataLayer || []);
     layer.push({ 'gtm.blocklist': disallowedTags });
     const gtag =
@@ -259,13 +257,7 @@ export function initCallMeasurement({
     };
     gtag('set', pageContext);
     if (allowed) enableAdCalls();
-    gtag('config', SECONDARY_ANALYTICS_ID, {
-      send_page_view: true,
-      ...pageContext,
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-    });
-    // The container registers the primary destination at Initialization. Its
+    // The container registers the only GA4 destination at Initialization. Its
     // repeat registration on Page View would send a second page_view.
     layer.push({
       'gtm.start': now(),
@@ -324,7 +316,7 @@ export function initCallMeasurement({
     restoreNumber();
     if (loaded) {
       const target = browser as TagWindow;
-      for (const destination of destinations) target[`ga-disable-${destination}`] = true;
+      target[`ga-disable-${PRIMARY_ANALYTICS_ID}`] = true;
       target.gtag?.('consent', 'update', deniedConsent);
       try {
         clearMeasurementCookies();
@@ -408,7 +400,6 @@ export function initCallMeasurement({
       send_to: PRIMARY_ANALYTICS_ID,
       ...parameters,
     });
-    target.gtag?.('event', name, { send_to: SECONDARY_ANALYTICS_ID, ...parameters });
   });
   const choice = readChoice();
   allowed = choice === 'allowed';
