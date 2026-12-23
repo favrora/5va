@@ -77,6 +77,7 @@ import { business } from '../data/business';
 
   .home-feature-copy {
     width: min(51%, 565px);
+    container-type: inline-size;
     padding-block: 12px 22px;
   }
 
@@ -91,12 +92,14 @@ import { business } from '../data/business';
 
   h1 span {
     display: block;
+    font-size: min(1em, 10.6cqi);
+    text-wrap: balance;
     color: var(--accent-strong);
   }
 
   .home-feature-lead {
     max-width: 485px;
-    margin-block: 22px 25px;
+    margin-block: 22px 10px;
     color: var(--muted);
     font-size: 20px;
     line-height: 1.6;
@@ -115,9 +118,6 @@ import { business } from '../data/business';
   }
   .home-feature-lead .home-zip:is(:hover, :focus-visible) {
     color: var(--ink);
-  }
-  .home-feature-copy .home-feature-lead {
-    margin-block-end: 10px;
   }
   .home-feature-actions {
     display: flex;
@@ -235,7 +235,7 @@ import { business } from '../data/business';
     }
 
     .home-feature-lead {
-      margin-block: 16px 20px;
+      margin-block: 16px 10px;
       font-size: 17px;
     }
 
