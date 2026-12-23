@@ -40,6 +40,20 @@ export const costGuides: Guide[] = [
         },
       },
       {
+        anchor: 'example',
+        heading: 'The refrigerator fits the opening, but can the doors open?',
+        paragraphs: [
+          'Consider a hypothetical $420 repair and a $680 replacement with $95 delivery and removal. The installed replacement starts at $775, a difference of $355. That comparison assumes the doors can open far enough to pull out the drawers. A wall on the hinge side can change which replacement will actually work.',
+          'Before declining the repair, check the new model’s clearance diagram against the wall, island and door swing. Include required water connection work in the replacement column and any unpaid visit fee in the correct option. Keep the cost of food already lost separate if it is the same either way. These figures illustrate the calculation only.',
+        ],
+        links: [
+          {
+            href: '/blog/fridge-water-filter-replacement/',
+            label: 'If the quote involves the filter housing or water flow',
+          },
+        ],
+      },
+      {
         heading: 'Match the estimate to the actual symptom',
         paragraphs: [
           'Start with what happened during normal use: both compartments warm, refrigerator warm while the freezer still freezes, water on the floor, or a door that does not close normally. Include when the change began and whether food temperatures were measured. A display setting is not necessarily the actual temperature inside the cabinet.',
@@ -203,6 +217,20 @@ export const costGuides: Guide[] = [
           {
             label: 'See washer repair service areas and ZIP codes',
             href: '/service-areas/#coverage',
+          },
+        ],
+      },
+      {
+        anchor: 'example',
+        heading: 'A stacked washer with two very different quotes',
+        paragraphs: [
+          'Suppose a $260 estimate excludes separating a stacked pair. The second estimate is $340 and includes separation, reassembly and a final check. The apparent $80 saving disappears if the first provider charges more than $80 to handle the stack. At $110 extra, the first total becomes $370, or $30 higher. These are example amounts.',
+          'Ask whether both estimates cover the same fault and whether the dryer can stay in place. If a separate crew is needed, establish who arranges it and who reconnects and checks the dryer. A repair can also require a second appointment, so confirm the return charge before approving a part.',
+        ],
+        links: [
+          {
+            href: '/blog/appliance-repair-visit-checklist/',
+            label: 'Settle access and authorization before the visit',
           },
         ],
       },
@@ -372,7 +400,7 @@ export const costGuides: Guide[] = [
     primaryKeyword: 'dryer repair cost',
     relatedServices: ['dryer-repair', 'washer-repair'],
     publishedOn: '2026-10-31',
-    updatedOn: '2026-11-26',
+    updatedOn: '2026-12-23',
     takeaway:
       'A dryer repair bill should explain the diagnosed fault, the complete proposed work and any separate airflow or installation issue. National price guides are a starting reference, not a local quote. 5VA determines the repair price after an on-site inspection.',
     sections: [
@@ -402,6 +430,17 @@ export const costGuides: Guide[] = [
           'Tell the provider whether you have a gas dryer, a conventional electric vented dryer, a condenser dryer or a heat-pump model. If you are unsure, share the safely accessible model number instead of moving equipment or inspecting connections. A visible control panel alone may not identify the heating arrangement.',
           'A ventless appliance has a different moisture-handling arrangement from one connected to an exhaust duct. Price tables for conventional heating elements do not automatically apply to a heat-pump dryer. The exact model also matters for parts, normal user maintenance and installation requirements. Discuss the appliance before assuming a common repair category fits it.',
           'Stacked laundry and a combined washer-dryer need an installation description too. Include closet access, stairs and anything restricting the work area. Do not unstack the equipment, disconnect a gas line or pull a heavy dryer out to prepare for an appointment.',
+        ],
+      },
+      {
+        anchor: 'example',
+        heading: 'When a dryer repair quote leaves out the vent',
+        paragraphs: [
+          'Imagine a $190 repair and a separate $140 building duct service. If the duct needs work whichever vented dryer you use, a $650 installed replacement also carries the $140 charge. The two totals are $330 and $790. The difference is $460, exactly the same as comparing the two appliance costs alone.',
+          'These figures illustrate how to compare quotes. Check whether the building owner handles the duct, whether a replacement includes a new connector and whether the problem has actually been traced to the dryer. If restricted airflow is the only confirmed problem, ask what evidence supports an appliance part on the quote.',
+        ],
+        links: [
+          { href: '/blog/lg-dryer-d80-code/', label: 'When a Flow Sense code is the only symptom' },
         ],
       },
       {
@@ -568,7 +607,7 @@ export const costGuides: Guide[] = [
     primaryKeyword: 'dishwasher repair cost',
     relatedServices: ['dishwasher-repair'],
     publishedOn: '2026-10-31',
-    updatedOn: '2026-11-26',
+    updatedOn: '2026-12-23',
     takeaway:
       'Compare the complete assessed repair with an installed replacement, not just a dishwasher’s retail price. Published national ranges are planning context; 5VA determines the actual repair price after an on-site inspection.',
     sections: [
@@ -599,6 +638,20 @@ export const costGuides: Guide[] = [
           {
             label: 'Record a dishwasher drainage problem clearly',
             href: '/blog/dishwasher-not-draining/',
+          },
+        ],
+      },
+      {
+        anchor: 'example',
+        heading: 'A new dishwasher may be cheaper until installation is counted',
+        paragraphs: [
+          'Take an illustrative $380 repair and a $340 sale price. Add $125 for installation and $35 for removal to the replacement. The comparison is now $380 against $500 before any other charges. That changes which option costs less by $160 relative to the sticker-price comparison.',
+          'Check whether the old unit can slide out past the finished floor. Ask the installer to confirm the opening height under the counter and any panel or trim requirements. If the drain backed up after disposal work, get the plumbing connection checked before assuming either a new dishwasher or a replacement pump is necessary.',
+        ],
+        links: [
+          {
+            href: '/blog/whirlpool-dishwasher-not-draining/',
+            label: 'A Whirlpool dishwasher that drains only some of the time',
           },
         ],
       },
@@ -722,7 +775,7 @@ export const costGuides: Guide[] = [
     primaryKeyword: 'refrigerator compressor replacement cost',
     relatedServices: ['refrigerator-repair', 'freezer-repair'],
     publishedOn: '2026-10-31',
-    updatedOn: '2026-11-26',
+    updatedOn: '2026-12-23',
     takeaway:
       'A warm refrigerator or a clicking sound does not prove the compressor has failed. Confirm the diagnosis before comparing a complete sealed-system repair with replacement. A compressor part price alone is not the installed repair cost.',
     sections: [
@@ -797,6 +850,20 @@ export const costGuides: Guide[] = [
             ],
           ],
         },
+      },
+      {
+        anchor: 'example',
+        heading: 'A covered compressor can still leave a substantial bill',
+        paragraphs: [
+          'Imagine an estimate listing a $460 compressor, $390 labor, $95 materials and an $85 visit. If the manufacturer confirms full coverage of the compressor alone, the remaining items total $570. If the $85 visit is already included in labor, that total falls to $485. This example illustrates why the same parts coverage can produce different balances.',
+          'Ask for the covered part number, the uncovered work and the claim process in writing. Verify whether the manufacturer must approve a provider before the repair starts. Keep the purchase record and claim number together. An independent assessment and a manufacturer-authorized warranty repair can follow different procedures.',
+        ],
+        links: [
+          {
+            href: '/blog/samsung-refrigerator-not-cooling/',
+            label: 'Check a Samsung cooling display before assuming compressor failure',
+          },
+        ],
       },
       {
         heading: 'Check compressor coverage before approving independent work',

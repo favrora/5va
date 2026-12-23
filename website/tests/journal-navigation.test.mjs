@@ -72,3 +72,23 @@ test('related cards add useful destinations beyond links in the text', () => {
     }
   }
 });
+
+test('guide search understands symptom questions and similar-looking appliance displays', () => {
+  const index = articles.map(guideEntry);
+  for (const [q, page] of Object.entries({
+    'washer says ue': 'lg-washer-ue-code',
+    'lg washer 0E': 'lg-washer-oe-code',
+    'lg washer o e': 'lg-washer-oe-code',
+    'lg dryer d 80': 'lg-dryer-d80-code',
+    'samsung washing machine code sc': 'samsung-washer-sc-code',
+    'what does sc mean on a samsung washing machine': 'samsung-washer-sc-code',
+    'dryer squeaking noise comes and goes': 'dryer-squeaking',
+    'washer draining slowly': 'washer-not-draining',
+    'what to do before appliance technician arrives': 'appliance-repair-visit-checklist',
+    'whirlpool refrigerator ice maker not working': 'whirlpool-ice-maker-not-working',
+    'water under fridge': 'refrigerator-leaking-water',
+    'bosch E:15': 'bosch-dishwasher-e15',
+    'bosch E:24': 'bosch-dishwasher-e24',
+  }))
+    assert.equal(searchGuides(index, q)[0]?.slug, page, q);
+});

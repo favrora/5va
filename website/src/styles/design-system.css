@@ -1031,21 +1031,6 @@ a:where(:not(.button):is(:hover, :focus-visible)) {
   font-size: 15px;
   line-height: 1.6;
 }
-.guide-comparison .guide-table-hint {
-  display: none;
-  margin: 0;
-  padding: 0 20px 14px;
-  border-inline: 1px solid #cdd7e2;
-  background: #e5ebf2;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
-}
-@container guide-comparison (max-width: 561px) {
-  .guide-comparison .guide-table-hint {
-    display: block;
-  }
-}
 .guide-table th {
   background: #d8e2ed;
   color: var(--ink);

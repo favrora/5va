@@ -63,6 +63,20 @@ export const washerOdorGuide = {
       },
     },
     {
+      anchor: 'example',
+      heading: 'Clean clothes smell musty only after they dry',
+      paragraphs: [
+        'Compare a towel straight out of the washer with one from the same load after drying and cooling. If the first smelled fresh, consider the time the load spent damp in the basket, whether thick hems were dry before folding and whether the cabinet where the towels are stored is damp. A second dose of washer cleaner may miss the source entirely.',
+        'If the odor is strongest when opening the empty washer after a day, note whether moisture is collecting in a dispenser or a door fold. Treat standing water or a drain message as a separate problem before using a maintenance cycle.',
+      ],
+      links: [
+        {
+          href: '/blog/dryer-not-drying/',
+          label: 'When towels stay damp through a full dryer cycle',
+        },
+      ],
+    },
+    {
       heading: 'Clean a musty washer in this order',
       paragraphs: [
         'Start with an empty, stopped washer. Check the accessible surfaces your manual identifies, such as the front-load door gasket, drum opening and detergent drawer. For a top-loader, check the accessible tub rim and dispenser area. Follow the manual for wiping the seal and cleaning any removable dispenser. Keep the gasket, hoses and cabinet panels in place.',

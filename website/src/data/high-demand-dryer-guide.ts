@@ -68,6 +68,20 @@ export const dryerSqueakingGuide: Guide = {
       },
     },
     {
+      anchor: 'example',
+      heading: 'Why does the squeak come and go?',
+      paragraphs: [
+        'Separate three versions of “sometimes.” A short chirp at the first turn, a repeated squeak that disappears when the load shifts, and a squeal that begins well into every warm cycle have different timing. Use an existing phone clip to listen for gaps. A zipper strike often changes rhythm as a garment tumbles. A sound that keeps time with each turn deserves a closer look.',
+        'If your last few loads were quiet except for one zippered jacket, examine the garment once the dryer is cool. If the same squeal followed several unrelated loads or became a scrape, stop using the dryer and arrange an inspection. Do not run an empty heated cycle to make a recording.',
+      ],
+      links: [
+        {
+          href: '/blog/dryer-not-spinning/',
+          label: 'If the drum stopped turning when the sound changed',
+        },
+      ],
+    },
+    {
       heading: 'Make a few checks with the dryer off and cool',
       paragraphs: [
         'Look inside the visible drum for loose coins, clips, or other objects. A zipper or buckle can produce a sound that follows the load rather than the machine. If you see something caught in a seal or through a narrow opening, leave it behind for a technician. The edges can be sharp, and forcing a trapped item can tear a seal.',

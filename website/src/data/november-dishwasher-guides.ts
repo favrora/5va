@@ -64,6 +64,20 @@ export const novemberDishwasherGuides: Guide[] = [
         },
       },
       {
+        anchor: 'example',
+        heading: 'The dishwasher smells fine until someone uses the sink',
+        paragraphs: [
+          'Think back to unloading. If the machine smelled clean and the odor came back after dinner dishes were rinsed in the sink, check whether dirty water has reappeared on the dishwasher floor. Compare the smell near the sink with the smell inside the cool machine. A photo taken before any cleaning preserves the water level.',
+          'Tell a plumber or property manager if the sink also gurgles or backs up. If the dishwasher itself retains food residue in one area, take the filter instructions from the model manual. Do not pour drain opener into the appliance or mix cleaning products to mask the odor.',
+        ],
+        links: [
+          {
+            href: '/blog/whirlpool-dishwasher-not-draining/',
+            label: 'When water returns to a Whirlpool dishwasher',
+          },
+        ],
+      },
+      {
         heading: 'Check accessible food and detergent residue',
         paragraphs: [
           'Let the machine cool and look at the lower rack area and visible door-edge surfaces. Some models have a filter you can remove and wash, while others use a different design. Use the instructions for your model. If your manual permits removal, rinse the filter as directed, reinstall it securely, and leave fasteners, pumps, and access panels alone. Stop if you see glass shards or a sharp object you cannot safely remove.',
@@ -174,6 +188,20 @@ export const novemberDishwasherGuides: Guide[] = [
             ],
           ],
         },
+      },
+      {
+        anchor: 'example',
+        heading: 'The top rack drips onto a dry bottom rack',
+        paragraphs: [
+          'Check the order in which you unload. Water can collect in the concave base of an upside-down mug. Pulling out the upper rack first tips that water onto plates that may have dried perfectly. A line of droplets directly below one cup is a useful clue.',
+          'After a completed cycle has cooled, unload the bottom rack first. At the next normal loading, angle cups so the bases drain and secure light containers as the manual recommends. If glassware is still uniformly wet and the cycle never finished, save the exact display. Standing water across the floor of the tub is a separate issue.',
+        ],
+        links: [
+          {
+            href: '/blog/dishwasher-wont-turn-on/',
+            label: 'When the dishwasher stopped before finishing',
+          },
+        ],
       },
       {
         heading: 'Check cycle settings before taking anything apart',
@@ -302,6 +330,20 @@ export const novemberDishwasherGuides: Guide[] = [
         paragraphs: [
           'Check the manual for the buttons and indicators on your model. Some controls sleep between cycles. A lock icon or several flashes after a button press can indicate the control lock is on. A remaining time shown beside a clock symbol can be a delayed start rather than a failed timer. If the indicator is unfamiliar, note it first so you can look it up without changing several settings at once.',
           'On hidden-control models, the order of selecting the cycle, pressing Start, and closing the door can matter. Use the sequence your manufacturer describes. Do not assume that a button combination from a different dishwasher works on yours. If the controls respond but every valid start attempt ends at the same beep or flash, record that response for the service call.',
+        ],
+      },
+      {
+        anchor: 'example',
+        heading: 'It starts with the door open, then nothing happens',
+        paragraphs: [
+          'On some top-control dishwashers you select the cycle while the buttons are visible, press Start and then close the door within a model-specific interval. A light or beep while the door is open can mean the controls accepted a selection. It does not establish that washing began.',
+          'Check the start sequence and any delay indicator in the manual. A utensil sticking out behind the rack can keep the door from seating. Once the machine is off and cool, look for an obvious obstruction without forcing the latch. If pressing on the door is the only way to make the machine respond, stop using it and report that behavior.',
+        ],
+        links: [
+          {
+            href: '/blog/samsung-dishwasher-lc-code/',
+            label: 'If the apparent start is a Samsung leak alert',
+          },
         ],
       },
       {

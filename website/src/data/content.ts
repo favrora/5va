@@ -471,6 +471,17 @@ export const articles = [
         },
       },
       {
+        anchor: 'example',
+        heading: 'The fridge feels warm after groceries, but the display looks normal',
+        paragraphs: [
+          'A long door opening, newly added groceries and an actual loss of cooling can all precede a warm shelf reading. Write down the time the groceries went in, the actual thermometer reading and the last time the compartment was known to be cold. Keep the doors closed while protecting food in reliable cold storage.',
+          'If the freezer is also softening, lead with that information. If a brand-specific display appeared after cleaning the controls, photograph the full panel. A selected temperature is a target. It cannot show how long the food has been warm, and adjusting it cannot make previously unsafe food safe.',
+        ],
+        links: [
+          { href: '/blog/lg-refrigerator-not-cooling/', label: 'LG display reads O FF or 0 FF' },
+        ],
+      },
+      {
         heading: 'Review normal controls and visible airflow',
         paragraphs: [
           'GE advises checking temperature controls and recognizes that settings or model-specific modes can affect cooling. Read the exact manual before changing a control. Write down any message first. Instructions for another refrigerator can use a different dial direction or a different meaning for the same number.',
@@ -623,6 +634,17 @@ export const articles = [
         },
       },
       {
+        anchor: 'example',
+        heading: 'Water left through a small hose but the cycle still will not finish',
+        paragraphs: [
+          'Emptying a front loader through an owner-accessible emergency hose can release trapped water without using the normal drain pump. If you already followed the exact manual, tell the technician how the tub emptied. A dry drum after manual draining does not prove the pump cleared the main outlet.',
+          'If the water level dropped on its own during an ordinary cycle, note whether it went down slowly or returned later. Report any overflow at the laundry sink before using the machine again. Keep a locked door closed and do not loosen a filter cap while water is hot or trapped.',
+        ],
+        links: [
+          { href: '/blog/lg-washer-oe-code/', label: 'How to handle an LG washer showing OE' },
+        ],
+      },
+      {
         heading: 'Keep the cycle and loading history',
         paragraphs: [
           'Whirlpool identifies cycle settings, load balance and excess detergent among reasons laundry can retain water. Record the selected program, whether it used low or no spin and whether the load was unusually bulky. This can help explain wet clothes without treating every result as a pump failure.',
@@ -735,7 +757,7 @@ export const articles = [
     description:
       'Repair or replace a broken appliance? Compare the assessed fault, complete costs, installation, condition and timing with a practical decision worksheet.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-10-26',
+    updatedOn: '2026-12-23',
     sections: [
       {
         heading: 'Start with what an assessment has actually established',
@@ -781,6 +803,20 @@ export const articles = [
             ],
           ],
         },
+      },
+      {
+        anchor: 'example',
+        heading: 'When two close quotes reverse after one phone call',
+        paragraphs: [
+          'For example, a repair quote is $410 and a comparable appliance costs $395. If delivery costs $50 and installation costs $85, replacement comes to $530. The repair saves $120 up front. If a verified manufacturer credit reduces the replacement total by $150, the installed price becomes $380. Now replacement saves $30.',
+          'Enter a credit only after confirming that it applies to the exact model and seller. Treat a fee already paid and nonrefundable under either choice as a past expense. If it will be credited only toward repair, subtract it once from the remaining repair balance. These numbers are illustrative.',
+        ],
+        links: [
+          {
+            href: '/blog/refrigerator-compressor-replacement-cost/',
+            label: 'How a parts-only compressor warranty changes the calculation',
+          },
+        ],
       },
       {
         heading: 'Review condition and repair history without overgeneralizing',

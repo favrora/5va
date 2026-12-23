@@ -75,6 +75,15 @@ export const dryerAndDishwasherGuides: Guide[] = [
         ],
       },
       {
+        anchor: 'example',
+        heading: 'One wet waistband or a whole load of damp towels?',
+        paragraphs: [
+          'Take the last mixed load apart in your head. Dry shirts with one wet waistband can point to different fabric thicknesses or a cycle that ended before the heaviest piece was dry. If the model manual permits, sort by weight when doing the next normal load. Do not use a longer, hotter setting to override an airflow warning.',
+          'If even a uniform load now takes twice as long as it used to, compare the washer’s final spin and any recent change to the exhaust route. When the dryer displays a restriction warning, stop using it and have the air path checked. Extra drying time cannot clear a blocked duct.',
+        ],
+        links: [{ href: '/blog/lg-dryer-d80-code/', label: 'Read the LG Flow Sense warning' }],
+      },
+      {
         heading: 'Follow the water back to the washer',
         paragraphs: [
           'A dryer starts with whatever water the washer spin left behind. If you can wring water from several pieces right after a normal wash, write that down before treating the dryer as the only suspect. A delicate cycle may deliberately use a slower spin. A heavy item bunched up on one side can also interrupt a high-speed spin. Check the washer display and cycle settings against its manual.',
@@ -171,6 +180,20 @@ export const dryerAndDishwasherGuides: Guide[] = [
         paragraphs: [
           'Keep people and pets out of the wet area and stop using the dishwasher. If you can reach the correct breaker from a dry location, turn off its power. If the dishwasher’s water shutoff is clearly identified and accessible from a dry area, close it. For a continuing leak, unclear shutoff, or water near electrical wiring, leave wet controls and plugs alone and call for the appropriate help. Do not stand in water to reach a switch or valve.',
           'Once conditions are safe, move items from nearby dry cabinets to protect them. Note if water ran under flooring, into another cabinet, or downstairs. In a rental or multiunit building, tell the property manager about water spreading beyond the appliance. Photos of the visible first wet spot and any display alert are useful if already available. Leave the dishwasher off and avoid restarting it to make a video.',
+        ],
+      },
+      {
+        anchor: 'example',
+        heading: 'The floor is wet only after you open the door',
+        paragraphs: [
+          'A few drops that land directly below a cup as the rack slides forward have a different history from a puddle already on the floor before unloading. Think about which surface was wet first. A wet cabinet edge, a damp toe kick or swelling in adjacent wood is worth reporting even if the visible puddle was small.',
+          'If the source is uncertain, stop using the appliance. Do not start another cycle with a towel across the front to see how much water escapes. Tell the technician whether the door was still closed when you noticed the water, and whether anyone had just used the sink.',
+        ],
+        links: [
+          {
+            href: '/blog/samsung-dishwasher-lc-code/',
+            label: 'Samsung LC alert with a dry or wet floor',
+          },
         ],
       },
       {

@@ -36,6 +36,7 @@ export const serviceGuides: Record<string, ServiceGuide[]> = {
     },
   ],
   'washer-repair': [
+    { label: 'LG washer shows OE or 0E', href: '/blog/lg-washer-oe-code/' },
     {
       label: 'Washer not filling with water',
       href: '/blog/washing-machine-not-filling-with-water/',
@@ -53,6 +54,7 @@ export const serviceGuides: Record<string, ServiceGuide[]> = {
     },
   ],
   'dryer-repair': [
+    { label: 'LG Flow Sense d80 after vent cleaning', href: '/blog/lg-dryer-d80-code/' },
     { label: 'Dryer drum won’t turn', href: '/blog/dryer-not-spinning/' },
     { label: 'Dryer smells like burning', href: '/blog/dryer-smells-like-burning/' },
     { label: 'Dryer vent and lint screen checks', href: '/blog/how-to-clean-dryer-vent/' },

@@ -52,6 +52,20 @@ export const localGuides = [
         },
       },
       {
+        anchor: 'example',
+        heading: 'Water appears at the front of a stacked pair',
+        paragraphs: [
+          'Water that reaches the front edge of a drain pan may have traveled from the rear of the closet. The lowest wet point identifies where it collected, not necessarily where it started. Note the highest wet mark you can already see without touching the machines or moving the stack.',
+          'If water appeared while the washer was idle, record when it last ran and whether another fixture was in use. In a condo, notify building staff promptly about water spreading to a wall or floor below. Stay clear of wet electrical equipment and leave the washer off. A second cycle can turn a small leak into a larger one.',
+        ],
+        links: [
+          {
+            href: '/blog/appliance-repair-visit-checklist/',
+            label: 'Arrange safe access to a laundry closet',
+          },
+        ],
+      },
+      {
         heading: 'Separate a door leak from a dispenser or drain-area leak',
         paragraphs: [
           'For a front-loader, mention water at the door edge and any garment visibly caught there. Do not pull clothing out of a locked door or probe a seal while the machine is running. For a top-loader, say whether water appeared around the lid or dispenser. An overview of the installation helps distinguish those reports from water emerging underneath.',
@@ -133,6 +147,20 @@ export const localGuides = [
         paragraphs: [
           'A refrigerator can click, change fan speed or make brief ice-related sounds during ordinary operation. GE describes a range of normal model-dependent sounds. The useful distinction is a new change in your kitchen: louder than usual, lasting longer, happening more often, or accompanied by a temperature problem.',
           'Do not decide that the compressor has failed because another refrigerator made a similar sound in a video. Different components and nearby objects can sound alike. Describe what you hear in everyday words, and note whether it is a familiar brief event or a persistent new pattern.',
+        ],
+      },
+      {
+        anchor: 'example',
+        heading: 'A short buzz after ice drops versus a repeating click',
+        paragraphs: [
+          'A short sound following ice falling into the bin can coincide with the next fill. If the water supply was recently turned off, check the manual for the ice maker setting. Use only normal controls. Do not pull the refrigerator forward to trace a hidden line.',
+          'A repeating click every few minutes accompanied by soft frozen food is a cooling complaint as well as a sound. Protect the food first. Note which compartment warmed and when. If water also appears on the floor, stay away from wet electrical connections and report the leak separately.',
+        ],
+        links: [
+          {
+            href: '/blog/refrigerator-leaking-water/',
+            label: 'When a noise is followed by water below the door',
+          },
         ],
       },
       {
@@ -318,6 +346,20 @@ export const localGuides = [
         ],
       },
       {
+        anchor: 'example',
+        heading: 'Booking for a parent, tenant or second home',
+        paragraphs: [
+          'Suppose you live in Abington and the broken dishwasher is in a relative’s home in Blue Bell. Give the ZIP for the Blue Bell kitchen when checking coverage. Then decide who will meet the technician, who may approve the work and who should receive the estimate. It is common for those roles to belong to different people.',
+          'If the person paying cannot be there, ask how approval will be handled before anyone travels. Agree on what happens if that person cannot be reached. A free initial call does not settle the charge for an on-site diagnosis, even if the household chooses to wait on a repair.',
+        ],
+        links: [
+          {
+            href: '/blog/dishwasher-repair-cost/',
+            label: 'What to include when comparing a dishwasher quote',
+          },
+        ],
+      },
+      {
         heading: 'Describe the failure in two or three sentences',
         paragraphs: [
           'Say what still works, what stopped working and when it changed. “The washer finishes washing but leaves water in the drum” is more helpful than “the washer is dead.” Photograph an existing message exactly as shown. Mention a recent move, installation or power interruption without treating it as proof of the cause.',
@@ -392,7 +434,7 @@ export const localGuides = [
     description:
       'Dryer runs but stays cold? Compare cycle settings and electric or gas supply clues, then know when to book in-home dryer repair near Philadelphia.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-11-26',
+    updatedOn: '2026-12-23',
     takeaway:
       'If the drum turns but a normally heated cycle stays cold, note the program and dryer type. A conventional electric dryer can tumble with partial power, and a gas dryer can tumble without burner heat. Leave the connections in place and stop using the dryer if you notice a burning smell, unusual heat or tripping power.',
     sections: [
@@ -430,6 +472,20 @@ export const localGuides = [
         links: [
           { label: 'If the drum is warm but clothes stay damp', href: '/blog/dryer-not-drying/' },
           { label: 'If the dryer never begins to tumble', href: '/blog/dryer-wont-start/' },
+        ],
+      },
+      {
+        anchor: 'example',
+        heading: 'Heat disappeared on the first load after a move',
+        paragraphs: [
+          'Use the installation paperwork to identify the fuel type and whether the dryer is vented. A drum that turns after a move only confirms that some functions are working. If the machine has never heated in its new location, give the installer the model number and explain how it performed before the move.',
+          'A vent alert, an unexpected shutdown or a hot cabinet changes the order of work. Leave it off while the installation is checked. Do not move the dryer to reach a valve, test wiring or run it disconnected. If you suspect a gas leak, leave immediately and call from a safe location.',
+        ],
+        links: [
+          {
+            href: '/blog/samsung-dryer-not-heating/',
+            label: 'Which Samsung settings can produce cold tumbling?',
+          },
         ],
       },
       {
@@ -546,7 +602,7 @@ export const localGuides = [
     description:
       'Standing water after a dishwasher cycle? Compare an interrupted wash, a failed drain and water returning after sink use. Know when to call for repair.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-11-26',
+    updatedOn: '2026-12-23',
     takeaway:
       'Check where and when you saw water. A little in the recessed sump can be normal for your model. A pool over the tub floor after a completed cycle, or dirty water appearing hours later, deserves attention. Stop using a leaking dishwasher and leave hot or contaminated water alone.',
     sections: [
@@ -582,6 +638,20 @@ export const localGuides = [
             ],
           ],
         },
+      },
+      {
+        anchor: 'example',
+        heading: 'The drain worked last night and the water is back by morning',
+        paragraphs: [
+          'If the tub floor was clear when you unloaded and dirty water appeared after the sink was used, tell the installer or plumber about that interval. A photo at unloading and a later observation are more useful than one picture of a full sump. You do not need to run another cycle to create the comparison.',
+          'If a new disposal or sink was installed recently, ask whether the connection and drain routing were verified for that dishwasher. If water never left the appliance in the first place, use the dishwasher’s own drain instructions and exact code. Stop for an overflow or leak.',
+        ],
+        links: [
+          {
+            href: '/blog/whirlpool-dishwasher-not-draining/',
+            label: 'When a Whirlpool Cancel/Drain command clears the pool',
+          },
+        ],
       },
       {
         heading: 'Distinguish a cycle that stopped from water that came back',
@@ -683,7 +753,7 @@ export const localGuides = [
     description:
       'Oven display works but there is no heat? Separate bake, broil and cooktop behavior, check normal controls and plan the right repair assessment.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-10-26',
+    updatedOn: '2026-12-23',
     takeaway:
       'Record which cooking function failed, the selected settings and any message. Keep the oven, wiring and gas connections intact. A working clock or cooktop does not establish why the oven is cold.',
     sections: [
@@ -718,6 +788,20 @@ export const localGuides = [
             ],
           ],
         },
+      },
+      {
+        anchor: 'example',
+        heading: 'The stove works but the oven stays cold',
+        paragraphs: [
+          'A working surface burner tells you little about the bake function. For a range, record the oven mode and whether the display showed preheating, a delayed start or a message. For a double oven, name the upper or lower cavity. If broil worked on a previous occasion, include that observation without running another heat test.',
+          'Food that browned only across the top and a cavity that stayed completely cold are different complaints. Keep the oven off if ignition was delayed or anything smelled unusual. If you suspect a gas leak, leave without using switches or a phone indoors and call 911 or the utility from outside.',
+        ],
+        links: [
+          {
+            href: '/blog/appliance-repair-visit-checklist/',
+            label: 'Prepare a range or wall oven for a visit',
+          },
+        ],
       },
       {
         heading: 'Check ordinary settings without opening anything',
@@ -799,7 +883,7 @@ export const localGuides = [
     description:
       'Water beneath a refrigerator, inside a drawer or around the dispenser? Separate the location, timing and cooling symptoms before arranging repair.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-10-26',
+    updatedOn: '2026-12-23',
     takeaway:
       'Keep clear of water near electricity and leave the refrigerator in place. Record where water first appeared, whether ice or dispensing was involved and whether cooling changed. A floor puddle does not locate the fault.',
     sections: [
@@ -841,6 +925,20 @@ export const localGuides = [
             ],
           ],
         },
+      },
+      {
+        anchor: 'example',
+        heading: 'Water appears only after someone fills a glass',
+        paragraphs: [
+          'If the first drops show up just after dispensing, note whether they land in the door tray or run down a cabinet edge. A tray that fills over several days, a drip at the filter housing after a cartridge change and a puddle spreading from beneath the refrigerator need different descriptions.',
+          'Stop using the affected water feature. Do not pull the refrigerator forward or disconnect tubing to trace a hidden leak. If the floor or an outlet is wet, stay clear and arrange help. Keep the replacement filter box if the leak began after installation. The exact cartridge number can save a second conversation.',
+        ],
+        links: [
+          {
+            href: '/blog/fridge-water-filter-replacement/',
+            label: 'Check a replacement filter against the model',
+          },
+        ],
       },
       {
         heading: 'Explain recent water-filter and installation work',
@@ -921,7 +1019,7 @@ export const localGuides = [
     description:
       'Freezer warming up, soft food or new frost? Protect the food, record the temperature history and plan a household freezer repair assessment.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-10-26',
+    updatedOn: '2026-12-23',
     takeaway:
       'Protect the food before investigating the machine. Keep door openings brief, note temperature and timing, and leave panels and ice intact. Running sounds and a lit display do not prove safe frozen storage.',
     sections: [
@@ -942,6 +1040,20 @@ export const localGuides = [
           {
             label: 'FoodSafety.gov: item-by-item power-outage food chart',
             href: 'https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage',
+          },
+        ],
+      },
+      {
+        anchor: 'example',
+        heading: 'One thawed package beside a frozen stack',
+        paragraphs: [
+          'A soft package near the lid and solid packages at the bottom of a chest freezer tell you that food in the same appliance can have different temperature histories. Keep the lid closed as much as possible, move food to reliable cold storage and assess items individually using the federal food safety chart linked under Sources.',
+          'Food that still contains ice crystals or is at 40°F or below can generally be refrozen, though quality may suffer. Some foods have stricter guidance, including ice cream. Do not taste a questionable item. If you cannot establish a safe history for a perishable food, discard it. Note the location of the first soft items for the service visit.',
+        ],
+        links: [
+          {
+            href: '/blog/how-to-defrost-a-freezer/',
+            label: 'When recurring frost affects the lid or drawers',
           },
         ],
       },
@@ -1094,6 +1206,20 @@ export const localGuides = [
             ],
           ],
         },
+      },
+      {
+        anchor: 'example',
+        heading: 'A ten-minute plan when the technician is already on the way',
+        paragraphs: [
+          'Use the first few minutes to make the route usable. Secure pets, arrange building entry and clear loose items from the floor. Leave a stacked dryer, built-in oven or refrigerator where it is. If there was a leak, tell the technician before anyone steps into a wet area.',
+          'Next, find one useful record. A photo of the error, the last paid invoice or the purchase confirmation is enough to start. Finally, confirm who can approve a quote. If the owner is unavailable, ask what the diagnostic visit alone would cost. Skip deep cleaning and avoid turning a failed appliance back on for a demonstration.',
+        ],
+        links: [
+          {
+            href: '/blog/appliance-repair-philadelphia/',
+            label: 'Booking for a tenant or family member',
+          },
+        ],
       },
       {
         heading: 'A message you can adapt for the person meeting the technician',

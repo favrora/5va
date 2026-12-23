@@ -69,6 +69,20 @@ export const washerAndIceMakerGuides: Guide[] = [
         },
       },
       {
+        anchor: 'example',
+        heading: 'Why the loudest sound can come just before spin',
+        paragraphs: [
+          'A washer often removes water before it accelerates. If the sound began while the drum was nearly still, the time on the display may give the misleading impression that the basket caused it. Listen to an existing recording for the sound of water entering the laundry sink and the point at which the basket picked up speed.',
+          'If a rattle stopped with the water flow and the basket then spun smoothly, report that order. If the cabinet began to move as the basket sped up, stop the machine if safe and leave it off. Never brace a moving washer. A recent move or a single waterlogged blanket belongs in the description.',
+        ],
+        links: [
+          {
+            href: '/blog/lg-washer-ue-code/',
+            label: 'See how LG reports a load it cannot balance',
+          },
+        ],
+      },
+      {
         heading: 'Separate a ticking load from a noise that follows the drum',
         paragraphs: [
           'If the noise began after you put in jeans, a jacket, or a work apron, look for a loose coin, buckle, or zipper pull once the machine has stopped and the door unlocks on its own. Check the visible basket for loose items. If something is caught behind the edge of the basket or in a seam, leave it in place and describe where it is. An item that slips into a hidden area needs safe access, and a sharp edge can cut the door seal or your hand.',
@@ -206,6 +220,20 @@ export const washerAndIceMakerGuides: Guide[] = [
             ],
           ],
         },
+      },
+      {
+        anchor: 'example',
+        heading: 'How to tell old cubes from a fresh batch',
+        paragraphs: [
+          'A bin can look full after weeks of little use, even when the maker stopped producing ice days ago. Think about a recent occasion when you used ice. Did the level recover? If the machine is otherwise working safely, note the level after normal use and compare it after the production interval in your model manual. Avoid repeatedly opening the freezer.',
+          'Fresh loose cubes in the bin and an empty glass at the door point toward the delivery side. A bin that never replenishes calls for a check of production, temperature and water supply. On a dual system, record the two bins separately.',
+        ],
+        links: [
+          {
+            href: '/blog/frigidaire-refrigerator-ice-maker-not-working/',
+            label: 'Check which Frigidaire bin has stopped making ice',
+          },
+        ],
       },
       {
         heading: 'Confirm the ice maker is enabled and the bin can seat',

@@ -77,9 +77,14 @@ for (const file of pages) {
           ((input.includes(' id="guide-search"') &&
             archivePagesByPath.has(label.replace(/index\.html$/, ''))) ||
             (input.includes(' id="coverage-lookup"') &&
-              ['/index.html', '/service-areas/index.html', '/contact/index.html'].includes(
-                label,
-              )))),
+              [
+                '/index.html',
+                '/service-areas/index.html',
+                '/contact/index.html',
+                ...services.map((s) => '/services/' + s.slug + '/index.html'),
+                '/service-areas/montgomery-county/index.html',
+                '/service-areas/pennsylvania/index.html',
+              ].includes(label)))),
       `${label}: unexpected input`,
     );
     assert.doesNotMatch(input, /\sname=/i, `${label}: local controls must not submit`);
@@ -230,6 +235,31 @@ for (const file of pages) {
     assert.equal(structured.author['@id'], `${release.site}/#business`);
     assert.equal(structured.publisher['@id'], structured.author['@id']);
     assert.equal(structured.datePublished, article.publishedOn);
+    const dateLine = html.match(/<p class="guide-byline"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '';
+    assert.equal((dateLine.match(/<time\b/g) ?? []).length, 1, label + ' one visible date');
+    assert.ok(
+      dateLine.includes('datetime="' + structured.dateModified + '"') &&
+        dateLine.includes('<svg') &&
+        !dateLine.includes('<a '),
+      label + ' article date and clock',
+    );
+    assert.equal(structured.abstract, article.takeaway);
+    assert.deepEqual(
+      structured.hasPart.map((part) => part.name),
+      article.sections.map((s) => s.heading),
+    );
+    const anchors = structured.hasPart.map((part) => part.url);
+    assert.equal(new Set(anchors).size, article.sections.length);
+    for (const target of anchors) {
+      const anchor = new URL(target).hash;
+      assert.equal(target, canonical + anchor);
+      assert.ok(
+        anchor &&
+          html.includes('id="' + anchor.slice(1) + '"') &&
+          html.includes('href="' + anchor + '"'),
+        label + ' missing navigation to ' + anchor,
+      );
+    }
     assert.equal(structured.dateModified, article.updatedOn ?? article.publishedOn);
     assert.equal(structured.image.url, new URL(article.image, release.site).href);
     assert.equal(structured.image.caption, article.imageAlt, `${label}: image caption`);

@@ -76,6 +76,14 @@ export const novemberLaundryGuides: Guide[] = [
         ],
       },
       {
+        anchor: 'example',
+        heading: 'When a stationary shelf inside the drum is intentional',
+        paragraphs: [
+          'Some dryers accept a removable drying rack for shoes or sweaters. On a rack cycle the item is supposed to stay put. The fact that a shoe stayed upright tells you very little about drum movement. Check the manual for the accessory and the cycle selected on your last load.',
+          'If ordinary loose clothes stayed in the same position and the machine hummed, got unusually hot or stopped, leave it off. Avoid reaching through the door to push the drum or holding a door switch down to watch it run. Report whether the display counted down and whether the sound ended by itself.',
+        ],
+      },
+      {
         heading: 'Check the load and door with the dryer off',
         paragraphs: [
           'Once the dryer is cool and there are no signs of smoke, gas, or electrical damage, look for fabric pinched in the door and any loose object you can safely pick up from the visible drum. Note if the load contained one wet bulky item or was heavier than usual. An overloaded dryer can struggle, and a door that never latched can stop a cycle from beginning, but neither observation proves the machine is safe to run again after an actual stall.',
@@ -182,6 +190,17 @@ export const novemberLaundryGuides: Guide[] = [
         paragraphs: [
           'Once everyone is safe, write down the cycle, approximate time into the load, and any change you noticed before the smell. Did the drum stall, did a scrape develop, or had a normal load already been taking much longer to dry? Did the odor seem to arrive with the laundry, or did you notice scorching near an outlet? Use observations you already have. Leave the machine off rather than running an empty cycle to demonstrate the problem.',
           'Note whether this was the first use after installation, an unfamiliar cycle, or a load containing a rubber-backed article, foam, or fabric exposed to oil. Manufacturers have model-specific instructions on what can go in the dryer. A first-use note is useful history, but an unexpected burning smell still calls for caution. Keep any photos you already took and leave disassembly to the appropriate professional.',
+        ],
+      },
+      {
+        anchor: 'example',
+        heading: 'What to tell the building manager after an incident',
+        paragraphs: [
+          'Once everyone is safe and emergency responders have dealt with any immediate danger, let the building manager know which laundry room was involved and whether the dryer is in a stacked closet. Include any exhaust warning you remember and where smoke or odor was first noticed. Do not go back inside to collect a model number or photograph.',
+          'Before the next use, establish who will inspect the appliance and who is responsible for the building exhaust. A clean lint screen says nothing about heat damage inside the dryer or further along the duct. Keep the machine out of use until it has been cleared by qualified professionals.',
+        ],
+        links: [
+          { href: '/blog/how-to-clean-dryer-vent/', label: 'What a vent inspection should cover' },
         ],
       },
       {
@@ -296,6 +315,20 @@ export const novemberLaundryGuides: Guide[] = [
             ],
           ],
         },
+      },
+      {
+        anchor: 'example',
+        heading: 'It took water for the wash, then stopped before rinsing',
+        paragraphs: [
+          'A machine that washed clothes for twenty minutes has already accepted some water. If it stopped with a full tub, the next fill may be waiting for the previous water to leave. If the tub emptied and a fill message appeared instead, keep the exact letters and the selected temperature with your notes.',
+          'A recent plumbing visit is especially relevant if the last successful load used a different temperature. Ask the installer to verify both supply connections against the model instructions. Leave hoses attached. A call about “no water during rinse, tub empty, cold supply work yesterday” gives a much clearer starting point than “won’t wash.”',
+        ],
+        links: [
+          {
+            href: '/blog/lg-washer-oe-code/',
+            label: 'If an LG display reads OE during the transition',
+          },
+        ],
       },
       {
         heading: 'Look for changes outside the washer',

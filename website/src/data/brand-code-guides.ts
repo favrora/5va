@@ -28,6 +28,7 @@ export const brandCodeGuides: Guide[] = [
     relatedServices: ['washer-repair'],
     takeaway:
       'An LG washer UE code usually means the machine could not balance the load enough to finish spinning. If it happened once with a bulky item, start with that load. If it happens with ordinary loads, or there is standing water, heavy banging, or a leak, stop and use those clues to guide the next step.',
+    updatedOn: '2026-12-23',
     sections: [
       {
         heading: 'Read the exact letters and note what the washer was doing',
@@ -35,6 +36,15 @@ export const brandCodeGuides: Guide[] = [
           'On certain LG top-load models, a lower-case uE appears while the washer is trying to redistribute the load. It may add water, move the laundry around, and try again. On models covered by LG’s top-load guide, an upper-case UE that stays on the display means the washer could not finish balancing the load on its own. LG’s front-load guidance also groups UE and Ub as unbalance errors on applicable models. Your model’s manual is the best reference if its display or behavior is different.',
           'If the lid or door is locked, wait for the washer to release it normally. Note which cycle was running, how far it got, and whether the tub still held water. A washer that is quietly trying to rebalance calls for a different response from a washer that is hitting the cabinet, walking across the floor, or leaking. Stop using it if you notice any of those signs. There is no need to repeat a cycle just to get a video.',
         ],
+      },
+      {
+        anchor: 'example',
+        heading: 'The timer keeps adding minutes and the basket slows down',
+        paragraphs: [
+          'On some LG top loaders, a lowercase uE appears while the washer tries to redistribute the load. The timer may seem stuck as the machine adds water and moves the laundry again. If the load eventually finishes and the code clears, remember what was in it. A fitted sheet can wrap the other items into one heavy pocket.',
+          'An uppercase UE that stops the cycle needs attention. Once the basket is still and the lid unlocks normally, separate any bundle and follow the cycle advice for that model. If the same stop happens with several ordinary loads, report that pattern. If the code starts with an O, check drainage before changing how you load the basket.',
+        ],
+        links: [{ href: '/blog/lg-washer-oe-code/', label: 'Read the LG OE drain guide' }],
       },
       {
         heading: 'Compare the load that stopped with a normal load',
@@ -153,6 +163,20 @@ export const brandCodeGuides: Guide[] = [
         ],
       },
       {
+        anchor: 'example',
+        heading: 'The display looks like SC, but the door glass is dry',
+        paragraphs: [
+          'On many Samsung displays, 5C can look like SC. The washer may have removed most of the water before it ran out of time. A clear door window therefore leaves two questions open. Did water leave slowly, and did the machine ever reach full spin?',
+          'Take an example from a laundry closet. The towels are soaked, the display shows 5C and the sink beside the washer filled almost to the rim. Tell the building manager about the sink before trying another drain. If there was no overflow and the trouble began after installation, ask the installer to check the outlet height and hose routing against the exact model manual. Leave the hose connected.',
+        ],
+        links: [
+          {
+            href: '/blog/washer-leaking-water-philadelphia/',
+            label: 'What to do if water reached the floor',
+          },
+        ],
+      },
+      {
         heading: 'Use the water level and the room to narrow the problem',
         paragraphs: [
           'Look from a dry area and through the glass if there is a window. Note whether water remains over the laundry, only at the bottom, or is no longer visible. If water rose or spilled from a utility sink or visible standpipe during the failed cycle, that is different from water remaining inside the washer. Tell the technician if both happened. Avoid approaching water near a plug, outlet, or other electrical equipment.',
@@ -261,12 +285,24 @@ export const brandCodeGuides: Guide[] = [
     relatedServices: ['dishwasher-repair'],
     takeaway:
       'The Samsung dishwasher LC code usually means the machine detected moisture where it should not be. A dry kitchen floor can still go with LC or LE. Stop using the dishwasher, note the code, timing, and any visible water, and leave the machine in place. Some WaterWall models need a separate model-specific check.',
+    updatedOn: '2026-12-23',
     sections: [
       {
         heading: 'Understand what the dishwasher is reporting',
         paragraphs: [
           'Samsung groups LC and LE as leakage alerts in its U.S. dishwasher guidance. The control can react to moisture where you cannot see it by looking at the floor. Samsung also says the pump may run while the alert is active as the appliance tries to drain. That sound does not prove that a leak has ended or that the sensor is defective.',
           'Write down what the machine did before the alert. An interruption during the wash, a code noticed after a completed load, and a pump already running when you walked into the kitchen are different timelines. If all you know is when you discovered it, write that. You can give a technician a useful report without trying to recover the precise moment the code first appeared.',
+        ],
+      },
+      {
+        anchor: 'example',
+        heading: 'LC on a dry floor after the kitchen sink overflowed',
+        paragraphs: [
+          'Picture a sink backup in the afternoon and a dishwasher that starts draining by itself that evening. The floor is dry by then. Tell the person handling the problem about both events, including which came first. A leak alert can persist after visible water has disappeared.',
+          'If the kitchen drain still backs up, arrange help with that first. For a recurring LC alert, keep the appliance out of use even if the sink has cleared. Leave the kick plate in place. A photo of the area around the sink cabinet, taken from a safe dry spot, can help establish where water was visible without disturbing the dishwasher.',
+        ],
+        links: [
+          { href: '/blog/dishwasher-smells/', label: 'When an odor also comes from the sink' },
         ],
       },
       {
@@ -374,6 +410,7 @@ export const brandCodeGuides: Guide[] = [
     relatedServices: ['dishwasher-repair'],
     takeaway:
       'Bosch describes E15 as a safety alert for water detected in the base of the dishwasher. Stop using the machine. Bosch advises shutting off its water supply and contacting support. Close the supply only if you can safely reach and identify a dry shutoff. The wash tub and the base are separate areas.',
+    updatedOn: '2026-12-23',
     sections: [
       {
         heading: 'Understand the difference between the wash tub and the base',
@@ -390,6 +427,20 @@ export const brandCodeGuides: Guide[] = [
         paragraphs: [
           'Bosch’s guidance for E15 is to shut off the water supply and seek support. If you know which dry, readily accessible valve supplies the dishwasher, you can shut it off from a dry spot. If the valve area is wet, blocked, or ambiguous, leave it alone and seek help from a safe position. Keep away from any water approaching a plug or outlet. Do not move cabinetry or appliances to get to a valve.',
           'Skip another wash, another drain attempt, and tricks that involve tipping the unit or drying inside the base. They can move water, hide clues, or damage the installation. If water is spreading into flooring or an adjoining room, tell the person you call how quickly it is moving and where it reached. A wet or damaged kitchen can need plumbing or other urgent help in addition to appliance service.',
+        ],
+      },
+      {
+        anchor: 'example',
+        heading: 'E15 after a kitchen remodel or a new installation',
+        paragraphs: [
+          'If the first alert came just after a counter replacement, disposal installation or dishwasher move, save the installer’s paperwork. Note whether the alert appeared before the first wash, during filling or after the sink was used. A new connection and a fault inside the machine can both leave water out of sight.',
+          'Leave the dishwasher off and follow Bosch’s water shutoff guidance. Before someone removes a cabinet panel, ask who is responsible for checking the recent connection and who can service the appliance. In a rental, send the code and the work date to maintenance together. A disappearing display is no reason to run a test wash.',
+        ],
+        links: [
+          {
+            href: '/blog/appliance-repair-visit-checklist/',
+            label: 'Prepare access for a built-in appliance visit',
+          },
         ],
       },
       {
@@ -492,6 +543,7 @@ export const brandCodeGuides: Guide[] = [
     relatedServices: ['dishwasher-repair'],
     takeaway:
       'Bosch dishwasher E24 means the machine is not draining properly on applicable models. Start with your model’s filter instructions and the timing of the alert. Standing water after every load, a first failure after disposal work, and water that returns when the sink drains point to different checks.',
+    updatedOn: '2026-12-23',
     sections: [
       {
         heading: 'Read the exact code and record when it appeared',
@@ -542,6 +594,20 @@ export const brandCodeGuides: Guide[] = [
           {
             label: 'Compare retained water and dishwasher backflow',
             href: '/blog/dishwasher-not-draining/',
+          },
+        ],
+      },
+      {
+        anchor: 'example',
+        heading: 'Which code came first, E24 or E15?',
+        paragraphs: [
+          'If E24 appeared during a drain and E15 followed later, keep both codes in your notes. The second alert changes what is safe to do. Bosch identifies E15 with water detected in the appliance base. Stop using the dishwasher and follow the manufacturer’s water shutoff and service guidance. Do not tip the machine to clear the message.',
+          'A useful timeline can be as short as “E24 after dinner, water in the tub, E15 the next morning before anyone started it.” Include whether water was also visible on the floor. Avoid a new drain test just to find out which code comes back.',
+        ],
+        links: [
+          {
+            href: '/blog/dishwasher-leaking/',
+            label: 'Where a dishwasher leak first becomes visible',
           },
         ],
       },

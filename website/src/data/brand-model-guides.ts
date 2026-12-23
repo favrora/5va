@@ -7,6 +7,7 @@ type Guide = Pick<
   | 'category'
   | 'description'
   | 'publishedOn'
+  | 'updatedOn'
   | 'primaryKeyword'
   | 'relatedServices'
   | 'takeaway'
@@ -27,12 +28,27 @@ export const brandModelGuides = [
     relatedServices: ['dryer-repair'],
     takeaway:
       'First establish whether the dryer stays cold on a heated cycle or warms up but leaves clothes damp. Check the model, cycle options, and display before repeating a run or scheduling service.',
+    updatedOn: '2026-12-23',
     sections: [
       {
         heading: 'Distinguish cold tumbling from slow drying',
         paragraphs: [
           'If the drum turns but a load comes out cold and wet, look at the selected cycle, its temperature, and any active options. An air-only cycle intentionally tumbles without heat. Steam or refresh settings also serve a different purpose from a normal drying cycle. Note the settings from the last unsuccessful load before changing anything. That gives you a useful comparison with the cycle that dried clothes normally.',
           'Samsung says Eco Dry can hold back heat early in some cycles on equipped models. A cool start by itself therefore tells you little. If your manual permits it and there is no warning sign, choose a heated cycle appropriate for a small, comparable load and turn off Eco Dry where the controls allow it. Use the normal pause control and check only after the drum stops. Notice whether the laundry feels warm rather than touching the drum or reaching inside while it moves.',
+        ],
+      },
+      {
+        anchor: 'example',
+        heading: 'The timer ended in ten minutes and the seams are wet',
+        paragraphs: [
+          'A small load of shirts with one thick sweatshirt can feel like a heating failure. Think about the last load. If the shirts dried, the cuffs stayed damp and the cycle ended well before its usual time, record the program, dryness setting and mix of fabrics. Look up the load guidance for that Samsung cycle before assuming the heater failed.',
+          'A full cycle that left every item cold is a different service request. If a vent warning appeared or the cabinet became unusually hot, leave the dryer off until checked. For a stacked pair, mention whether the washer left the towels much wetter than usual. The starting moisture matters as much as the cycle length.',
+        ],
+        links: [
+          {
+            href: '/blog/washer-not-spinning-philadelphia/',
+            label: 'When the washer leaves a load too wet for the dryer',
+          },
         ],
       },
       {
@@ -146,6 +162,7 @@ export const brandModelGuides = [
     relatedServices: ['ice-maker-repair', 'refrigerator-repair'],
     takeaway:
       'Check whether fresh cubes are appearing in the ice bin. A full bin with an unresponsive door dispenser calls for different observations from a bin that stays empty.',
+    updatedOn: '2026-12-23',
     sections: [
       {
         heading: 'Separate ice production from door dispensing',
@@ -186,6 +203,20 @@ export const brandModelGuides = [
             ],
           ],
         },
+      },
+      {
+        anchor: 'example',
+        heading: 'There is ice in the bin, but is any of it new?',
+        paragraphs: [
+          'A half-full bin can hide the day production stopped. Use a photo you already have or remember the last time you emptied a scoop into a pitcher. The useful comparison is whether the supply recovered during a quiet period with little use. A busy dinner can empty a working bin faster than it refills.',
+          'If fresh cubes are present but none come through the door, check the dispenser lock instructions for your Whirlpool model. If ice is fused in place, leave the bin and chute alone. Report clumps, a water drip or a change in freezer temperature along with the date of the last fresh batch.',
+        ],
+        links: [
+          {
+            href: '/blog/refrigerator-leaking-water/',
+            label: 'Trace a drip below the refrigerator door',
+          },
+        ],
       },
       {
         heading: 'Trace the last fresh batch to what changed',
@@ -268,6 +299,7 @@ export const brandModelGuides = [
     relatedServices: ['refrigerator-repair', 'freezer-repair'],
     takeaway:
       'Protect perishables first. Record the display before touching the controls, then measure the refrigerator and freezer separately to see which compartments are warming.',
+    updatedOn: '2026-12-23',
     sections: [
       {
         heading: 'Protect food before checking the refrigerator',
@@ -313,6 +345,20 @@ export const brandModelGuides = [
             ],
           ],
         },
+      },
+      {
+        anchor: 'example',
+        heading: 'The panel says 37°F, but the milk shelf is warmer',
+        paragraphs: [
+          'Write two separate lines, one for the selected temperature on the panel and one for a reading from an appliance thermometer. Include the compartment and time. A refrigerator set to 37°F with an actual shelf reading of 47°F needs a different response from a panel that briefly changed while you were adjusting the controls.',
+          'Protect the food immediately when safe storage is in doubt. A reading taken now cannot reconstruct how long the milk was warm overnight. If your model has a convertible drawer, identify the drawer and mode separately. A cold drawer can hide a problem in the main fresh-food compartment.',
+        ],
+        links: [
+          {
+            href: '/blog/freezer-not-freezing/',
+            label: 'If food in the freezer has also started to soften',
+          },
+        ],
       },
       {
         heading: 'Find out which compartments are affected',
@@ -398,12 +444,27 @@ export const brandModelGuides = [
     relatedServices: ['refrigerator-repair'],
     takeaway:
       'Check whether food freezes near one vent, inside one drawer, or throughout the refrigerator. Measure the affected area and a middle shelf before changing a setting.',
+    updatedOn: '2026-12-23',
     sections: [
       {
         heading: 'Map the frozen groceries before moving everything',
         paragraphs: [
           'Start by noting which groceries froze and where they sat. A frozen carton at the back with normal temperatures on the center shelf suggests a localized cold spot. Produce freezing in one drawer calls for checking its setting and what it was designed to hold. Food freezing near the center of several shelves suggests something more widespread. Record the pattern while it is still visible, then move food away from the cold spot and keep it at a food-safe temperature.',
           'Take a picture of the location, the shelf, and any visible air outlet. Ice crystals in leafy greens, a freezing water bottle, and a block of frozen yogurt are more informative when you know whether they all sat in the same air path. Also note what stayed normal. A single cold shelf can make the wrong adjustment look attractive if you never check the rest of the compartment.',
+        ],
+      },
+      {
+        anchor: 'example',
+        heading: 'Frozen lettuce and warm milk in the same refrigerator',
+        paragraphs: [
+          'A bag of greens against a rear outlet may freeze while milk stored in the door is too warm. Turning the entire compartment warmer to save the lettuce could worsen the second problem. Move vulnerable produce away from the direct air stream without covering the outlet, and protect perishables if their temperature history is uncertain.',
+          'Label the shelf positions in your notes. Compare readings taken under similar conditions with the door closed between checks. If only the rear corner is freezing, mention that location. If several shelves freeze on an ordinary setting, or one area remains too warm for safe storage, arrange an assessment of the whole compartment.',
+        ],
+        links: [
+          {
+            href: '/blog/samsung-refrigerator-not-cooling/',
+            label: 'Read a Samsung display alongside actual temperatures',
+          },
         ],
       },
       {
@@ -527,12 +588,27 @@ export const brandModelGuides = [
     relatedServices: ['dishwasher-repair'],
     takeaway:
       'First confirm the dishwasher accepted the cycle. A brief drain at startup can be normal on some models. A machine that tries to wash without water has a different symptom from a machine that never starts.',
+    updatedOn: '2026-12-23',
     sections: [
       {
         heading: 'Listen for the dishwasher’s first few steps',
         paragraphs: [
           'Start with the last failed cycle. Did the panel accept Start, did a light flash, or did you hear the machine begin? Some dishwashers run a short drain before filling. That sound alone does not mean the dishwasher has drawn water or that it is failing. Watch for the next step and note which part of the usual sequence is missing.',
           'On a dry, safe installation with no warning signs, you can watch one ordinary cycle begin and note the sequence without leaving the machine unattended. Observe through the controls and sound. Do not defeat the latch or reach inside while it runs. Use the model instructions for pausing or checking a cycle, and take care around steam or hot water. If the machine repeatedly runs without filling, cancel the cycle as directed by the manual and leave further checks to a professional.',
+        ],
+      },
+      {
+        anchor: 'example',
+        heading: 'The detergent pod is intact and the dishes look dry',
+        paragraphs: [
+          'A pod still sealed inside a closed cup leaves several possibilities. A pan may have blocked the lid, the cycle may have ended early, or the machine may never have reached the detergent release stage. With the machine off and cool, look at the rack as it was loaded. A tall cutting board directly across the cup is worth noting.',
+          'An open cup with dry powder and dry racks points to a different question. Was there any sustained wash sound after the opening drain? If the machine tried to run dry, stop. If the lower rack was wet and only the top rack stayed dirty, investigate water distribution before assuming the entire dishwasher failed to fill.',
+        ],
+        links: [
+          {
+            href: '/blog/dishwasher-not-drying/',
+            label: 'If the problem is water left on clean dishes',
+          },
         ],
       },
       {

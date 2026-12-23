@@ -63,6 +63,15 @@ export const novemberDryerVentGuide: Guide = {
       },
     },
     {
+      anchor: 'example',
+      heading: 'What did the last vent cleaning actually cover?',
+      paragraphs: [
+        'Read the service note before booking another visit. A line about cleaning the hood describes one end of the route. A line about a new connector describes the other. Neither tells you whether the concealed section was reached. Ask for the entry point, the exit point and any stretch the technician could not inspect.',
+        'A useful follow-up is whether the outlet was checked with the dryer back in its usual position. A tight closet can change the shape of the connector when the machine goes back. If a Flow Sense warning persists, leave the appliance off and share the original work order with the person investigating it.',
+      ],
+      links: [{ href: '/blog/lg-dryer-d80-code/', label: 'When an LG dryer still shows d80' }],
+    },
+    {
       heading: 'Clean the lint screen and check the outside outlet',
       paragraphs: [
         'Turn the dryer off and let it cool. Take out the screen using the normal handle and lift the lint off the screen. Check it between loads. If laundry products leave a film on the mesh, follow the wash and drying instructions in your model manual. Let a washed screen dry completely and put it back the way the manual shows. Keep the dryer off if the screen does not fit securely.',

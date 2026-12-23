@@ -1,9 +1,13 @@
 ---
 import { business } from '../data/business';
 import Icon from './Icon.astro';
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
 ---
 
-<search class="zip-lookup" aria-label="Service area" hidden>
+<search class:list={['zip-lookup', { compact }]} aria-label="Service area" hidden>
   <label for="coverage-lookup">Check a ZIP code or town</label>
   <div class="lookup-box">
     <Icon name="pin" size={20} />
@@ -22,16 +26,18 @@ import Icon from './Icon.astro';
     </button>
   </div>
   <p role="status" aria-atomic="true" id="coverage-result"></p>
-  <div class="lookup-contact" hidden>
-    <a href={business.phoneHref} data-placement="coverage-match">
-      <Icon name="phone" size={17} />
-      Call 5VA
-    </a>
-    <a href={business.smsHref} data-placement="coverage-match">
-      <Icon name="chat" size={17} />
-      Text 5VA
-    </a>
-  </div>
+  {!compact && (
+    <div class="lookup-contact" hidden>
+      <a href={business.phoneHref} data-placement="coverage-match">
+        <Icon name="phone" size={17} />
+        Call 5VA
+      </a>
+      <a href={business.smsHref} data-placement="coverage-match">
+        <Icon name="chat" size={17} />
+        Text 5VA
+      </a>
+    </div>
+  )}
 </search>
 <script>
   import { checkLocation } from '../data/coverage-lookup';
@@ -39,13 +45,13 @@ import Icon from './Icon.astro';
   if (lookup) {
     const input = lookup.querySelector('input')!;
     const result = lookup.querySelector('p')!;
-    const contact = lookup.querySelector<HTMLElement>('.lookup-contact')!;
+    const contact = lookup.querySelector<HTMLElement>('.lookup-contact');
     const clear = lookup.querySelector('button')!;
     function show() {
       const { message, covered } = checkLocation(input.value);
       result.textContent = message;
       clear.hidden = !input.value;
-      contact.hidden = !covered;
+      if (contact) contact.hidden = !covered;
     }
     input.addEventListener('input', show);
     clear.addEventListener('click', () => {
@@ -59,6 +65,16 @@ import Icon from './Icon.astro';
   }
 </script>
 <style>
+  .zip-lookup.compact {
+    margin: 16px 0;
+    max-width: 25rem;
+  }
+  .compact label {
+    font-size: 0.93rem;
+  }
+  .compact p:not(:empty) {
+    font-size: 0.94rem;
+  }
   .zip-lookup {
     max-width: 32rem;
     margin: 18px 0;

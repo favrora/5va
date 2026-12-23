@@ -1,4 +1,5 @@
 ---
+import ZipLookup from '../../components/ZipLookup.astro';
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import CTA from '../../components/CTA.astro';
@@ -60,9 +61,8 @@ const otherAppliances = services.filter(
         <span>{area.name}</span>
       </div>
       <h1>{area.title}</h1>
-      <p class="lead">
-        {summary} <a href="/service-areas/#coverage">Check your ZIP code</a>.
-      </p>
+      <p class="lead">{summary}</p>
+      <ZipLookup compact />
       <div class="repair-actions">
         <a class="button button-yellow" href={business.phoneHref} data-placement="area-hero">
           <Icon name="phone" size={18} /> Call {business.phone}

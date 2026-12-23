@@ -64,6 +64,20 @@ export const symptomGuides: Guide[] = [
         },
       },
       {
+        anchor: 'example',
+        heading: 'A stripe of dirty glasses tells you where to look',
+        paragraphs: [
+          'Before unloading a cool machine, note whether the residue is on the inside of glasses, on surfaces facing one direction or on everything behind one large pan. In the last case, the pan may have screened several items from spray. An upside-down mixing bowl can also collect water and debris that spill as the rack moves.',
+          'If the rest of the load was clean, change just that loading pattern at the next ordinary wash. If an entire rack stays dirty across several layouts, describe the rack position and any recent height adjustment. An abrupt change after replacing a rack is especially useful to the installer.',
+        ],
+        links: [
+          {
+            href: '/blog/dishwasher-not-drying/',
+            label: 'When clean glasses look spotted after drying',
+          },
+        ],
+      },
+      {
         heading: 'Check the spray path and cycle selection',
         paragraphs: [
           'With the dishwasher off and cool, look for utensils hanging below a rack, tall pans in the spray path, and bowls nested together. A rack may slide in normally even though the loaded items block an arm. If your manual allows you to check that an accessible arm moves freely, do it gently. Leave mounted parts in place unless the manual identifies them as user-removable.',
@@ -182,6 +196,20 @@ export const symptomGuides: Guide[] = [
             ],
           ],
         },
+      },
+      {
+        anchor: 'example',
+        heading: 'The dryer pauses whenever you let go of Start',
+        paragraphs: [
+          'A flashing prompt can be asking you to hold Start for a particular interval. A machine that responds only while someone holds the door shut is a different concern. Read the control instructions for your model. Do not wedge the door closed, tape a switch or hold a button continuously to make a cycle run.',
+          'Tell the technician whether the timer ever advanced, the drum moved even briefly or the entire panel went dark. If the machine stopped partway through a previous load and felt unusually hot, keep it off. Include the earlier shutdown when describing the current no-start symptom.',
+        ],
+        links: [
+          {
+            href: '/blog/dryer-smells-like-burning/',
+            label: 'If you noticed an unusual hot smell before the shutdown',
+          },
+        ],
       },
       {
         heading: 'Check the door, selected cycle, and Start control',

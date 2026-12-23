@@ -1,3 +1,4 @@
+import { lgLaundryGuides } from './lg-laundry-guides.ts';
 import { articles as existingArticles, services } from './content.ts';
 import { localGuides } from './local-guides.ts';
 import { costGuides } from './cost-guides.ts';
@@ -15,6 +16,7 @@ import { lgCoolingGuide } from './lg-cooling-guide.ts';
 import { whirlpoolDrainGuide } from './whirlpool-drain-guide.ts';
 import { frigidaireIceGuide } from './frigidaire-ice-guide.ts';
 export interface JournalSection {
+  anchor?: string;
   heading: string;
   paragraphs: string[];
   questions?: string[];
@@ -66,6 +68,8 @@ const metadata: Record<
   },
 };
 const titles: Record<string, string> = {
+  'lg-dryer-d80-code': 'LG Dryer d80 Code After Vent Cleaning? Flow Sense Guide | 5VA',
+  'lg-washer-oe-code': 'LG Washer OE Code: Front Load vs Top Load Drain Checks | 5VA',
   'frigidaire-refrigerator-ice-maker-not-working':
     'Frigidaire Refrigerator Ice Maker Not Working? Model Checks | 5VA',
   'whirlpool-dishwasher-not-draining':
@@ -104,15 +108,18 @@ const titles: Record<string, string> = {
   'dryer-repair-cost': 'Dryer Repair Cost: Parts, Labor & Decisions | 5VA',
   'dishwasher-repair-cost': 'Dishwasher Repair Cost: Repair or Replace? | 5VA',
   'refrigerator-compressor-replacement-cost': 'Refrigerator Compressor Replacement Cost | 5VA',
-  'washer-not-spinning-philadelphia': 'Washer Not Spinning? Home Repair Guide | 5VA',
-  'microwave-not-heating-philadelphia': 'Microwave Not Heating? Home Repair Guide | 5VA',
-  'washer-leaking-water-philadelphia': 'Washer Leaking Water? Home Repair Guide | 5VA',
-  'refrigerator-making-noise-philadelphia': 'Refrigerator Making Noise? Home Repair Guide | 5VA',
+  'washer-not-spinning-philadelphia': 'Washer Not Spinning? Wet Clothes vs Standing Water | 5VA',
+  'microwave-not-heating-philadelphia':
+    'Microwave Runs but Won’t Heat? Timer, Door and Demo Mode | 5VA',
+  'washer-leaking-water-philadelphia':
+    'Washer Leaking Water? Where It Starts and When to Stop | 5VA',
+  'refrigerator-making-noise-philadelphia':
+    'Refrigerator Making Noise? Clicks, Buzzing and Rattles | 5VA',
   'appliance-repair-philadelphia': 'Booking Appliance Repair Near Philadelphia | 5VA',
   'dryer-not-heating-philadelphia': 'Dryer Not Heating? Gas and Electric Dryer Checks | 5VA',
   'dishwasher-not-draining': 'Dishwasher Not Draining? Standing Water and Backflow | 5VA',
-  'oven-not-heating': 'Oven Not Heating? Prepare for Repair | 5VA',
-  'refrigerator-leaking-water': 'Refrigerator Leaking Water? Next Steps | 5VA',
+  'oven-not-heating': 'Oven Not Heating but the Stove Works? Bake vs Broil | 5VA',
+  'refrigerator-leaking-water': 'Refrigerator Leaking Water Under Drawers or Onto Floor | 5VA',
   'freezer-not-freezing': 'Freezer Not Freezing? Food & Repair Guide | 5VA',
   'appliance-repair-visit-checklist':
     'Appliance Repair Visit Checklist: Before Your Technician Arrives',
@@ -121,6 +128,9 @@ const titles: Record<string, string> = {
   'appliance-repair-or-replace': 'Repair or Replace an Appliance? Cost Calculator | 5VA',
 };
 const imageDescriptions: Record<string, string> = {
+  'lg-dryer-d80-code': 'A layer of lint lifted from a mesh screen beside an open clothes dryer',
+  'lg-washer-oe-code':
+    'Standing water and wet towels visible through a closed front-load washer door',
   'frigidaire-refrigerator-ice-maker-not-working':
     'Four crescent-shaped ice cubes in the bin of an open freezer drawer',
   'whirlpool-dishwasher-not-draining':
@@ -271,6 +281,20 @@ const newGuides: JournalInput[] = [
           'GE Appliances notes that a kitchen timer can be mistaken for a cooking cycle. A timer can count down without instructing the microwave to heat. Look at the function you selected and compare it with the owner’s manual for your exact model. Panasonic also identifies power settings and model-specific demonstration modes as possible explanations for a no-heat report. These are user-control checks, not reasons to remove a cover or try a button sequence found for a different appliance.',
           'If the display shows a message, photograph it before clearing anything. Record the exact characters rather than guessing at their meaning. A model number matters because similarly named controls and error codes do not necessarily mean the same thing across products. Avoid repeatedly unplugging the appliance, cycling a breaker or experimenting with hidden service menus to chase a fault. If a breaker trips again, or a cord or outlet appears damaged, stop and arrange suitable professional help.',
           'You can consult normal operating instructions without running another heating test. Do not run the microwave empty, heat liquids for an improvised test, or keep extending cooking time when its behavior has changed. Explain what happened during your last ordinary use instead. If the basic control information does not explain the problem, an assessment is the next useful step.',
+        ],
+      },
+      {
+        anchor: 'example',
+        heading: 'Which half of a combination oven needs service?',
+        paragraphs: [
+          'In a wall unit with a microwave above a conventional oven, both cavities may share one control panel. A service request for an “oven that won’t heat” can easily point to the wrong half. Identify the cavity by location, the exact function selected and what the other cavity was doing when the problem occurred.',
+          'If the upper unit has both convection and microwave cooking, mention which function previously worked. A browned crust on a convection setting says little about microwave heating. Send one photo of the whole installed unit and a second of the panel if safe. Leave trim, screws and the door assembly in place.',
+        ],
+        links: [
+          {
+            href: '/blog/oven-not-heating/',
+            label: 'If the lower oven is the one that stayed cold',
+          },
         ],
       },
       {
@@ -457,6 +481,17 @@ const newGuides: JournalInput[] = [
         ],
       },
       {
+        anchor: 'example',
+        heading: 'One wet blanket can hide two different failures',
+        paragraphs: [
+          'A duvet can hold a surprising amount of water even after the machine empties. If the cycle ended with a balance message, note whether a fitted cover wrapped the rest of the load inside it. When the door releases normally, follow the manual for bulky items and check whether that item is suitable for the machine at all.',
+          'A visible water line and a drain message change the priority. Keep the door closed and resolve the retained water before changing the spin setting. Do not lift a heavy, waterlogged item out of a full drum to see whether the machine will accelerate.',
+        ],
+        links: [
+          { href: '/blog/lg-washer-oe-code/', label: 'LG OE and water trapped behind the door' },
+        ],
+      },
+      {
         heading: 'Read the selected cycle and spin setting',
         paragraphs: [
           'A slower spin is not always a malfunction. Whirlpool explains that Low Spin, No Spin and gentle cycles can leave more water in a load by design. Check the setting you actually used against the garment instructions and your washer’s manual. If a cycle was interrupted by a power outage, record that too. Avoid changing several options at once and then trying to remember which behavior belonged to the original problem.',
@@ -595,6 +630,7 @@ const newGuides: JournalInput[] = [
   },
 ];
 const inputs: JournalInput[] = [
+  ...lgLaundryGuides,
   ...lgCoolingGuide,
   ...whirlpoolDrainGuide,
   ...frigidaireIceGuide,
@@ -635,7 +671,7 @@ export const articles: JournalArticle[] = inputs.map((article) => {
     .split(/\s+/).length;
   return {
     ...article,
-    ...(article.slug === 'appliance-repair-or-replace' ? { updatedOn: '2026-11-26' } : {}),
+
     seoTitle: titles[article.slug],
     wordCount: words,
     readTime: `${Math.max(1, Math.ceil(words / 200))} min read`,
@@ -653,6 +689,12 @@ export const articles: JournalArticle[] = inputs.map((article) => {
 // Prioritize what a reader of each guide can do next: narrow the symptom,
 // understand a quote or prepare for an assessment.
 const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
+  'lg-dryer-d80-code': ['dryer-repair-cost', 'dryer-wont-start', 'dryer-not-spinning'],
+  'lg-washer-oe-code': [
+    'washer-making-loud-noise',
+    'washing-machine-smells',
+    'appliance-repair-visit-checklist',
+  ],
   'frigidaire-refrigerator-ice-maker-not-working': [
     'ice-maker-not-working',
     'refrigerator-repair-cost',

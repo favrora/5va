@@ -8,6 +8,19 @@ export interface GuideEntry {
 
 // Code variants, common names and descriptions readers use at home.
 const aliases: Record<string, string> = {
+  'lg-washer-oe-code': '0e drain draining water pump filter',
+  'lg-dryer-d80-code': 'flow sense flowsense vent cleaning restriction',
+  'whirlpool-ice-maker-not-working': 'refrigerator water dispenser',
+  'samsung-ice-maker-not-working': 'refrigerator frozen',
+  'ice-maker-not-working': 'water works empty bin',
+  'appliance-repair-philadelphia': 'book service appointment',
+  'dishwasher-not-drying': 'wet dishes plastics',
+  'dishwasher-not-draining': 'standing water bottom tub',
+  'microwave-not-heating-philadelphia': 'runs cold timer demo',
+  'refrigerator-leaking-water': 'under drawers puddle floor',
+  'washer-leaking-water-philadelphia': 'underneath door puddle',
+  'oven-not-heating': 'stove works bake broil',
+
   'whirlpool-dishwasher-not-draining': 'standing water',
   'lg-refrigerator-not-cooling': 'warm',
   'frigidaire-refrigerator-ice-maker-not-working': 'no ice',
@@ -22,19 +35,20 @@ const aliases: Record<string, string> = {
   'dryer-not-drying': 'wet clothes slow takes too long',
   'dryer-not-heating-philadelphia': 'gas electric',
   'dryer-wont-start': 'turn on dead power',
-  'dryer-squeaking': 'loud noise squeal squeaky',
+  'dryer-squeaking': 'loud noise squeal squeaky comes goes intermittent high pitched',
   'washing-machine-smells': 'musty mildew stink sewer',
   'dishwasher-smells': 'musty mildew stink sewer',
-  'washer-not-draining': 'standing water tub wet clothes',
+  'washer-not-draining': 'standing water tub wet clothes slow slowly',
   'washer-not-spinning-philadelphia': 'wet clothes',
   'washer-making-loud-noise': 'shaking banging grinding rattling',
   'refrigerator-making-noise-philadelphia': 'loud buzzing clicking rattling',
   'refrigerator-not-cooling': 'warm freezer cold',
   'freezer-not-freezing': 'warm thawing',
   'how-to-defrost-a-freezer': 'ice buildup frost',
-  'oven-not-heating': 'stove',
+
   'appliance-repair-or-replace': 'cost calculator',
-  'appliance-repair-visit-checklist': 'booking appointment prepare home',
+  'appliance-repair-visit-checklist':
+    'booking appointment prepare home preparation technician arrives ready service scheduling',
 };
 
 function tokens(value: string): string[] {
@@ -42,6 +56,13 @@ function tokens(value: string): string[] {
     .toLowerCase()
     .replace(/['’]/g, '')
     .replace(/\b(e)[: -](\d\d)\b/g, '$1$2')
+    .replace(/\bd[: -]?(80)\b/g, 'd$1')
+    .replace(/\b(5|s|l)[: -]c\b/g, '$1c')
+    .replace(/\b(o|0|u)[: -]e\b/g, '$1e')
+    .replace(
+      /\b(didnt|says|saying|shows|showing|on my|on|before|keep|keeps|of|a|for|with|but|after|in|at|and|up|get|an|from|during|it|mean|means)\b/g,
+      ' ',
+    )
     .replace(/\bdish washer\b/g, 'dishwasher')
     .replace(/\bwashing machine\b/g, 'washer')
     .replace(/\bfridge\b/g, 'refrigerator')

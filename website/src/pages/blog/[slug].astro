@@ -38,6 +38,13 @@ const dateLabel = (date: string) =>
     year: 'numeric',
     timeZone: 'UTC',
   });
+const articleDate = article.updatedOn ?? article.publishedOn;
+// Keep old section links valid when inserting a named example in the middle of a guide.
+let originalNumber = 0;
+const sections = article.sections.map((section) => ({
+  ...section,
+  id: section.anchor ?? `section-${originalNumber++}`,
+}));
 const hasCalculator = article.slug === 'appliance-repair-or-replace';
 const relevantServices = article.relatedServices
   .map((slug) => services.find((service) => service.slug === slug))
@@ -51,6 +58,12 @@ const schema = {
   description: article.description,
   inLanguage: 'en-US',
   wordCount: article.wordCount,
+  abstract: article.takeaway,
+  hasPart: sections.map(({ heading, id }) => ({
+    '@type': 'WebPageElement',
+    name: heading,
+    url: new URL(Astro.url.pathname + '#' + id, Astro.site).href,
+  })),
   articleSection: article.category,
   keywords: [article.primaryKeyword],
   isPartOf: { '@id': new URL('/blog/#webpage', Astro.site).href },
@@ -100,28 +113,17 @@ const schema = {
         ))}
       </nav>
       <h1>{article.title}</h1>
-      <p class="guide-byline">
-        <a href="/about/">5VA Appliance Repair</a>
-        {article.publishedOn && (
-          <>
-            {' '}
-            <span aria-hidden="true">·</span>{' '}
-            <time datetime={article.publishedOn}>{dateLabel(article.publishedOn)}</time>
-          </>
-        )}
-        {article.updatedOn && article.updatedOn !== article.publishedOn && (
-          <>
-            {' '}
-            <span aria-hidden="true">·</span>{' '}
-            <time datetime={article.updatedOn}>Updated {dateLabel(article.updatedOn)}</time>
-          </>
-        )}
-      </p>
+      {articleDate && (
+        <p class="guide-byline">
+          <Icon name="clock" size={16} />
+          <time datetime={articleDate}>{dateLabel(articleDate)}</time>
+        </p>
+      )}
       <figure class="guide-cover">
         <img
           src={article.image}
           srcset={`/images/blog/${article.slug}-600.webp 600w, ${article.image} 1200w, /images/blog/${article.slug}-1536.webp 1536w`}
-          sizes="(max-width: 400px) calc(100vw - 32px), (max-width: 700px) calc(100vw - 40px), (max-width: 1100px) calc(100vw - 56px), (max-width: 1280px) calc(100vw - 80px), 1200px"
+          sizes="(max-width: 400px) calc(100vw - 32px), (max-width: 700px) calc(100vw - 40px), (max-width: 840px) calc(100vw - 56px), 784px"
           alt={article.imageAlt}
           width="1200"
           height="800"
@@ -137,10 +139,29 @@ const schema = {
         <div class="guide-summary">
           <p>{article.takeaway}</p>
         </div>
+        <details class="guide-outline">
+          <summary>
+            In this guide <Icon name="plus" size={17} />
+          </summary>
+          <nav aria-label="In this guide">
+            <ol>
+              {hasCalculator && (
+                <li>
+                  <a href="#repair-or-replace-calculator">Compare your quotes</a>
+                </li>
+              )}
+              {sections.map(({ heading, id }) => (
+                <li>
+                  <a href={`#${id}`}>{heading}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </details>
         {hasCalculator && <RepairCostCalculator />}
-        {article.sections.map((section, i) => (
+        {sections.map((section) => (
           <>
-            <section id={`section-${i}`}>
+            <section id={section.id}>
               <h2>{section.heading}</h2>
               {section.paragraphs.map((paragraph) => (
                 <p>{paragraph}</p>
@@ -148,10 +169,7 @@ const schema = {
               {section.table && (
                 <div class="guide-comparison">
                   <p class="guide-table-title">{section.table.caption}</p>
-                  {section.table.headings.length === 3 && (
-                    <p class="guide-table-hint">Swipe to compare all columns</p>
-                  )}
-                  <section class="guide-table-wrap" tabindex="0" aria-label={section.table.caption}>
+                  <section class="guide-table-wrap" aria-label={section.table.caption}>
                     <table class="guide-table">
                       <caption class="visually-hidden">{section.table.caption}</caption>
                       <thead>
@@ -165,7 +183,16 @@ const schema = {
                         {section.table.rows.map((row) => (
                           <tr>
                             {row.map((cell, index) =>
-                              index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>,
+                              index === 0 ? (
+                                <th scope="row">{cell}</th>
+                              ) : (
+                                <td>
+                                  <span aria-hidden="true" class="cell-heading">
+                                    {section.table!.headings[index]}
+                                  </span>
+                                  {cell}
+                                </td>
+                              ),
                             )}
                           </tr>
                         ))}
@@ -272,7 +299,7 @@ const schema = {
     <section class="related-guides" aria-labelledby="related-guides-title">
       <div class="container">
         <h2 id="related-guides-title">Related guides</h2>
-        <div class="story-grid">
+        <div class="story-grid" data-count={recommended.length}>
           {recommended.map((item) => (
             <JournalCard article={item} heading="h3" compact />
           ))}
@@ -283,6 +310,175 @@ const schema = {
 </Layout>
 
 <style>
+  @media (min-width: 860px) {
+    .related-guides .story-grid[data-count='2'] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 54rem;
+    }
+    .related-guides .story-grid[data-count='1'] {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 26rem;
+    }
+  }
+
+  .guide-hero > .container,
+  .guide-section > .article-reading-layout {
+    max-width: 49rem;
+    margin-inline: auto;
+  }
+  .page-hero.guide-hero {
+    padding-block: clamp(24px, 3vw, 44px) 0;
+  }
+  .guide-hero .breadcrumb {
+    margin-bottom: 18px;
+  }
+  .guide-hero h1 {
+    margin: 0;
+    max-width: 100%;
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .guide-hero .guide-byline {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    margin: 14px 0 20px;
+    font-variant-numeric: tabular-nums;
+  }
+  .guide-hero .guide-cover {
+    margin: 0;
+    border-radius: 18px;
+  }
+  .guide-hero .guide-cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.14;
+    object-fit: cover;
+  }
+  .section.guide-section {
+    padding-top: 24px;
+  }
+  .guide-body .guide-summary {
+    margin-bottom: 16px;
+  }
+  .guide-body > section,
+  .guide-body :global(#repair-or-replace-calculator) {
+    scroll-margin-top: 112px;
+  }
+  .guide-body > section > h2 {
+    text-wrap: balance;
+  }
+  .guide-outline {
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .guide-outline summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 3px;
+    min-height: 48px;
+    color: var(--accent-strong);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .guide-outline summary::-webkit-details-marker {
+    display: none;
+  }
+  .guide-outline[open] summary :global(svg) {
+    transform: rotate(45deg);
+  }
+  .guide-outline nav ol {
+    margin: 0 0 14px;
+    padding-inline-start: 1.5rem;
+    line-height: 1.45;
+  }
+  .guide-outline nav li {
+    margin: 0;
+    padding: 0;
+    color: var(--muted);
+  }
+  .guide-outline nav a {
+    display: block;
+    padding: 9px 6px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .guide-outline :is(a, summary):is(:hover, :focus-visible) {
+    color: var(--accent-strong);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .cell-heading {
+    display: none;
+  }
+  .guide-body .guide-table {
+    overflow-wrap: anywhere;
+    table-layout: fixed;
+  }
+  @media (max-width: 680px) {
+    .guide-hero .guide-cover img {
+      aspect-ratio: 1.8;
+    }
+    .guide-hero .guide-cover {
+      border-radius: 14px;
+    }
+    .guide-hero h1 {
+      font-size: clamp(1.82rem, 8.35vw, 2.12rem);
+    }
+    .section.guide-section {
+      padding-top: 18px;
+    }
+    .guide-body .guide-table {
+      min-width: 0;
+    }
+    .guide-body .guide-table thead {
+      position: absolute;
+      clip-path: inset(50%);
+      height: 1px;
+      width: 1px;
+      overflow: hidden;
+    }
+    .guide-body .guide-table :is(tbody, tr, td, th[scope='row']) {
+      display: block;
+      width: 100%;
+    }
+    .guide-body .guide-table th[scope='row'] {
+      padding: 13px 16px;
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.4;
+      background: var(--soft, #eaf1f9);
+    }
+    .guide-body .guide-table td {
+      padding: 12px 16px;
+      font-size: 15px;
+      line-height: 1.55;
+      background: var(--surface);
+      border: 0;
+    }
+    .guide-body .guide-table td + td {
+      padding-top: 0;
+    }
+    .cell-heading {
+      display: block;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+  }
+
   .guide-context-links {
     display: flex;
     flex-direction: column;

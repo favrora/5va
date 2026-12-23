@@ -58,7 +58,11 @@ const nextSteps: Record<string, string[]> = {
   ],
   'fridge-water-filter-replacement': ['refrigerator-repair-cost', 'refrigerator-not-cooling'],
   'samsung-ice-maker-not-working': ['refrigerator-leaking-water', 'refrigerator-repair-cost'],
-  'how-to-defrost-a-freezer': ['refrigerator-leaking-water', 'ice-maker-not-working'],
+  'how-to-defrost-a-freezer': [
+    'refrigerator-leaking-water',
+    'ice-maker-not-working',
+    'lg-refrigerator-not-cooling',
+  ],
   'how-to-clean-dryer-vent': ['dryer-repair-cost', 'dryer-wont-start', 'dryer-not-spinning'],
   'dryer-not-spinning': [
     'dryer-not-heating-philadelphia',

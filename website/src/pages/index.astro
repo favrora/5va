@@ -45,7 +45,8 @@ const symptomGuides = [
   { title: 'Washer not draining?', href: '/blog/washer-not-draining/' },
   { title: 'Dryer running without heat?', href: '/blog/dryer-not-heating-philadelphia/' },
   { title: 'Why is the dryer squeaking?', href: '/blog/dryer-squeaking/' },
-  { title: 'Samsung washer showing 5C or SC?', href: '/blog/samsung-washer-sc-code/' },
+  { title: 'Dishwasher won’t fill?', href: '/blog/dishwasher-not-getting-water/' },
+  { title: 'Ice maker stopped filling the bin?', href: '/blog/ice-maker-not-working/' },
   { title: 'What does washer repair cost?', href: '/blog/washing-machine-repair-cost/' },
 ];
 
@@ -177,10 +178,18 @@ const heroImage = {
     <section class="home-block home-tools" aria-labelledby="home-tools-title">
       <div class="container home-split">
         <div class="home-split-copy">
-          <h2 id="home-tools-title">Professional repair with the right tools</h2>
+          <h2 id="home-tools-title">What will the repair cost?</h2>
           <p class="home-section-intro">
-            We bring diagnostic tools to your home to inspect the appliance and explain what the
-            repair would involve.
+            The first call is free. Ask about the visit fee and what you would pay if you decide
+            against repair. After inspecting the appliance at your home, we explain the proposed
+            work and price before you decide.
+          </p>
+          <p class="home-section-intro">
+            Already have a quote?{' '}
+            <a href="/blog/appliance-repair-or-replace/#repair-or-replace-calculator">
+              Compare the repair with a replacement
+            </a>{' '}
+            including delivery, installation and removal.
           </p>
           <a class="text-link" href={business.mapsUrl} target="_blank" rel="noopener noreferrer">
             Read Google reviews <Icon name="arrow" size={18} />
@@ -202,9 +211,9 @@ const heroImage = {
 
     <section class="home-block home-guides" aria-labelledby="home-guides-title">
       <div class="container">
-        <h2 id="home-guides-title">Helpful appliance guides</h2>
+        <h2 id="home-guides-title">What happened to your appliance?</h2>
         <p class="home-section-intro">
-          Quick, practical guides to common appliance problems and what they might mean.
+          Choose a symptom or <a href="/blog/#guide-search">look up a code from the display</a>.
         </p>
         <ul class="home-guide-list">
           {symptomGuides.map((guide) => (
@@ -217,6 +226,18 @@ const heroImage = {
             </li>
           ))}
         </ul>
+        <nav class="home-codes" aria-labelledby="display-code">
+          <h3 id="display-code">Error codes</h3>
+          <div>
+            <a href="/blog/lg-washer-oe-code/">LG washer OE</a>
+            <a href="/blog/lg-washer-ue-code/">LG washer UE</a>
+            <a href="/blog/lg-dryer-d80-code/">LG dryer d80</a>
+            <a href="/blog/samsung-washer-sc-code/">Samsung washer 5C / SC</a>
+            <a href="/blog/samsung-dishwasher-lc-code/">Samsung dishwasher LC</a>
+            <a href="/blog/bosch-dishwasher-e15/">Bosch E15</a>
+            <a href="/blog/bosch-dishwasher-e24/">Bosch E24</a>
+          </div>
+        </nav>
       </div>
     </section>
 

@@ -45,6 +45,20 @@ export const novemberColdGuides = [
         ],
       },
       {
+        anchor: 'example',
+        heading: 'A new cartridge fits, but the dispenser slows to a trickle',
+        paragraphs: [
+          'Save the old and new part numbers, including their last letters. Two cartridges can look alike from the front yet have different fittings. Match the replacement to the refrigerator’s full model number and check the manufacturer’s installation and flushing instructions. Do not force a cartridge that will not seat.',
+          'If the first glass flowed normally and the stream slowed later, mention that sequence. If flow dropped immediately after the change, give the installer the exact part number. A filter reminder that has been reset says nothing about the actual flow. Stop dispensing if you see a leak at the housing.',
+        ],
+        links: [
+          {
+            href: '/blog/samsung-ice-maker-not-working/',
+            label: 'Compare Samsung ice production and water flow',
+          },
+        ],
+      },
+      {
         heading: 'Flush the line and reset the indicator',
         paragraphs: [
           'Follow the manual’s flush volume and dispensing pattern. Some models use alternating presses with pauses. Others have a model-specific volume or tell you to discard early ice batches. The correct procedure clears air and prepares the new cartridge, so look up the instructions even if an older fridge used a different amount of water.',
@@ -190,6 +204,20 @@ export const novemberColdGuides = [
         },
       },
       {
+        anchor: 'example',
+        heading: 'One ice maker works and the other bin stays empty',
+        paragraphs: [
+          'For a Samsung refrigerator with two ice makers, use the names in the manual. Mark which bin is in the door and which is in the freezer. Record whether fresh ice is appearing in each, whether the dispenser works and whether the control screen shows one maker or both turned off.',
+          'A working freezer bin does not establish that the door unit receives water or stays cold enough. If a bin will not slide freely, do not pull harder or apply heat. Photograph the frost pattern from outside the opening if safe. Include any water that collects below the ice compartment when asking for service.',
+        ],
+        links: [
+          {
+            href: '/blog/refrigerator-leaking-water/',
+            label: 'If you also see water under the drawers',
+          },
+        ],
+      },
+      {
         heading: 'Read Ice Off and dual-maker controls for your exact model',
         paragraphs: [
           'A steady Ice Off light generally means the feature is turned off on models that use that indicator. Some Samsung models instead show Ice On, while supported Family Hub models surface the setting in Fridge Manager. Dual models can present different settings for their two ice makers. Follow the instructions for the serial family shown in your model documentation rather than treating the same button sequence as universal.',
@@ -315,6 +343,20 @@ export const novemberColdGuides = [
         paragraphs: [
           'Use a working freezer when one is available. If you use an insulated cooler for the transfer, prepare enough frozen gel packs or ice and keep it closed. A thermometer helps you verify the temperature instead of judging by how cold the package feels. Keep raw meat packages sealed and separated so their juices cannot contaminate other food. The normal target for freezer storage is 0°F or below.',
           'If food has partially thawed, USDA’s guidance says it may be safely refrozen if it still has ice crystals or is 40°F or below, provided it has been handled safely. Check individual items. Avoid tasting food to judge safety, and use official discard guidance if you cannot tell how long perishables stayed warm. For a fridge-freezer combination, also plan where to store food from the refrigerator compartment if the appliance must be off.',
+        ],
+      },
+      {
+        anchor: 'example',
+        heading: 'Where will the meltwater go in a finished basement?',
+        paragraphs: [
+          'Before turning off a manual-defrost freezer, trace the path from its drain outlet to the container described in the manual. A tray that fits under the opening may be too shallow to hold all the meltwater. Check that it can slide out to be emptied without tipping, and have a second container ready. Keep water clear of cords and outlets.',
+          'Plan a separate route for the food. A chest freezer full of food can take more cooler space than its outside dimensions suggest once you add ice. If you cannot keep perishables safely cold throughout defrosting and recovery, arrange cold storage first. Wait for a verified safe temperature before reloading.',
+        ],
+        links: [
+          {
+            href: '/blog/refrigerator-leaking-water/',
+            label: 'Distinguish meltwater from a recurring refrigerator leak',
+          },
         ],
       },
       {
