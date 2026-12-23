@@ -1,5 +1,5 @@
 // Seed the HTML and JSON-LD from 5VA's own validated snapshot in the disposable build checkout.
-// Only the Lightsail site user contacts Google. A first deployment or an outage can use the baseline.
+// Only the Lightsail site user contacts Google. Keep the current release if the live snapshot cannot be verified.
 import { writeFile } from 'node:fs/promises';
 import { validRating } from '../src/data/rating.ts';
 
@@ -24,8 +24,6 @@ try {
     JSON.stringify({ rating, reviewCount, checkedOn }, null, 2) + '\n',
   );
   console.log('Using 5VA rating verified on', checkedOn);
-} catch {
-  console.warn(
-    '::warning::Using the checked-in 5VA rating. The browser can still read the AWS snapshot.',
-  );
+} catch (cause) {
+  throw new Error('Keeping the live site to avoid publishing an outdated rating.', { cause });
 }

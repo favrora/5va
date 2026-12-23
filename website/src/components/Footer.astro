@@ -103,9 +103,6 @@ const { showPrivacyChoices = false } = Astro.props;
 
 <script>
   import { copyrightYear } from '../data/calendar';
-  import { refreshRating } from '../scripts/refresh-rating';
-  // The pre-rendered rating stays in place if the local snapshot is unavailable.
-  void refreshRating().catch(() => {});
   function refreshYear() {
     const label = document.querySelector('[data-copyright-year]');
     const year = copyrightYear();
