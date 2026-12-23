@@ -40,6 +40,8 @@ jobs:
       - name: Validate website and build production
         working-directory: website
         run: |
+          python3 -m unittest discover -s ../infra/ratings
+          node scripts/load-production-rating.mjs
           npm test
           npm run build
           npm run validate:html

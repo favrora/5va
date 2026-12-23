@@ -1,5 +1,6 @@
 import snapshot from './google-rating.json' with { type: 'json' };
 import { timeZone } from './calendar.ts';
+import { displayDate, summary } from './rating.ts';
 
 export const business = {
   name: '5VA Appliance Repair',
@@ -15,13 +16,11 @@ export const business = {
     'https://www.google.com/maps/place/5VA+Appliance+Repair/data=!4m2!3m1!1s0x8d92ca89afeb83b5:0xaa755fcbf7d0e5e0',
   rating: snapshot.rating,
   reviewCount: snapshot.reviewCount,
-  reviewedOn: new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(
-    new Date(snapshot.checkedOn),
-  ),
+  reviewedOn: displayDate(snapshot.checkedOn),
   // Service-area business: no public street address or home coordinates.
 };
 
-export const googleReviewSummary = `Rated ${business.rating} from ${business.reviewCount} Google reviews as of ${business.reviewedOn}.`;
+export const googleReviewSummary = summary(snapshot);
 
 // Short verbatim excerpts; the linked Google listing contains the full reviews.
 // Original English text was selected in Maps; these are not new translations.
