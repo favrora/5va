@@ -45,6 +45,7 @@ export const serviceLocations = [
 export const postalCodes = serviceLocations.map(([code]) => code);
 export const serviceAreaSchema = serviceLocations.map(([postalCode, town]) => ({
   '@type': 'Place',
+  '@id': '/service-areas/#zip-' + postalCode,
   name: `${town}, PA ${postalCode}`,
   address: {
     '@type': 'PostalAddress',

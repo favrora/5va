@@ -6,21 +6,28 @@ import RepairScope from '../../components/RepairScope.astro';
 import { areas, services } from '../../data/content';
 import { serviceAreaSchema } from '../../data/territory';
 import { business } from '../../data/business';
+import { visitChannel } from '../../data/visit-routing';
 
 export function getStaticPaths() {
   return areas.map((area) => ({ params: { slug: area.slug }, props: { area } }));
 }
 
 const { area } = Astro.props;
+const county = area.slug === 'montgomery-county';
+const summary = county
+  ? '5VA Appliance Repair visits homes in selected Montgomery County ZIP codes, including Abington 19001, Willow Grove 19090 and Huntingdon Valley 19006.'
+  : area.intro;
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: `Residential appliance repair in ${area.name}`,
+  name: area.title,
   serviceType: 'Household appliance repair',
   provider: { '@id': new URL('/#business', Astro.site).href },
   areaServed: serviceAreaSchema,
   url: new URL(Astro.url.pathname, Astro.site).href,
-  description: area.intro,
+  description: summary,
+  mainEntityOfPage: { '@id': new URL(Astro.url.pathname + '#webpage', Astro.site).href },
+  availableChannel: visitChannel,
 };
 
 const commonAppliances = [
@@ -53,71 +60,117 @@ const otherAppliances = services.filter(
         <span>{area.name}</span>
       </div>
       <h1>{area.title}</h1>
-      <p class="lead">{area.intro}</p>
+      <p class="lead">
+        {summary} <a href="/service-areas/#coverage">Check your ZIP code</a>.
+      </p>
       <div class="repair-actions">
         <a class="button button-yellow" href={business.phoneHref} data-placement="area-hero">
           <Icon name="phone" size={18} /> Call {business.phone}
         </a>
         <a class="button button-outline" href={business.smsHref} data-placement="area-hero">
-          <Icon name="chat" size={18} /> Text about a visit
+          <Icon name="chat" size={18} /> Text 5VA
         </a>
       </div>
-      <p class="free-call">Free initial call. Visit and repair fees are separate.</p>
+      <p class="free-call">{business.hours} (ET). Free call. Visit and repair fees are separate.</p>
     </div>
   </section>
   <section class="section">
     <div class="container detail-grid">
       <div class="prose">
-        <h2>Service ZIP codes</h2>
-        <ul class="area-postal-list" aria-label={`${area.name} service ZIP codes`}>
-          {area.zips.map((zip) => (
-            <li>{zip}</li>
-          ))}
-        </ul>
-        <p>
-          <a href="/service-areas/#coverage">Browse by ZIP code or town</a>
-        </p>
-        {area.slug === 'montgomery-county' ? (
+        {county ? (
           <>
+            <h2>Does 5VA cover my address?</h2>
+            <p>{area.localNote} We visit only homes in the listed ZIP codes.</p>
+          </>
+        ) : (
+          <>
+            <h2>Which address should I give when I book?</h2>
+            <p>
+              Use the ZIP code for the home with the appliance. For example, if you live in Blue
+              Bell and rent out a property in Lansdale, check{' '}
+              <a href="/service-areas/#zip-19446">Lansdale 19446</a> for the rental. Confirm the
+              street address and who can let the technician in when you call.
+            </p>
+          </>
+        )}
+        <details class="area-zip-details">
+          <summary>All {area.zips.length} Pennsylvania service ZIP codes</summary>
+          <ul class="area-postal-list" aria-label="Pennsylvania service ZIP codes">
+            {area.zips.map((zip) => (
+              <li>{zip}</li>
+            ))}
+          </ul>
+          <p>
+            <a href="/service-areas/#coverage">Find a ZIP code by town</a>
+          </p>
+        </details>
+        {county ? (
+          <>
+            <h2>Do you serve Gladwyne, Narberth and Wynnewood?</h2>
+            <p>
+              Yes, our service list includes <a href="/service-areas/#zip-19035">Gladwyne 19035</a>,{' '}
+              <a href="/service-areas/#zip-19072">Narberth 19072</a> and{' '}
+              <a href="/service-areas/#zip-19096">Wynnewood 19096</a>. For a condo or rental,
+              confirm who can approve the repair and whether building access needs to be arranged
+              before the visit.
+            </p>
+            <h2>What to tell us about your appliance</h2>
             <h3 class="local-anchor" id="abington">
               Abington · 19001
             </h3>
             <p>
-              For a <a href="/services/refrigerator-repair/">refrigerator visit</a>, tell us whether
-              the freezer is warming up too. Mention built-in cabinetry and leave the appliance in
-              place.
+              For a <a href="/services/refrigerator-repair/">refrigerator visit</a>, say whether the
+              freezer is warming up too. Mention built-in cabinetry and leave the appliance in
+              place. If the fridge feels warm, start with{' '}
+              <a href="/blog/refrigerator-not-cooling/">food safety and temperature checks</a> while
+              you arrange service.
             </p>
             <h3 class="local-anchor" id="willow-grove">
               Willow Grove · 19090
             </h3>
             <p>
-              For <a href="/services/#washer-and-dryer-repair">laundry repairs</a>, tell us if your
-              units are stacked, in a closet or down a flight of stairs. A photo from the doorway
-              helps us plan access.
+              If you have <a href="/services/#washer-and-dryer-repair">stacked laundry machines</a>,
+              mention stairs, closet doors and which unit is on top. If clothes come out wet, tell
+              us whether they were still dripping after the washer finished or{' '}
+              <a href="/blog/dryer-not-drying/">stayed damp after drying</a>.
             </p>
             <h3 class="local-anchor" id="huntingdon-valley">
               Huntingdon Valley · 19006
             </h3>
             <p>
-              For <a href="/services/dishwasher-repair/">dishwasher repair</a>, note whether water
-              collects inside the tub or on the floor. Leave the machine installed and mention any
-              raised flooring in front of it.
+              For <a href="/services/dishwasher-repair/">dishwasher repair</a>, distinguish{' '}
+              <a href="/blog/dishwasher-not-draining/">water left in the tub</a> from{' '}
+              <a href="/blog/dishwasher-leaking/">a leak onto the floor</a>. Leave the machine
+              installed and mention any raised flooring in front of it.
             </p>
           </>
         ) : (
           <>
-            <h3 id="access" class="local-anchor">
-              Apartments, condos and rentals
-            </h3>
+            <h2 id="access" class="local-anchor">
+              Getting ready for a home visit
+            </h2>
+            <h3>Apartments, condos and rentals</h3>
             <p>
               Check building entry rules, parking and elevator access. If a landlord or property
               manager needs to approve a visit, arrange that first and tell us who will be on site.
+              If someone else will approve a repair, agree on how to reach them during the
+              appointment.
             </p>
             <h3>Built-in and stacked appliances</h3>
             <p>
               Send a photo showing the space around the appliance and the model label if you can see
               it safely. Leave the equipment installed. Let us know about narrow doors, stairs or
               cabinets that limit access.
+            </p>
+            <h3>What will I owe if I decline the repair?</h3>
+            <p>
+              The initial phone call is free. Before booking, ask what a home visit and diagnosis
+              would cost if you decide against the work. If a part needs a second trip, ask whether
+              that trip is included in the quote. You can use the{' '}
+              <a href="/blog/appliance-repair-or-replace/#repair-or-replace-calculator">
+                repair or replacement calculator
+              </a>{' '}
+              once you have the figures.
             </p>
           </>
         )}
@@ -137,13 +190,18 @@ const otherAppliances = services.filter(
         </div>
         <RepairScope compact />
         <h2>Planning your home visit</h2>
-        <p>{area.localNote}</p>
+        {county ? (
+          <p>
+            Booking for a tenant or a family member? See{' '}
+            <a href="/service-areas/pennsylvania/#access">access and fee questions</a> to settle
+            before the appointment.
+          </p>
+        ) : (
+          <p>{area.localNote}</p>
+        )}
         <p>
           Use our <a href="/blog/appliance-repair-visit-checklist/">appliance visit checklist</a> to
           get the model number and other details ready ahead of time.
-        </p>
-        <p>
-          <a href="/service-areas/#coverage">See the Pennsylvania ZIP directory</a>.
         </p>
       </div>
       <aside class="info-panel">
@@ -172,6 +230,33 @@ const otherAppliances = services.filter(
 </Layout>
 
 <style>
+  .lead a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .repair-actions .button {
+    margin-top: 0;
+  }
+  .area-zip-details {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding-inline: 18px;
+    background: var(--surface);
+  }
+  .area-zip-details summary {
+    min-block-size: 48px;
+    padding-block: 14px;
+    line-height: 1.4;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .area-zip-details summary:is(:hover, :focus-visible) {
+    color: var(--accent);
+  }
+  .area-zip-details summary::marker {
+    color: var(--accent-strong);
+  }
+
   .area-booking-actions {
     display: flex;
     flex-wrap: wrap;
@@ -188,8 +273,8 @@ const otherAppliances = services.filter(
     scroll-margin-block-start: 125px;
   }
 
-  .area-postal-list,
-  .area-service-links {
+  .prose .area-postal-list,
+  .prose .area-service-links {
     list-style: none;
     padding: 0;
   }
@@ -198,7 +283,7 @@ const otherAppliances = services.filter(
     margin-top: 0;
   }
 
-  .area-postal-list {
+  .prose .area-postal-list {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;

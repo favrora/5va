@@ -1,26 +1,72 @@
 ---
 import Icon from './Icon.astro';
+import type { SymptomLink } from '../data/visit-routing';
 interface Props {
-  slug: string;
-  symptoms: string[];
+  symptoms: SymptomLink[];
   icon: string;
 }
 const { symptoms, icon } = Astro.props;
 ---
 
-<div class="service-brief">
+<nav class="service-brief" aria-labelledby="symptom-links">
   <div class="brief-top">
     <span class="brief-icon">
       <Icon name={icon} size={35} />
     </span>
+    <h2 id="symptom-links">Common symptoms</h2>
   </div>
-  <h2>Common symptoms</h2>
   <ul>
-    {symptoms.slice(0, 3).map((symptom) => (
+    {symptoms.map(({ href, label }) => (
       <li>
-        <Icon name="check" size={16} />
-        <span>{symptom}</span>
+        <a href={href}>
+          {label}
+          <Icon name="arrow" size={18} />
+        </a>
       </li>
     ))}
   </ul>
-</div>
+</nav>
+
+<style>
+  .service-brief .brief-top {
+    justify-content: flex-start;
+    gap: 14px;
+  }
+  .service-brief .brief-icon {
+    flex: none;
+    width: 50px;
+    height: 50px;
+  }
+  .service-brief h2 {
+    margin: 0;
+    color: var(--paper);
+    font-size: clamp(21px, 2vw, 27px);
+    line-height: 1.16;
+  }
+  .service-brief ul {
+    gap: 0;
+    margin-block: 18px 0;
+  }
+  .service-brief a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding-block: 12px;
+    border-top: 1px solid #ffffff30;
+    color: var(--paper);
+    line-height: 1.5;
+    font-size: 1rem;
+  }
+  .service-brief a :global(svg) {
+    flex: none;
+    color: var(--yellow);
+  }
+  .service-brief a:is(:hover, :focus-visible) {
+    color: var(--yellow);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

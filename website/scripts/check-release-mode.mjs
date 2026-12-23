@@ -63,7 +63,16 @@ try {
         : 'User-agent: *\nDisallow: /\n',
     );
     assert.ok(!sitemap.includes('localhost') && !sitemap.includes('127.0.0.1'));
-    assert.doesNotMatch(home + contact, /<(?:form|input|textarea|select)(?:\s|>)/i);
+    for (const screen of [home, contact]) {
+      // Phone-only contact. The coverage lookup is local and cannot submit a value.
+      assert.doesNotMatch(screen, /<(?:form|textarea|select)(?:\s|>)/i);
+      const fields = screen.match(/<input\b[^>]*>/gi) ?? [];
+      assert.equal(fields.length, 1);
+      assert.match(fields[0], /\sid="coverage-lookup"/);
+      assert.match(fields[0], /\stype="search"/);
+      assert.match(fields[0], /\sautocomplete="off"/);
+      assert.doesNotMatch(fields[0], /\s(?:name|form|formaction)\s*=/i);
+    }
     assert.match(contact, /href="tel:\+12677048588"/);
     assert.match(contact, /href="sms:\+12677048588"/);
     assert.ok(home.includes(`property="og:image" content="${origin}/images/share/home.jpg"`));

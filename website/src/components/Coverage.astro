@@ -1,4 +1,5 @@
 ---
+import ZipLookup from '../components/ZipLookup.astro';
 import { serviceLocations } from '../data/territory';
 interface Props {
   preserveZipAnchor?: boolean;
@@ -23,6 +24,7 @@ const { preserveZipAnchor = false } = Astro.props;
     <p class="coverage-summary">
       Check the home’s ZIP. We serve only these {serviceLocations.length} Pennsylvania ZIP codes.
     </p>
+    <ZipLookup />
     <ul class="coverage-list" aria-label="Pennsylvania service ZIP codes">
       {serviceLocations.map(([code, town]) => (
         <li id={`zip-${code}`}>

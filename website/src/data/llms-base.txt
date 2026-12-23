@@ -20,16 +20,12 @@
 
 - [Home](https://5varepair.com/): Appliance repair scope, phone/SMS, service ZIPs, and next steps
 - [Services](https://5varepair.com/services/): Eight appliance categories
-- [Service areas](https://5varepair.com/service-areas/): Sort the covered Pennsylvania locations by ZIP or town
+- [Service areas](https://5varepair.com/service-areas/): Find the service ZIP for a home or look up a town
 - [About](https://5varepair.com/about/): Business approach
-- [Blog](https://5varepair.com/blog/): Appliance symptoms, repair costs, and visit planning
+- [Blog](https://5varepair.com/blog/): Search by appliance, symptom or error code
 - [Customer reviews](https://5varepair.com/reviews/): Dated Google rating and review count, excerpts, and the original listing
 - [Contact](https://5varepair.com/contact/): Direct call or SMS; no inquiry form
-- [Visit checklist](https://5varepair.com/blog/appliance-repair-visit-checklist/)
-- [Philadelphia suburbs booking guide](https://5varepair.com/blog/appliance-repair-philadelphia/)
-- [Washer leaking water](https://5varepair.com/blog/washer-leaking-water-philadelphia/): Safe observations and a residential washer repair request
-- [Refrigerator making noise](https://5varepair.com/blog/refrigerator-making-noise-philadelphia/): Normal sounds, changed symptoms, and booking an assessment
 
 ## Source notes
 
-Google review excerpts and actual appliance photos link to the original listing. See the customer reviews page for the latest dated rating and review count published on this site. Editorial blog illustrations do not document company jobs or staff. This publisher-written guide does not guarantee AI visibility or replace HTML, canonical URLs, or the sitemap. The canonical production domain is https://5varepair.com/. Local and GitHub review previews remain noindex. Search-engine indexing and rankings are not guaranteed.
+Google review excerpts and actual appliance photos link to the original listing. See the customer reviews page for the latest dated rating and review count published on this site. Editorial blog illustrations do not document company jobs or staff.

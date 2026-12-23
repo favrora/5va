@@ -1,0 +1,87 @@
+import type { JournalArticle } from './journal.ts';
+
+export interface GuideEntry {
+  slug: string;
+  title: string;
+  terms: string[];
+}
+
+// Code variants, common names and descriptions readers use at home.
+const aliases: Record<string, string> = {
+  'whirlpool-dishwasher-not-draining': 'standing water',
+  'lg-refrigerator-not-cooling': 'warm',
+  'frigidaire-refrigerator-ice-maker-not-working': 'no ice',
+  'lg-washer-ue-code': 'out of balance shaking uneven load',
+  'samsung-washer-sc-code': '5C standing water drain',
+  'samsung-dishwasher-lc-code': 'leak leaking',
+  'bosch-dishwasher-e15': 'leak leaking',
+  'bosch-dishwasher-e24': 'standing water',
+  'dishwasher-wont-turn-on': 'start dead power',
+  'dishwasher-not-getting-water': 'filling fill',
+  'washing-machine-not-filling-with-water': 'getting',
+  'dryer-not-drying': 'wet clothes slow takes too long',
+  'dryer-not-heating-philadelphia': 'gas electric',
+  'dryer-wont-start': 'turn on dead power',
+  'dryer-squeaking': 'loud noise squeal squeaky',
+  'washing-machine-smells': 'musty mildew stink sewer',
+  'dishwasher-smells': 'musty mildew stink sewer',
+  'washer-not-draining': 'standing water tub wet clothes',
+  'washer-not-spinning-philadelphia': 'wet clothes',
+  'washer-making-loud-noise': 'shaking banging grinding rattling',
+  'refrigerator-making-noise-philadelphia': 'loud buzzing clicking rattling',
+  'refrigerator-not-cooling': 'warm freezer cold',
+  'freezer-not-freezing': 'warm thawing',
+  'how-to-defrost-a-freezer': 'ice buildup frost',
+  'oven-not-heating': 'stove',
+  'appliance-repair-or-replace': 'cost calculator',
+  'appliance-repair-visit-checklist': 'booking appointment prepare home',
+};
+
+function tokens(value: string): string[] {
+  return value
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/\b(e)[: -](\d\d)\b/g, '$1$2')
+    .replace(/\bdish washer\b/g, 'dishwasher')
+    .replace(/\bwashing machine\b/g, 'washer')
+    .replace(/\bfridge\b/g, 'refrigerator')
+    .replace(/\bicemaker\b/g, 'ice maker')
+    .replace(/\b(?:odou?r|smelly)\b/g, 'smell')
+    .replace(/\bnoisy\b/g, 'noise')
+    .replace(/\b(?:prices?|costs?)\b/g, 'cost')
+    .replace(/\bspinning\b/g, 'spin')
+    .replace(/\b(drain|spin|fill|leak|heat|cool|start|smell|squeak)(?:ing|s)\b/g, '$1')
+    .split(/[^a-z0-9]+/)
+    .filter(
+      (word) =>
+        word &&
+        !/^(a|an|the|my|is|how|to|what|do|why|does|makes|making|not|no|wont|doesnt|isnt|error|or|can|i|fix)$/.test(
+          word,
+        ),
+    );
+}
+
+export function guideEntry({ slug, title, primaryKeyword }: JournalArticle): GuideEntry {
+  const terms = [...new Set(tokens(`${primaryKeyword} ${title} ${aliases[slug] ?? ''}`))];
+  return { slug, title, terms };
+}
+
+export function searchGuides(entries: GuideEntry[], input: string): GuideEntry[] {
+  const words = [...new Set(tokens(input))];
+  if (!words.length) return [];
+  const ranked: { entry: GuideEntry; score: number }[] = [];
+  for (const entry of entries) {
+    let score = 0;
+    for (const word of words) {
+      const index = entry.terms.indexOf(word);
+      if (index !== -1) score += 2 + 1 / (index + 1);
+      else if (entry.terms.some((term) => term.startsWith(word))) score += 1;
+      else {
+        score = 0;
+        break;
+      }
+    }
+    if (score) ranked.push({ entry, score });
+  }
+  return ranked.sort((a, b) => b.score - a.score).map(({ entry }) => entry);
+}

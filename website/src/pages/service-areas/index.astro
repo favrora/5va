@@ -34,13 +34,21 @@ const schema = {
         <span>Service areas</span>
       </div>
       <h1>Appliance repair service areas</h1>
-      <p class="lead">In-home kitchen and laundry repair in the Philadelphia suburbs.</p>
+      <p class="lead">
+        5VA repairs household appliances at your home in the Philadelphia suburbs. Use the ZIP code
+        where the appliance is installed. A town name alone can cover several ZIP codes.
+      </p>
     </div>
   </section>
   <Coverage preserveZipAnchor />
   <section class="section coverage-directory" id="directory" aria-labelledby="area-directory-title">
     <div class="container">
-      <h2 id="area-directory-title">Plan your repair visit</h2>
+      <h2 id="area-directory-title">Is your ZIP on the list?</h2>
+      <p class="coverage-local-links">
+        If it’s listed, <a href="/services/">choose your appliance</a> and call or text us with the
+        model and symptom. We’ll confirm the address, appliance and appointment before you book. If
+        your ZIP is missing, it’s outside our service area.
+      </p>
       <ul class="area-directory">
         {areas.map((area) => (
           <li>

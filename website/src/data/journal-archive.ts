@@ -1,7 +1,7 @@
 import { articles, type JournalArticle } from './journal.ts';
 
 const pageSize = 12;
-const archiveUpdate = '2026-11-26';
+const archiveUpdate = '2026-12-23';
 
 export const journalRoot = '/blog/';
 

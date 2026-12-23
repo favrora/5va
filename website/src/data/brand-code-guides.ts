@@ -7,6 +7,7 @@ type Guide = Pick<
   | 'category'
   | 'description'
   | 'publishedOn'
+  | 'updatedOn'
   | 'primaryKeyword'
   | 'relatedServices'
   | 'takeaway'
@@ -138,6 +139,7 @@ export const brandCodeGuides: Guide[] = [
     description:
       'Decode SC, 5C, and related Samsung washer drain alerts. Learn what retained water, recent installation, and your model type mean for the next step.',
     publishedOn: '2026-11-26',
+    updatedOn: '2026-12-23',
     primaryKeyword: 'samsung washer sc code',
     relatedServices: ['washer-repair'],
     takeaway:
@@ -198,6 +200,13 @@ export const brandCodeGuides: Guide[] = [
         ],
         links: [
           { label: 'Compare washer drain and spin symptoms', href: '/blog/washer-not-draining/' },
+        ],
+      },
+      {
+        heading: 'Two SC reports that lead to different calls',
+        paragraphs: [
+          '“The display showed 5C after the rinse. Water rose at the wall drain and the utility sink was slow earlier.” Mention the shared drainage issue when arranging help. A plumber or the building manager may need to address the drain before a washer visit can resolve anything. Leave the washer off while a backup is unresolved.',
+          '“The display showed SC after the rinse. Water stayed inside the drum, the floor was dry and I did not see water backing up.” This is a useful starting point for a washer assessment. The missing observation is important too. A dry floor alone cannot establish that the drain hose or pump is clear.',
         ],
       },
       {

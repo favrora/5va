@@ -1058,7 +1058,7 @@ export const localGuides = [
     description:
       'An appliance repair checklist for the first call, visit day and repair approval: model, symptoms, access, charges and the next step.',
     publishedOn: '2026-10-24',
-    updatedOn: '2026-10-26',
+    updatedOn: '2026-12-23',
     takeaway:
       'Have the appliance, symptom and ZIP code ready. Leave the equipment installed, arrange access and authorization, and clarify the visit charge before the appointment.',
     sections: [
@@ -1094,6 +1094,19 @@ export const localGuides = [
             ],
           ],
         },
+      },
+      {
+        heading: 'A message you can adapt for the person meeting the technician',
+        paragraphs: [
+          '“The front-load washer stops with water in the drum. The last successful load was Tuesday. The washer sits below a dryer in a second-floor closet. I can provide access, but please contact the owner for approval before any repair.” Add the service ZIP and an agreed way to reach the decision maker.',
+          'If someone else will be home, leave them the appointment window, a photo of the error and a note stating what they can approve. Agree on what should happen if you cannot be reached. Permission to enter, permission to diagnose and permission to order parts are three separate decisions.',
+        ],
+        links: [
+          {
+            label: 'Plan access for a rental or shared building',
+            href: '/service-areas/pennsylvania/#access',
+          },
+        ],
       },
       {
         heading: 'Find the model without moving the appliance',

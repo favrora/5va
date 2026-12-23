@@ -164,7 +164,7 @@ export const costGuides: Guide[] = [
     primaryKeyword: 'washing machine repair cost',
     relatedServices: ['washer-repair', 'dryer-repair'],
     publishedOn: '2026-10-31',
-    updatedOn: '2026-11-26',
+    updatedOn: '2026-12-23',
     takeaway:
       'HomeGuide’s US planning range for washer repair is $100–$400. Get the full quote for your model, including the proposed work and any visit charge, before deciding. For a major repair, compare that quote with the full installed cost of a replacement.',
     sections: [
@@ -245,6 +245,22 @@ export const costGuides: Guide[] = [
           'Describe a closet, narrow doorway, basement staircase, pedestal or cabinetry around the washer. Leave the machine installed; do not unstack equipment or disconnect hoses yourself to prepare. The provider needs to discuss safe access and suitability. A neat close-up of an error code is useful, but a wider installation photo can answer a different set of questions.',
           'If you rent, establish who authorizes the visit and proposed work. If several people manage the property, agree who can make the decision during the appointment. These details prevent a price discussion from stalling because the appliance or decision-maker is not accessible.',
         ],
+      },
+      {
+        heading: 'Compare two estimates without counting the visit twice',
+        paragraphs: [
+          'Suppose you have already paid $80 for diagnosis. The first company quotes $270 including diagnosis and credits the full $80 if you approve. You would pay $190 more, bringing the total to $270. A second company offers the same work for $225, with no further fees. Your original $80 stays with the first company. Changing providers would bring the total to $305.',
+          'In this example the lower advertised repair amount would cost $35 more. These numbers illustrate the arithmetic only. For an actual estimate, ask for both the remaining balance and the total including payments already made. If the diagnosis or work differs, compare those differences before choosing by price.',
+        ],
+        table: {
+          caption: 'Illustrative comparison for the same washer repair',
+          headings: ['Amount', 'Original provider', 'Second provider'],
+          rows: [
+            ['Diagnosis already paid', '$80', '$80'],
+            ['Still due', '$190 after credit', '$225'],
+            ['Total paid across providers', '$270', '$305'],
+          ],
+        },
       },
       {
         heading: 'Use a short checklist before approving washer repair',

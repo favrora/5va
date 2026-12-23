@@ -4,14 +4,33 @@ import JournalCard from '../../components/JournalCard.astro';
 import Icon from '../../components/Icon.astro';
 import RepairCostCalculator from '../../components/RepairCostCalculator.astro';
 
-import { articles, relatedArticles } from '../../data/journal';
+import { articles } from '../../data/journal';
+import { furtherReading, guideTopic } from '../../data/journal-navigation';
 import { services } from '../../data/content';
 import { business } from '../../data/business';
 export function getStaticPaths() {
   return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
 }
 const { article } = Astro.props;
-const recommended = relatedArticles(article.slug, 3);
+const recommended = furtherReading(article);
+const topic = guideTopic(article.slug);
+const parents = [
+  { name: 'Home', path: '/' },
+  { name: 'Blog', path: '/blog/' },
+  ...(topic ? [{ name: topic.label, path: topic.path }] : []),
+];
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [...parents, { name: article.title, path: Astro.url.pathname }].map(
+    ({ name, path }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name,
+      item: new URL(path, Astro.site).href,
+    }),
+  ),
+};
 const dateLabel = (date: string) =>
   new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', {
     month: 'long',
@@ -23,14 +42,7 @@ const hasCalculator = article.slug === 'appliance-repair-or-replace';
 const relevantServices = article.relatedServices
   .map((slug) => services.find((service) => service.slug === slug))
   .filter((service): service is (typeof services)[number] => Boolean(service));
-const contextualPaths = new Set(
-  article.sections.flatMap((section) =>
-    (section.links ?? []).map(({ href }) => href.split('#')[0]),
-  ),
-);
-const supportServices = relevantServices.filter(
-  (service) => !contextualPaths.has(`/services/${service.slug}/`),
-);
+const primaryService = article.group === 'planning' ? undefined : relevantServices[0];
 const businessId = new URL('/#business', Astro.site).href;
 const schema = {
   '@context': 'https://schema.org',
@@ -74,16 +86,19 @@ const schema = {
 <Layout
   title={article.seoTitle}
   description={article.description}
-  schema={schema}
+  schema={[schema, breadcrumb]}
   primaryImage={{ src: article.image, alt: article.imageAlt, width: 1200, height: 800 }}
 >
   <section class="page-hero guide-hero">
     <div class="container">
-      <div class="breadcrumb">
-        <a href="/">Home</a>
-        <span>/</span>
-        <a href="/blog/">Blog</a>
-      </div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        {parents.map(({ name, path }, index) => (
+          <>
+            {index > 0 && <span aria-hidden="true">/</span>}
+            <a href={path}>{name}</a>
+          </>
+        ))}
+      </nav>
       <h1>{article.title}</h1>
       <p class="guide-byline">
         <a href="/about/">5VA Appliance Repair</a>
@@ -221,17 +236,20 @@ const schema = {
             class="guide-support"
             aria-labelledby="guide-support-title"
           >
-            <h2 id="guide-support-title">Need help with your appliance?</h2>
-            {supportServices.length > 0 && (
-              <nav class="guide-support-services" aria-label="Related repair services">
-                {supportServices.map((service) => (
-                  <a href={`/services/${service.slug}/`}>
-                    <Icon name={service.icon} size={18} />
-                    {service.title}
-                  </a>
-                ))}
-              </nav>
-            )}
+            <h2 id="guide-support-title">Need a home visit?</h2>
+            <p>
+              5VA repairs household appliances in selected Pennsylvania ZIP codes near Philadelphia.
+            </p>
+            <nav class="guide-support-services" aria-label="Service and coverage">
+              <a href={primaryService ? `/services/${primaryService.slug}/` : '/services/'}>
+                <Icon name={primaryService?.icon ?? 'tools'} size={18} />
+                {primaryService?.title ?? 'All repair services'}
+              </a>
+              <a href="/service-areas/#coverage">
+                <Icon name="pin" size={18} />
+                Check your ZIP code
+              </a>
+            </nav>
             <div class="guide-support-actions">
               <a
                 class="button button-dark"
@@ -244,7 +262,7 @@ const schema = {
                 <Icon name="chat" size={17} /> Text 5VA
               </a>
             </div>
-            <p>Free initial call. Visit and repair fees are separate.</p>
+            <p>Free call. No obligation to book. Visit and repair fees are separate.</p>
           </section>
         </div>
       </article>
@@ -402,6 +420,11 @@ const schema = {
     line-height: 1.3;
   }
 
+  .guide-support h2 + p {
+    font-size: 0.9375rem;
+    margin-bottom: 0.5rem;
+  }
+
   .guide-support-services {
     display: flex;
     flex-wrap: wrap;
@@ -421,6 +444,10 @@ const schema = {
     font-weight: 650;
     line-height: 1.45;
     text-decoration: none;
+  }
+
+  .guide-support-services a {
+    color: var(--accent-strong);
   }
 
   .guide-support-services :global(svg),
@@ -469,7 +496,7 @@ const schema = {
 
   @media (min-width: 701px) {
     .related-guides .story-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, max(13rem, 28%)), 1fr));
     }
   }
 

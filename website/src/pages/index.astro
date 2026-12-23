@@ -1,4 +1,5 @@
 ---
+import ZipLookup from '../components/ZipLookup.astro';
 import Layout from '../layouts/Layout.astro';
 import HomeHero from '../components/HomeHero.astro';
 import Icon from '../components/Icon.astro';
@@ -43,6 +44,9 @@ const symptomGuides = [
   { title: 'Fridge getting warm?', href: '/blog/refrigerator-not-cooling/' },
   { title: 'Washer not draining?', href: '/blog/washer-not-draining/' },
   { title: 'Dryer running without heat?', href: '/blog/dryer-not-heating-philadelphia/' },
+  { title: 'Why is the dryer squeaking?', href: '/blog/dryer-squeaking/' },
+  { title: 'Samsung washer showing 5C or SC?', href: '/blog/samsung-washer-sc-code/' },
+  { title: 'What does washer repair cost?', href: '/blog/washing-machine-repair-cost/' },
 ];
 
 const heroImage = {
@@ -133,9 +137,11 @@ const heroImage = {
             Home visits in the <span>Philadelphia suburbs</span>
           </h2>
           <p class="home-section-intro">
-            We serve selected Pennsylvania ZIP codes. Check the address where your appliance is
-            installed.
+            5VA Appliance Repair visits homes in select Pennsylvania ZIP codes, including parts of{' '}
+            <a href="/service-areas/montgomery-county/">Montgomery County</a>. Use the ZIP where the
+            appliance is installed.
           </p>
+          <ZipLookup />
           <ul class="home-coverage-links">
             <li>
               <Icon name="pin" size={18} />

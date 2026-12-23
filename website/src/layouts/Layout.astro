@@ -65,6 +65,7 @@ const organization = {
     '@type': 'ContactPoint',
     telephone: '+1-267-704-8588',
     contactType: 'customer service',
+    url: new URL('/contact/', Astro.site).href,
     availableLanguage: ['English', 'Russian'],
   },
   description:
@@ -80,11 +81,13 @@ const organization = {
   ],
   sameAs: [business.mapsUrl],
   hasMap: business.mapsUrl,
+  mainEntityOfPage: { '@id': base + '#webpage' },
   subjectOf: {
     '@type': 'CollectionPage',
     '@id': `${base}reviews/#webpage`,
     url: `${base}reviews/`,
     description: googleReviewSummary,
+    isBasedOn: business.mapsUrl,
   },
   ...(showServiceCatalog ? { hasOfferCatalog: catalog } : {}),
   logo: new URL('/brand-mark.svg', Astro.site).href,
@@ -140,7 +143,10 @@ const schemas: Record<string, unknown>[] = [
     inLanguage: 'en-US',
     ...copyright,
     isPartOf: { '@id': `${base}#website` },
-    about: { '@id': `${base}#business` },
+    about:
+      articleSchema?.about ??
+      (mainEntity?.['@type'] === 'Service' ? { '@id': mainEntityId } : { '@id': businessId }),
+    publisher: { '@id': businessId },
     primaryImageOfPage: {
       '@type': 'ImageObject',
       url: new URL(contentImage.src, Astro.site).href,
@@ -150,7 +156,9 @@ const schemas: Record<string, unknown>[] = [
     },
     ...(dateModified ? { dateModified } : {}),
     ...(mainEntityId ? { mainEntity: { '@id': mainEntityId } } : {}),
-    ...(Astro.url.pathname === '/reviews/' ? { relatedLink: business.mapsUrl } : {}),
+    ...(['/reviews/', '/contact/'].includes(Astro.url.pathname)
+      ? { relatedLink: business.mapsUrl }
+      : {}),
   },
   ...suppliedSchemas,
 ];
@@ -182,6 +190,13 @@ if (
       })),
     ],
   });
+}
+// Keep breadcrumbs and the page connected, including custom collections and article paths.
+const crumb = schemas.find((item) => item['@type'] === 'BreadcrumbList');
+const page = schemas.find((item) => item['@id'] === canonical.href + '#webpage');
+if (crumb && page) {
+  crumb['@id'] = canonical.href + '#breadcrumb';
+  page.breadcrumb = { '@id': crumb['@id'] };
 }
 ---
 

@@ -53,25 +53,45 @@ const schema = {
             <h2>{service.title}</h2>
             <p>{service.description}</p>
             <span class="appliance-card-link">
-              Repair details <Icon name="arrow" size={17} />
+              <span>Repair details</span> <Icon name="arrow" size={17} />
             </span>
           </a>
         ))}
       </div>
       <p class="repair-inline-help">
-        <a href="/service-areas/pennsylvania/">Plan a home visit in Pennsylvania</a> or see how to
-        book <a href="#washer-and-dryer-repair">washer and dryer repair</a>.
+        Unsure which appliance needs service? Compare{' '}
+        <a href="#cooling-repair">fridge and ice maker problems</a> or{' '}
+        <a href="#washer-and-dryer-repair">washer and dryer problems</a>.
       </p>
     </div>
   </section>
-  <section
-    class="section laundry-repair"
-    id="washer-and-dryer-repair"
-    aria-labelledby="laundry-repair-title"
-  >
+  <section class="section repair-choice" aria-label="Choosing a repair for related symptoms">
     <div class="container detail-grid">
       <div class="prose">
-        <h2 id="laundry-repair-title">Washer and dryer repair</h2>
+        <h2 id="cooling-repair">Refrigerator, freezer or ice maker repair?</h2>
+        <p>
+          An empty ice bin can be the first change you notice. What else changed in the kitchen?
+          Tell us what you observed during normal use.
+        </p>
+        <ul>
+          <li>
+            If food is getting warm, start with{' '}
+            <a href="/services/refrigerator-repair/">refrigerator repair</a> or{' '}
+            <a href="/services/freezer-repair/">freezer repair</a>. Say which compartment is
+            affected and when you noticed it.
+          </li>
+          <li>
+            If food is staying cold but the bin is empty, ask about{' '}
+            <a href="/services/ice-maker-repair/">ice maker repair</a>. Mention whether the water
+            dispenser still works or you recently changed the filter.
+          </li>
+          <li>
+            If ice is in the bin but won’t come through the door, describe a dispensing problem. Our{' '}
+            <a href="/blog/ice-maker-not-working/">ice maker guide</a> explains how to tell these
+            symptoms apart.
+          </li>
+        </ul>
+        <h2 id="washer-and-dryer-repair">Washer and dryer repair</h2>
         <p>
           We assess household washers and dryers at your home. If you are unsure which machine is
           causing the problem, say when you first notice it. Clothes that are dripping wet when they
@@ -96,20 +116,21 @@ const schema = {
           whether we can assess it before you book.
         </p>
         <p>
-          For local coverage, see <a href="/service-areas/#zip-19428">Conshohocken 19428</a> or{' '}
+          <a href="/service-areas/pennsylvania/">Plan a home visit in Pennsylvania</a>. For local
+          coverage, see <a href="/service-areas/#zip-19428">Conshohocken 19428</a> or{' '}
           <a href="/service-areas/montgomery-county/#willow-grove">Willow Grove 19090</a>.
         </p>
       </div>
       <aside class="info-panel laundry-booking" aria-labelledby="laundry-booking-title">
         <Icon name="washer" size={30} />
-        <h2 id="laundry-booking-title">Book a laundry repair visit</h2>
+        <h2 id="laundry-booking-title">Ask about a home visit</h2>
         <p>Have the service address, model if visible, and the symptom ready.</p>
         <a class="button button-yellow" href={business.phoneHref} data-placement="laundry-service">
           <Icon name="phone" size={18} /> Call {business.phone}
         </a>
         <small>Free initial call. Visit and repair fees are separate.</small>
         <a class="text-link" href={business.smsHref} data-placement="laundry-service">
-          Text us about your washer or dryer <Icon name="chat" size={17} />
+          Text us about your appliance <Icon name="chat" size={17} />
         </a>
       </aside>
     </div>
@@ -128,12 +149,51 @@ const schema = {
     font-size: 21px;
   }
 
-  .laundry-repair {
-    scroll-margin-block-start: 85px;
+  .repair-choice {
     border-block-start: 1px solid var(--line);
   }
 
   .laundry-booking .text-link {
     overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 600px) {
+    .repair-section {
+      padding-block: 28px;
+    }
+    .appliance-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    .appliance-card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 16px;
+      border-radius: 16px;
+    }
+    .appliance-card h2 {
+      font-size: 18px;
+      margin: 0;
+      text-wrap: pretty;
+      overflow-wrap: anywhere;
+    }
+    .appliance-card p {
+      grid-column: 1 / -1;
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .appliance-card-link {
+      grid-row: 1;
+      grid-column: 3;
+      padding: 0;
+      border: 0;
+      margin: 0;
+    }
+    .appliance-card-link span {
+      display: none;
+    }
   }
 </style>

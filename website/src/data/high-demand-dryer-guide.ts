@@ -101,6 +101,13 @@ export const dryerSqueakingGuide: Guide = {
       ],
     },
     {
+      heading: 'What a useful sound recording captures',
+      paragraphs: [
+        'If you already have a recording, send a short section that includes the quiet interval between squeaks. A clip cut down to the loudest second loses the rhythm. Add the cycle, elapsed time and load type in the message. Keep the machine off if there is a warning sign. There is no need to restart it for a recording.',
+        'For example, “One chirp every few seconds from the start, still there ten minutes later, drying time unchanged” tells a different story from “Quiet at first, then a continuous squeal as the towels warmed, load still damp at the end.” The second description gives the technician a reason to consider the drying change alongside the sound. Both descriptions are more useful than guessing a part from an online recording.',
+      ],
+    },
+    {
       heading: 'Prepare for a dryer repair visit',
       paragraphs: [
         'A useful description is “electric dryer, a chirp every few seconds after about ten minutes, a regular towel load, heat seemed normal.” Add the model if the label is accessible and mention a stacked installation, a tight closet, or limited access to the front of the dryer. Give your ZIP code or town so the service team can confirm the address.',

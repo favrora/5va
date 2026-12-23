@@ -11,6 +11,9 @@ import { novemberLaundryGuides } from './november-laundry-guides.ts';
 import { novemberDryerVentGuide } from './november-dryer-vent-guide.ts';
 import { brandCodeGuides } from './brand-code-guides.ts';
 import { brandModelGuides } from './brand-model-guides.ts';
+import { lgCoolingGuide } from './lg-cooling-guide.ts';
+import { whirlpoolDrainGuide } from './whirlpool-drain-guide.ts';
+import { frigidaireIceGuide } from './frigidaire-ice-guide.ts';
 export interface JournalSection {
   heading: string;
   paragraphs: string[];
@@ -63,6 +66,11 @@ const metadata: Record<
   },
 };
 const titles: Record<string, string> = {
+  'frigidaire-refrigerator-ice-maker-not-working':
+    'Frigidaire Refrigerator Ice Maker Not Working? Model Checks | 5VA',
+  'whirlpool-dishwasher-not-draining':
+    'Whirlpool Dishwasher Not Draining? Water After a Cycle | 5VA',
+  'lg-refrigerator-not-cooling': 'LG Refrigerator Not Cooling? O FF & Freezer Checks | 5VA',
   'samsung-dryer-not-heating': 'Samsung Dryer Not Heating? Check the Cycle and Symptoms | 5VA',
   'lg-washer-ue-code': 'LG Washer UE Code: Load Balance and Spin Checks | 5VA',
   'whirlpool-ice-maker-not-working': 'Whirlpool Ice Maker Not Working? Water and Ice Checks | 5VA',
@@ -92,7 +100,7 @@ const titles: Record<string, string> = {
   'dishwasher-not-cleaning': 'Dishwasher Not Cleaning Dishes? Causes by Rack | 5VA',
   'dryer-wont-start': 'Dryer Won’t Start? Safe Checks and Repair Signs | 5VA',
   'refrigerator-repair-cost': 'Refrigerator Repair Cost: Estimates & Decisions | 5VA',
-  'washing-machine-repair-cost': 'Washing Machine Repair Cost: Ranges and Quotes | 5VA',
+  'washing-machine-repair-cost': 'Washing Machine Repair Cost: Pump, Drum & Labor | 5VA',
   'dryer-repair-cost': 'Dryer Repair Cost: Parts, Labor & Decisions | 5VA',
   'dishwasher-repair-cost': 'Dishwasher Repair Cost: Repair or Replace? | 5VA',
   'refrigerator-compressor-replacement-cost': 'Refrigerator Compressor Replacement Cost | 5VA',
@@ -106,12 +114,19 @@ const titles: Record<string, string> = {
   'oven-not-heating': 'Oven Not Heating? Prepare for Repair | 5VA',
   'refrigerator-leaking-water': 'Refrigerator Leaking Water? Next Steps | 5VA',
   'freezer-not-freezing': 'Freezer Not Freezing? Food & Repair Guide | 5VA',
-  'appliance-repair-visit-checklist': 'Appliance Repair Visit Checklist | 5VA',
+  'appliance-repair-visit-checklist':
+    'Appliance Repair Visit Checklist: Before Your Technician Arrives',
   'refrigerator-not-cooling': 'Refrigerator Not Cooling? Freezer and Fridge Checks | 5VA',
   'washer-not-draining': 'Washer Not Draining? Standing Water and Drain Errors | 5VA',
   'appliance-repair-or-replace': 'Repair or Replace an Appliance? Cost Calculator | 5VA',
 };
 const imageDescriptions: Record<string, string> = {
+  'frigidaire-refrigerator-ice-maker-not-working':
+    'Four crescent-shaped ice cubes in the bin of an open freezer drawer',
+  'whirlpool-dishwasher-not-draining':
+    'Open dishwasher with standing water around the filter and the bottom rack pulled forward',
+  'lg-refrigerator-not-cooling':
+    'A thermometer on a refrigerator shelf beside a pitcher, leafy greens and eggs',
   'lg-washer-ue-code':
     'Open white top-load washer with a dark-blue fabric bundle beside the central agitator',
   'samsung-washer-sc-code':
@@ -580,6 +595,9 @@ const newGuides: JournalInput[] = [
   },
 ];
 const inputs: JournalInput[] = [
+  ...lgCoolingGuide,
+  ...whirlpoolDrainGuide,
+  ...frigidaireIceGuide,
   ...brandCodeGuides,
   ...brandModelGuides,
   ...novemberColdGuides,
@@ -635,6 +653,21 @@ export const articles: JournalArticle[] = inputs.map((article) => {
 // Prioritize what a reader of each guide can do next: narrow the symptom,
 // understand a quote or prepare for an assessment.
 const nextGuideSlugs: Readonly<Record<string, readonly string[]>> = {
+  'frigidaire-refrigerator-ice-maker-not-working': [
+    'ice-maker-not-working',
+    'refrigerator-repair-cost',
+    'appliance-repair-visit-checklist',
+  ],
+  'whirlpool-dishwasher-not-draining': [
+    'dishwasher-not-draining',
+    'dishwasher-repair-cost',
+    'appliance-repair-visit-checklist',
+  ],
+  'lg-refrigerator-not-cooling': [
+    'refrigerator-not-cooling',
+    'refrigerator-repair-cost',
+    'appliance-repair-visit-checklist',
+  ],
   'samsung-dryer-not-heating': [
     'dryer-not-heating-philadelphia',
     'dryer-not-drying',

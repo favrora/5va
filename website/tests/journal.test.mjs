@@ -7,6 +7,9 @@ import { costGuides } from '../src/data/cost-guides.ts';
 import { symptomGuides } from '../src/data/symptom-guides.ts';
 
 const newRepairTopics = {
+  'frigidaire-refrigerator-ice-maker-not-working': 'ice-maker-repair',
+  'whirlpool-dishwasher-not-draining': 'dishwasher-repair',
+  'lg-refrigerator-not-cooling': 'refrigerator-repair',
   'samsung-dryer-not-heating': 'dryer-repair',
   'lg-washer-ue-code': 'washer-repair',
   'whirlpool-ice-maker-not-working': 'ice-maker-repair',
@@ -69,8 +72,8 @@ const originalSlugs = [
 ];
 const normalize = (value) => value.trim().replace(/\s+/g, ' ').toLowerCase();
 
-test('the journal has forty-seven appliance guides and preserves the original appliance topics', () => {
-  assert.equal(articles.length, 47);
+test('the journal has fifty appliance guides and preserves the original appliance topics', () => {
+  assert.equal(articles.length, 50);
   assert.deepEqual(
     articles
       .slice(0, newRepairCount)
@@ -176,6 +179,8 @@ test('new local guides have navigable sections, useful FAQ data, and primary-sou
     'nfpa.org',
     'foodsafety.gov',
     'cpsc.gov',
+    'frigidaire.com',
+    'frigidaire.bynder.com',
     'fsis.usda.gov',
     'pseg.com',
     'samsung.com',

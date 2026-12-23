@@ -10,6 +10,7 @@ const compareCosts: ServiceGuide = {
 
 export const serviceGuides: Record<string, ServiceGuide[]> = {
   'refrigerator-repair': [
+    { label: 'LG fridge warm or showing O FF', href: '/blog/lg-refrigerator-not-cooling/' },
     {
       label: 'What to do if your refrigerator is not cooling',
       href: '/blog/refrigerator-not-cooling/',
@@ -67,6 +68,10 @@ export const serviceGuides: Record<string, ServiceGuide[]> = {
     compareCosts,
   ],
   'dishwasher-repair': [
+    {
+      label: 'Whirlpool dishwasher holding water after a cycle',
+      href: '/blog/whirlpool-dishwasher-not-draining/',
+    },
     { label: 'Dishwasher won’t turn on', href: '/blog/dishwasher-wont-turn-on/' },
     { label: 'Dishwasher leaves dishes wet', href: '/blog/dishwasher-not-drying/' },
     { label: 'Dishwasher odor by location', href: '/blog/dishwasher-smells/' },
@@ -92,6 +97,10 @@ export const serviceGuides: Record<string, ServiceGuide[]> = {
     compareCosts,
   ],
   'ice-maker-repair': [
+    {
+      label: 'Frigidaire ice maker stopped making ice',
+      href: '/blog/frigidaire-refrigerator-ice-maker-not-working/',
+    },
     {
       label: 'Samsung refrigerator ice maker checks',
       href: '/blog/samsung-ice-maker-not-working/',

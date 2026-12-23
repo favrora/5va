@@ -71,10 +71,18 @@ for (const file of pages) {
   );
   for (const [input] of html.matchAll(/<input\b[^>]*>/gi)) {
     assert.ok(
-      hasCostCalculator && html.includes('id="repair-or-replace-calculator"'),
+      (hasCostCalculator && html.includes('id="repair-or-replace-calculator"')) ||
+        (input.includes('type="search"') &&
+          input.includes('autocomplete="off"') &&
+          ((input.includes(' id="guide-search"') &&
+            archivePagesByPath.has(label.replace(/index\.html$/, ''))) ||
+            (input.includes(' id="coverage-lookup"') &&
+              ['/index.html', '/service-areas/index.html', '/contact/index.html'].includes(
+                label,
+              )))),
       `${label}: unexpected input`,
     );
-    assert.doesNotMatch(input, /\sname=/i, `${label}: local calculator inputs must not submit`);
+    assert.doesNotMatch(input, /\sname=/i, `${label}: local controls must not submit`);
   }
   for (const phone of html.matchAll(/href="(tel:[^"]+)"/g))
     assert.equal(phone[1], 'tel:+12677048588', `${label}: incorrect phone action`);
@@ -251,6 +259,12 @@ for (const file of pages) {
   );
   assert.deepEqual(company.sameAs, [business.mapsUrl]);
   assert.equal(company.hasMap, business.mapsUrl);
+  assert.equal(company.subjectOf.isBasedOn, business.mapsUrl);
+  if (publicPath !== '/' && !label.endsWith('/404.html')) {
+    const crumbs = pageSchemas.find((schema) => schema['@type'] === 'BreadcrumbList');
+    assert.equal(crumbs?.['@id'], canonical + '#breadcrumb', label);
+    assert.equal(webPage.breadcrumb?.['@id'], crumbs['@id'], label);
+  }
   assert.equal(company.subjectOf['@id'], `${release.site}/reviews/#webpage`);
   if (label === '/index.html' || label === '/services/index.html') {
     const catalog = company.hasOfferCatalog;
@@ -313,6 +327,13 @@ for (const file of pages) {
       data.areaServed.every(
         (a) => a.address.addressRegion === 'PA' && a.address.addressCountry === 'US',
       ),
+    );
+  }
+  for (const [paragraph] of html.matchAll(/<p\b[^>]*>[\s\S]*?<\/p>/g)) {
+    assert.doesNotMatch(
+      paragraph,
+      /[A-Za-z0-9]<a\s[^>]*>[A-Za-z0-9]|[A-Za-z0-9]<\/a>[A-Za-z0-9]/,
+      label + ' missing space beside a link',
     );
   }
   const copy = html
@@ -460,6 +481,17 @@ assert.equal(
     : 'User-agent: *\nDisallow: /\n',
   'robots.txt and page-level indexing must agree',
 );
+const guideIndex = await readFile(join(dist, 'llms.txt'), 'utf8');
+for (const path of [
+  ...services.map((s) => '/services/' + s.slug + '/'),
+  ...articles.map((a) => '/blog/' + a.slug + '/'),
+]) {
+  assert.ok(
+    guideIndex.includes('(' + new URL(path, release.site).href + ')'),
+    'Missing reference to ' + path,
+  );
+}
+for (const code of expectedPostalCodes) assert.ok(guideIndex.includes('#zip-' + code + ')'), code);
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 assert.deepEqual(
